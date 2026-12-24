@@ -6,8 +6,8 @@ seus 15 portadores continuam valendo aqui, com os mesmos códigos.
 
 O motor converte Shift-JIS em Unicode e procura o glifo pelo codepoint Unicode. Por isso
 cada letra ausente ocupa um caractere grego (o "portador"), repintado na fonte. Os 16
-novos usam U+03B1..U+03C0 (SJIS 83BF..83CE), que existem nas três fontes. U+03A0 fica
-livre porque o IE3 em espanhol já o usa para È.
+novos usam U+03B1..U+03C4 (SJIS 83BF..83D1), que existem nas três fontes. Ficam livres
+U+03A0 (È no IE3 em espanhol) e U+03B6, U+03BB e U+03BD (grupos de letras da v3.2).
 
 Cada glifo é a letra original da fonte mais o acento, com o CWDH da letra base. Só í e Í
 ganham os pixels que o acento ocupa além do i.
@@ -32,10 +32,10 @@ PLAN_ES = (
 PLAN_NOVOS = (
     ("ã", "a", "til", 0x03B1), ("õ", "o", "til", 0x03B2), ("â", "a", "circunflexo", 0x03B3),
     ("ê", "e", "circunflexo", 0x03B4), ("ô", "o", "circunflexo", 0x03B5),
-    ("à", "a", "grave", 0x03B6), ("ç", "c", "cedilha", 0x03B7),
+    ("à", "a", "grave", 0x03C1), ("ç", "c", "cedilha", 0x03B7),
     ("Ã", "A", "til", 0x03B8), ("Õ", "O", "til", 0x03B9), ("Â", "A", "circunflexo", 0x03BA),
-    ("Ê", "E", "circunflexo", 0x03BB), ("Ô", "O", "circunflexo", 0x03BC),
-    ("À", "A", "grave", 0x03BD), ("Ç", "C", "cedilha", 0x03BE),
+    ("Ê", "E", "circunflexo", 0x03C3), ("Ô", "O", "circunflexo", 0x03BC),
+    ("À", "A", "grave", 0x03C4), ("Ç", "C", "cedilha", 0x03BE),
     ("ª", "a", "ordinal", 0x03BF), ("º", "o", "ordinal", 0x03C0),
 )
 PLAN_PT = PLAN_ES + PLAN_NOVOS
