@@ -31,6 +31,8 @@ mais largos que o i, para o acento não ser cortado.
 ## Limites
 
 - Ainda não foi visto no jogo, nem em emulador nem no console.
-- A v3.2 espanhola retocou as fontes e pode usar códigos gregos extras para os macrons (ō, ū).
-  Conferir ao extrair o `archive.fa` da v3.2, antes de misturar textos das duas.
+- **Conflito com a v3.2 (conferido em 2026-12-24).** A v3.2 usa três dos códigos novos para grupos
+  de letras em FONT12: U+03B6 = "l. 1", U+03BB = "ño" e U+03BD = "pr" (e também U+03C6 = "us", fora da nossa faixa). A versão com nomes
+  originais usa ainda U+03B1 = "Ū" (outros macrons em U+03A1 e U+03A3 a U+03A9). Textos da v3.2 não podem
+  ser copiados em bytes para uma ROM com esta fonte: decodificar e codificar de novo com `portador_pt`.
 - O ASCII estreito de FONT12T já vem com pixels escuros no meio do traço na fonte japonesa.
