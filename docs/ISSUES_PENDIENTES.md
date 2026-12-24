@@ -11,5 +11,10 @@
    Antes, verificar quais aparecem no jogo.
 4. **Separar as imagens com texto.** A v3.2 altera cerca de 7800 `.arc`, `.pac_`, `.SPF_` e `.lzs`;
    falta saber quais têm letras e quais só foram recomprimidos.
-5. **Decidir o tratamento dos vídeos.** A v3.2 altera 130 dos 140 `.moflex`. A legenda fica gravada na faixa preta
-   da imagem, em japonês no original e em espanhol na v3.2 (amostra de IE1, IE2 e Ogre).
+5. **Vídeos com legendas em português (decidido em 2026-12-24, em andamento).** Áudio japonês mantido.
+   As legendas são queimadas sobre o `.moflex` japonês, na faixa preta (linhas 206 a 239), e o vídeo é
+   regravado com o mobipeg v2.1 x86 e o byte de layout 0x16. Dos 140 vídeos, 106 têm falas e 4 são trailers
+   com letreiros; os outros 30 não têm legenda (12 cenas mudas, 2 delas com placares, e 18 vinhetas).
+6. **Hash do mobipeg.** O `mobipeg-windows-x86.zip` da v2.1 foi trocado no GitHub depois que o projeto o
+   fixou: hoje o SHA256 é `168e0cb0…ca17a`, e `tools/setup_mobipeg.ps1` espera `0558027C…2D770`, então o
+   script recusa o arquivo atual. O zip novo confere com o hash publicado no GitHub.
