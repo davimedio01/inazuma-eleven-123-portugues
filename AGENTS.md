@@ -17,6 +17,9 @@
 - No eliminar, desactivar, actualizar hashes ni sortear el bloqueo para compilar.
   Solo una nueva petición explícita del usuario sobre la tipografía permite
   revisar esta protección. Una petición general de continuar o traducir no basta.
+- 2026-12-24: el usuario del fork PT-BR autorizó añadir las letras del portugués. Se hace en
+  `ie123kit.nucleo.fuentes.glifos_pt` (ver `docs/FONTE_PTBR.md`), sin tocar los congelados ni
+  la caja, el espaciado o los saltos.
 - Esta aprobación se refiere al aspecto observado; no significa que toda la ROM
   o todos los capítulos hayan superado el recorrido QA.
 
