@@ -67,6 +67,7 @@ def ptrs(e,j,dat,st,size,flds,trad,out,cond=None):
 GEN={'せいと':'Aluno','せいお':'Aluna','きょうし':'Professor','きょうお':'Professora','おとこ':'Homem','おんな':'Mulher','じい':'Vovô','ばあ':'Vovó','おとここ':'Menino','おんなこ':'Menina','しょっぷ':'Vendedor','めいど':'Maid','メイド':'Maid','いし':'Médico','かんごし':'Enfermeira','えき':'Ferroviário','けいさつ':'Policial','いなび':'Atendente','なつみぶか':'Assistente','ぜうす':'Zeus','ぜうすくろ':'Guarda','ていこく':'Teikoku','やせい':'Nosei','きらきら':'Ponto','くろふく':'H. de preto','ねこ':'Gato','にわとり':'Galinha','いぬ':'Cachorro','うさぎ':'Coelho','てんちょう':'Gerente','？？？？':'???','ふるかぶ':'Furukabu'}
 Z2H=str.maketrans('０１２３４５６７８９','0123456789')
 LG=None  # ligas.Ligas, posto por monta.py
+AP={}   # número -> apelido em letras comuns, para a busca por nome
 def nomes(e,j,out):
     a,b=j.read(G+'unitbase.dat'),bytearray(e.read(G+'unitbase.dat')); N={(n['jp'],n['ap_jp']):n for n in D['nomes_pt']}; Nj={n['jp']:n for n in D['nomes_pt']}
     c=0; res=[]
@@ -89,9 +90,10 @@ def nomes(e,j,out):
             if len(e1(nome))>14: nome=ap
         if nome==full=='Endou Mamoru': nome=full='  '+full   # a estrela de capitão ocupa o começo da linha
         n0,n1,n2=e1(nome),(LG and LG.apelido(ap)) or e1(ap),e1(full)
+        AP[i]=ap
         if max(len(n0),len(n1))>14 or len(n2)>30: LOG['nome longo'].append((i,nome,ap,full)); continue
-        f3=b'\x81\x40\0'+bytes([0x80|((sum(n0)+0xc1+sum(n2))&0x7f)])+n1+b'\0'+n2+b'\0'   # formato da v3.2: leitura vazia, apelido, nome completo
-        if len(f3)>32: f3=n2+b'\0'+(n1 if len(n2)+len(n1)+2<=32 else b'')
+        f3=b'\x81\x40\0'+bytes([0x80|((sum(n0)+0xc1+sum(n2))&0x7f)])+e1(ap)+b'\0'+n2+b'\0'   # formato da v3.2: leitura vazia, apelido, nome completo
+        if len(f3)>32: f3=n2+b'\0'+(e1(ap) if len(n2)+len(e1(ap))+2<=32 else b'')
         hs=0x4b
         for q in n1: hs=(hs*5+q)&0xffffffff
         b[i*96:i*96+64]=n0.ljust(16,b'\0')+n1.ljust(15,b'\0')+bytes([hs&255])+f3.ljust(32,b'\0')
@@ -170,16 +172,11 @@ def tudo(e,j):
     o+=b[k:]; out[p]=bytes(o)
     # busca por nome
     p=G+'usearch.dat'; a,b,u=j.read(p),bytearray(e.read(p)),j.read(G+'unitbase.dat'); n=0; NK={}
-    for i in range(1,len(u)//96): NK.setdefault(z(u[i*96+16:i*96+32]),[]).append(i)
+    for i in range(len(u)//96): NK.setdefault(struct.unpack_from('<H',u,i*96+66)[0],i)   # mesma ligação dos jogos 2 e 3
     for i in range(len(a)//48):
-        if a[i*48:i*48+48]==b[i*48:i*48+48]: continue
-        k=struct.unpack_from('<H',a,i*48+36)[0]; ap_=z(a[i*48+16:i*48+32]); c=NK.get(ap_)
-        if c: k=min(c,key=lambda x:abs(x-(k-67)))
-        elif 0<k-67<len(u)//96: k-=67
-        else: LOG['usearch id'].append((i,k,raw(z(a[i*48:i*48+16])),raw(ap_),es(z(b[i*48+16:i*48+32])),raw(z(u[(k-67)*96:][:16])))); continue
-        t=z(out[G+'unitbase.dat'][k*96+16:k*96+32]).decode('cp932'); q=t.encode('cp932')
-        if all(' '<=c<='~' for c in t): q=enc(largo(t[:8]))
-        b[i*48+16:i*48+32]=q+bytes(16-len(q)); n+=1
+        t=AP.get(NK.get(struct.unpack_from('<H',a,i*48+36)[0]))
+        if not t: continue
+        q=enc(largo(t[:8])); b[i*48+16:i*48+32]=q+bytes(16-len(q)); n+=1
     out[p]=bytes(b); LOG['ok usearch'].append(n)
     # blog
     for f,passo,cs in (('blogpost.dat',584,((2,66),(68,518))),('blogres.dat',264,((1,263),))):

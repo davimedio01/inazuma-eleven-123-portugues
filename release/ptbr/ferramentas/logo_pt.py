@@ -3,7 +3,7 @@ import subprocess,sys
 import numpy as np
 from PIL import Image,ImageDraw,ImageFont
 from base import *
-V='work/shared/levantamento/video/pl/'; F='C:/Windows/Fonts/'; VERSAO='Versão 0.2.1 (base: v3.2 em espanhol)'
+V='work/shared/levantamento/video/pl/'; F='C:/Windows/Fonts/'; VERSAO='Versão 0.3.0 (base: v3.2 em espanhol)'
 BR,AM,CZ,LA=(255,255,255),(255,215,50),(150,165,195),(240,125,35)
 def bahn(t,p='Bold'): f=ImageFont.truetype(F+'bahnschrift.ttf',t); f.set_variation_by_name(p); return f
 sg=lambda t:ImageFont.truetype(F+'segoeui.ttf',t)

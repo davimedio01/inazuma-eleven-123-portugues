@@ -62,6 +62,15 @@ class Ligas:
         c=min(q)[1]; o=[]; i=n
         while i: a,b=d[i,c][1]; o.append(t[a:i]); i,c=a,b
         return ''.join(s.grupo(g) for g in reversed(o))
+    def completo(s,t,k):
+        """nome completo em até k códigos, com o espaço num código próprio quando couber (senão, dentro de um grupo)"""
+        a,_,b=t.partition(' ')
+        if b:
+            for i in sorted(range(1,k-1),key=lambda i:abs(i/(k-1)-len(a)/(len(a)+len(b)))):
+                if s.minimo(a)<=i and s.minimo(b)<=k-1-i: return s.junta(a,i)+'　'+s.junta(b,k-1-i)
+        r=s.junta(t,k)
+        if r is None and b and s.minimo(a)+s.minimo(b)<=k: r=s.junta(a,s.minimo(a))+s.junta(b,s.minimo(b))   # cinco nomes só cabem inteiros sem o espaço
+        return r
     def cabe(s,t,cap):
         """menor alteração que cabe em cap bytes: larga, senão grupos; devolve bytes ou None"""
         b=enc(largo(t.replace('\n','\\n')).replace('\\n','\n'))
@@ -94,6 +103,9 @@ class Ligas:
             m=[ls[0][y]+[0]*v+ls[1][y] for y in range(min(H,len(ls[0])))]; w=len(m[0]); m=[l+[0]*(W-w) for l in m]+[[0]*W for _ in range(H-len(m))]; gi=F.cmap[ord(ch)]
             m,med=medida(n,m,w); F.escrever(gi,m); struct.pack_into('<bBB',F.data,F.cwdh(gi),*med)
         return ch
+    def passo(s,ch):
+        """avanço da casa na FONT8, na conta das placas (1 a menos que o da fonte, como nas letras soltas)"""
+        F=s.F['FONT8']; return struct.unpack_from('<bBB',F.data,F.cwdh(F.cmap[ord(ch)]))[2]-1
     def apelido(s,t):
         """bytes do apelido com no máximo 6 letras/pares, ou None se já cabe ou não dá"""
         if len(t)<=6: return None

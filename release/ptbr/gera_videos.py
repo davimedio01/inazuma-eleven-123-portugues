@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Prepara as legendas e os letreiros dos vídeos para o pacote público.
 
-    python release/ptbr/gera_videos.py quadros|grava|junta [filtro]
+    python release/ptbr/gera_videos.py quadros|grava|regrava|junta [filtro]
 
 Usa os vídeos que já estão em work/. Para cada um calcula só o que muda sobre os vídeos do jogo, em
 blocos de 2x2 pontos, e confere que o instalador chega aos mesmos quadros. O resultado fica em
@@ -154,10 +154,52 @@ def lista():
     logs = {json.loads(x)['p']: json.loads(x)['qp'] for x in open(V / 'pt_log.jsonl', encoding='utf8')}
     npy = {f.stem[3:].replace('inazuma', 'ie').replace('_blizzard', '_b') + '.moflex': f
            for f in (V / 'pl').glob('pt_*.npy')}
-    let = [(nomes[n], str(f), 0 if 'a3m31a' in n else 1) for n, f in npy.items()]
+    let = [(nomes[n], str(f), 0 if 'a3m31a' in n or 'ie2-a2y' in n else 1) for n, f in npy.items()]
     iguais = [nomes[f] for f in os.listdir(V / 'pt') if nomes[f] not in logs and f not in npy]
-    assert len(logs) + len(let) + len(iguais) == 134
+    assert len(logs) + len(let) + len(iguais) == 137
     return nomes, logs, let, iguais
+
+
+# limites medidos nos vídeos japoneses e espanhóis, que rodam bem no 3DS
+MEDIA, PICO, QUADRO_MAX = 1880, 5900, 58000
+
+
+def taxa(f):
+    """(média em kbps, pior segundo em kbps, maior quadro em bytes) da imagem do vídeo."""
+    r = subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'v', '-show_entries', 'packet=size',
+                        '-of', 'csv=p=0', str(f)], capture_output=True, text=True, check=True).stdout
+    t = [int(x.strip(',')) for x in r.split() if x.strip(',')]
+    fps = 24
+    s = np.convolve(t, np.ones(min(fps, len(t))), 'valid')
+    return sum(t) * 8 * fps / len(t) / 1000, s.max() * 8 / 1000, max(t)
+
+
+def regrava(a):
+    """Grava pelo caminho do instalador com a melhor qualidade que cabe nos limites do console."""
+    p, melhor = a
+    n = OBRA / p.replace('/', '-')
+    f = json.loads(n.with_suffix('.json').read_text('utf8'))
+    if f.get('feito') == melhor:
+        return p, 'já estava pronto'
+    b, rem, o = n.with_suffix('.rem').read_bytes(), [], 0
+    for t in f['tams']:
+        rem.append(b[o:o + t])
+        o += t
+    seq = [k for k, v in f['seq'] for _ in range(v)]
+    fa, fontes = (Fa(JP), Fa(ES)), {}
+    for k in f['fontes']:
+        fontes[k] = n.with_suffix(f'.f{k}')
+        fontes[k].write_bytes(fa[k].read(p))
+    for qp in range(melhor, 29):
+        novo = n.with_suffix('.novo')
+        novo.write_bytes(videos.grava(CONV, fontes, seq, rem, qp, n.with_suffix('.sai'), None, *f.get('tela', (A, 24))))
+        m, pico, q = taxa(novo)
+        if m <= MEDIA and pico <= PICO and q <= QUADRO_MAX:
+            break
+    for x in fontes.values():
+        x.unlink()
+    n.with_suffix('.json').write_text(json.dumps(dict(f, qp=qp, feito=melhor)), 'utf8')
+    return p, f'qp {qp}, {novo.stat().st_size} bytes, média {m:.0f}, pico {pico:.0f} kbps, maior quadro {q}'
 
 
 def main(passo, filtro=''):
@@ -165,7 +207,17 @@ def main(passo, filtro=''):
     nomes, logs, let, iguais = lista()
     if filtro:                 # só estes letreiros
         let, logs = [x for x in let if filtro in x[0]], logs if passo == 'junta' else {}
-    if passo == 'quadros':
+    if passo == 'regrava':
+        if os.name == 'nt':    # prioridade baixa, herdada pelos programas de vídeo
+            import ctypes
+            k = ctypes.windll.kernel32
+            k.GetCurrentProcess.restype = ctypes.c_void_p
+            k.SetPriorityClass(ctypes.c_void_p(k.GetCurrentProcess()), 0x40)
+        todos = [json.loads(f.read_text('utf8'))['nome'] for f in sorted(OBRA.glob('*.json'))]
+        with ThreadPoolExecutor(5) as ex:
+            for r in ex.map(regrava, [(p, 13) for p in todos if filtro in p]):
+                print(*r, flush=True)
+    elif passo == 'quadros':
         with ProcessPoolExecutor(6) as ex:
             for f, args in ((letreiro, let), (legendado, sorted(logs))):
                 for p, t in ex.map(f, args):

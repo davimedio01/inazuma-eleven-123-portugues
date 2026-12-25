@@ -183,7 +183,25 @@ funciona numa tela pode não valer em outra. A lista completa, com endereços, e
 ❌ Desenhar o grupo só em FONT12: a aba do nome mostrou os kanji originais, porque usa FONT8. Ver
 [`TIPOGRAFIA.md`](TIPOGRAFIA.md).
 
+- ❌ **Par de letras no nome que aparece na aba da fala do IE1.** O `unitbase.dat` do IE1 guarda o apelido duas vezes:
+  em `+16` (placas da partida, aceita pares) e no fim do campo `+32`, que é o que a aba lê, com letras simples. Com
+  pares ali, "Kabeyama" e "Kurimatsu" saíam amassados, já na primeira cena.
+- Nos IE2 e IE3 a aba lê o mesmo nome curto das placas, com uma tabela de larguras por letra. Cada par também precisa
+  da sua largura ali; sem ela, o espaço entre as letras sai irregular.
+- ❌ **Decidir "ainda está em japonês" pelo código da letra.** Os pares ocupam códigos de kanji, então um nome já
+  traduzido parece japonês. Foi assim que quase 900 nomes das listas de Extras do IE3 ficaram para trás. Comparar com
+  o nome original do jogador, pelo número dele.
+
+- O menu da coletânea (`ina_menu.cro`) usa a FONT12 sem compensar o recuo de cada letra: "i", "l" e "!" saem por cima
+  da letra anterior. Lá os textos são UTF-8 num trecho de tamanho fixo.
+
+- O nome do lugar no mapa fica gravado no salvamento com os códigos das tiras. Se `lugar_pt.py` mudar a ordem dos
+  códigos, quem já tem um salvamento vê o nome embaralhado até trocar de área. A 0.3.0 mantém os códigos da 0.2.1.
+
 ## Imagens
+
+- Procurar texto também nas ilustrações da história (`demo_bg`, `demobg`), nas fotos do museu, nos minimapas e nos
+  `.lzs`. Comparar com a v3.2: arquivo que ela mudou e que continua igual ao dela é suspeito de estar em espanhol.
 
 - Respeitar o retângulo QNA de cada peça (`tools/qna_regions.py`), e não a célula do atlas.
 - Não mudar coordenadas, tamanho nem metadados do CTPK.
@@ -196,6 +214,10 @@ funciona numa tela pode não valer em outra. A lista completa, com endereços, e
 
 Resumo aqui, detalhes em [`MIDIA.md`](MIDIA.md): o 3DS não mostra os `.dat` de legenda; a orientação tem de ser
 `0x16`; a versão x64 do mobipeg falha com vídeo complexo no Windows.
+
+- ❌ **Vídeo com resolução maior que a original** (640x480 ou 512x384): tela preta e jogo travado.
+- ❌ **Letra com til ou cedilha que passa da faixa do seu estado no botão.** Nas texturas com um estado por faixa
+  (20 linhas por estado no título do IE1), o que passa é cortado e aparece como risco no estado vizinho.
 
 ## Como investigar um travamento novo
 

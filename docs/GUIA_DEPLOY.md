@@ -35,7 +35,7 @@ causa dos direitos autorais (Norma 2). Veja [o que guardar em backup](#o-que-gua
    python instalar.py "C:\caminho\Inazuma123-es-3.2" "C:\caminho\portugues" --jogo "C:\caminho\jogo.3ds"
    ```
 
-4. Espere. Os textos levam poucos minutos. Os 127 vídeos com texto são regravados no seu computador, e isso leva
+4. Espere. Os textos levam poucos minutos. Os 130 vídeos com texto são regravados no seu computador, e isso leva
    de 20 minutos (processador com 16 núcleos) a mais de uma hora. Se parar no meio, rode de novo com a mesma
    pasta: os vídeos prontos são aproveitados.
 
