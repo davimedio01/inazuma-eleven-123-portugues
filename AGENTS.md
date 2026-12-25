@@ -20,6 +20,22 @@ Leia primeiro [`CLAUDE.md`](CLAUDE.md). Para montar, instalar ou publicar, siga
 - Essa aprovação trata da aparência observada; não significa que toda a ROM ou todos os capítulos tenham
   passado pelo roteiro de teste.
 
+### Atualização de 2026-11-10 (ordem explícita do usuário do projeto original): o que vale hoje no diálogo
+
+- Em 2026-09-23 ele comparou com o original europeu no 3DS dele e autorizou, para o diálogo do IE1 e do IE3: (a) os
+  avanços europeus em `FONT12.bcfnt`; (b) as quebras de linha e de caixa da versão europeia, uma a uma; (c) a janela
+  larga na CRO (0x280, grade 0x2A0). As versões v3.0 em diante, e portanto a v3.2 que serve de base aqui, já são assim.
+- Em 2026-11-10 ele confirmou que a autorização continua valendo. Portanto, **a referência do diálogo é o original
+  europeu (3DS no IE1 e no IE3, DS espanhol no IE2), e não "avanço 11 / limite 220"**. Esses valores e os hashes de
+  `tools/dialogue_lock.py` descrevem só o montador antigo (`tools/build_ie1_probe.py`) e continuam congelados: **não
+  reconstruir o archive com esse montador nem aplicar a v20 sobre o texto europeu**.
+- Continuam valendo a Norma 3 (não condensar), a Norma 4 ([`docs/LICOES.md`](docs/LICOES.md)), o
+  [`docs/PROTOCOLO_DE_TESTE.md`](docs/PROTOCOLO_DE_TESTE.md) e a proibição de mexer em fontes, caixa ou codificação sem
+  um novo pedido explícito do usuário.
+- **Pedido explícito de 2026-11-11:** ele autorizou "uma letra por byte" SÓ nas descrições de menu do IE1
+  (`command.STR`, `item.STR`, `unitbase.STR`). Não vale para o diálogo, as fontes nem a caixa. Fazer por lotes: um
+  lote piloto pequeno que o usuário testa no jogo e, só se passar, o resto. Com cópia de segurança e revisão.
+
 ## Decisões do usuário deste fork
 
 - Tradução direta do espanhol da v3.2 para português do Brasil.

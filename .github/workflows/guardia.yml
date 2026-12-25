@@ -38,7 +38,7 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Guarda de integridade (bloqueados + git)
+      - name: Guarda de integridade (bloqueados + git + versão)
         env:
           PYTHONPATH: tools/src
         run: python -X utf8 -m ie123kit.nucleo.compat.guardia todo

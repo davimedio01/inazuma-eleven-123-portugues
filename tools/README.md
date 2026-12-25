@@ -34,6 +34,8 @@ ie123 doctor
 
 - `construir` monta uma candidata da coletânea inteira a partir de camadas do projeto em espanhol. Não sobrescreve e
   sempre executa o bloqueio v20.
+- `construir` também sincroniza `usearch.dat` com `unitbase.dat` no fim ([`docs/ARQUITETURA.md`](../docs/ARQUITETURA.md)).
+  `--sin-sincronia-usearch` serve só para reproduzir hashes antigos, como o da v67.
 - `parche` gera um `.xdelta`.
 - `doctor` confere o ambiente, sem internet e sem exigir ROM.
 
@@ -56,6 +58,8 @@ falta um programa externo, `5` operação não suportada. Os demais verbos plane
 | Desenhar as letras do português | `python -m ie123kit.nucleo.fuentes.glifos_pt` |
 | Mudar o título no menu do 3DS | `python tools/patch_smdh_title.py` |
 | Juntar os erros do Azahar | `python tools/harvest_log.py` |
+| Conferir se `usearch.dat` corresponde a `unitbase.dat` | `python -X utf8 -m ie123kit.servicio.sincronia_usearch verificar <archive.fa>` |
+| Limpar caches e temporários | `python tools/limpiar_work.py --auto` |
 | Conferir o bloqueio v20 numa candidata | `python -m ie123kit.nucleo.validar.bloqueo --candidata <archive.fa>` |
 
 O último compara com as fontes exatas da v20. A montagem em português acrescenta letras às fontes, então não passa

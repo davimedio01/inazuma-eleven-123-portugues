@@ -11,6 +11,12 @@
 idioma = "pt-BR"
 nombres_europeos = false
 
+[release]
+# Versão da tradução em ESPANHOL que serve de base. É conferida por
+# `python -m ie123kit.nucleo.compat.guardia version [--tag vX.Y]` e por release.yml.
+# A versão em português fica em release/ptbr/gera_pacote.py.
+version = "3.2"
+
 [candidatas]
 # Nome das candidatas em work/shared/candidatas/.
 patron = "probe_ie1_v{n}"

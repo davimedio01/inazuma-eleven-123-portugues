@@ -137,6 +137,47 @@ um "i" fora do lugar). A solução foi uma guarda na CRO, só para esse chamador
 - Se um número vem depois do texto, ele tem posição fixa: não passar do número de letras do japonês.
 - Verificar qual fonte aquela tela usa. Números romanos existem na BCFNT, mas não na NFTR, e saem em branco.
 
+## Motores de texto e espaço entre letras
+
+O jogo não tem um motor de texto só: diálogo, menus, blog, fichas e partida passam por rotinas diferentes, e o que
+funciona numa tela pode não valer em outra. A lista completa, com endereços, está nos motores de texto do
+[`HISTORICO.md`](HISTORICO.md).
+
+- **Letras separadas demais num menu** quase nunca são culpa da fonte. A rotina recebe uma largura **forçada** (no
+  gerenciador de texto, `+0x28`; nos menus, valores do ITX) e usa passo fixo. Com zero, vale a largura da própria fonte.
+- ❌ Zerar `ArticleCharSpace` e parecidos no `.itx`: sem efeito, porque o valor vem da tabela compilada no `code.bin`. É
+  preciso mudar a leitura na CRO.
+- No gerenciador de texto, `+0x14` é o espaço extra entre letras e `+0x18`, o espaço entre linhas. ❌ Mudar esses valores
+  sem os devolver: eles vazam para as telas seguintes, inclusive o diálogo.
+- **No IE2, um só código de kanji na frase** (byte inicial a partir de `0x88`, como os grupos de letras) força passo fixo
+  na frase inteira.
+- ❌ Tratar o tamanho da cópia intermediária como se fosse o da tela: o blog do IE1 cortava o texto por causa de um espaço
+  de 128 bytes na pilha, e não da caixa.
+- `blogpost.dat`: registros de 584 bytes, e os dois últimos são o número do comentário. ❌ Usá-los para texto esvazia os
+  comentários.
+- `games.dat` cita `games.STR` por índice × 32 em `+0x2E`. O texto pode ser acrescentado no fim do arquivo.
+
+## Código e textos das CRO: o que se aprendeu depois
+
+- ❌ **"Sem referência" não quer dizer "sem uso".** O compilador também carrega textos com instruções condicionais
+  (`addeq`, `ldrne`) e listas de passo fixo, em que só o primeiro item é citado.
+- ❌ **Zeros não são espaço livre** se há relocação para aquele trecho. O único espaço demonstrável é o resto da última
+  página do segmento de código, depois do tamanho declarado: em `ina_main3ogre.cro`, `0x29BF00` a `0x29BFFF`; em
+  `ina_main2.cro` 1.4, `0x211A90` a `0x212000`. Essa é a exceção, descoberta depois, à regra de "não há espaço livre".
+- O destino de uma relocação tem de cair dentro do tamanho declarado do segmento; senão o Azahar recusa o módulo. Mudar
+  o valor de uma relocação existente é seguro.
+- ❌ Trocar uma instrução por `bl` quando `lr` ainda está em uso: a rotina não volta.
+- Executar a rotina num simulador de ARM (unicorn) acha erros que só ler o código não mostra. Escrever o CPSR antes de SP
+  e LR.
+- Um `%d` do texto europeu pode ser `%s` no japonês: conferir o que o código passa.
+
+## Diagnósticos enganosos
+
+- **Todas as estatísticas em 1** no capítulo da partida contra o Otaku é do próprio jogo: o evento 92051000 liga isso, e
+  o 92051200 desliga.
+- **Uma correção na CRO que "não fez efeito"** pode ser um save state com o programa antigo na memória. Abrir o jogo
+  desde a tela de título.
+
 ## Grupos de letras
 
 ❌ Desenhar o grupo só em FONT12: a aba do nome mostrou os kanji originais, porque usa FONT8. Ver

@@ -16,7 +16,7 @@ Os issues do GitHub estão desativados neste fork, então a lista fica aqui (Nor
    gravam os mesmos bytes. Sem isso, use `--sem-videos`.
 7. **Instalador direto do jogo japonês**, sem passar pela v3.2. O pacote ficaria maior, porque teria de levar o
    que hoje vem dela.
-8. **33 avisos do `ruff` em código do IE3**, herdados do projeto original (importações fora de ordem e parecidos). Os
+8. **34 avisos do `ruff` em código do IE3**, herdados do projeto original (importações fora de ordem e parecidos). Os
    testes passam, mas o passo "Lint" de `toolkit.yml` falha enquanto eles não forem corrigidos.
 9. **CI do GitHub parada.** Nenhum workflow rodou neste fork até 2026-12-25. Num fork, o GitHub costuma pedir que o
    dono os ative na aba Actions.

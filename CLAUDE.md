@@ -7,6 +7,10 @@
 > continuar. Única exceção já autorizada (2026-12-24): acrescentar as letras do português, descrita em
 > [`docs/TIPOGRAFIA.md`](docs/TIPOGRAFIA.md).
 
+> **Atualização de 2026-11-10 (ordem do usuário do projeto original):** o diálogo do IE1 e do IE3 segue hoje os
+> avanços, as quebras e a janela do original europeu, e não mais o "avanço 11 / limite 220" da v20. Não reconstruir
+> com o montador antigo. Detalhes no [`AGENTS.md`](AGENTS.md).
+
 O Claude Code lê este arquivo no início de cada sessão. Ele resume as **normas de trabalho**. Leia antes de agir.
 
 ## Norma 1: o trabalho fica registrado

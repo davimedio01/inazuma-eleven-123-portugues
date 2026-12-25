@@ -79,7 +79,25 @@ resultado pronto da v3.2. A descrição serve para ler o código e as [lições]
 Os testes de `tools/tests/arquitectura` verificam essas regras, e a CI
 ([`toolkit.yml`](../.github/workflows/toolkit.yml)) os executa no Windows e no Ubuntu.
 
+## Dado derivado: `usearch.dat`
+
+`usearch.dat` é a busca por nome (Olheiro, no IE1 e no IE2, e listas do Registro, no IE3). Ele **deriva** do nome do
+jogador em `unitbase.dat`: quem muda um nome precisa atualizar os dois.
+
+- **IE1 e IE2** (registros de 48 bytes): o nome em letras latinas, de até 8 letras de largura cheia, vai em `+0x10`. Não
+  tocar em `+0x00`: a lista "Por nome" lê o kana dali para separar as linhas.
+- **IE3** (registros de 44 bytes): o nome curto vai em `+0x00`, com a ordem alfabética de cada aba.
+
+A montagem em português já faz isso (`monta_tab1.py` e `monta_tab23.py`). No `ie123kit`, a regra vive em
+`nucleo.registros.usearch`, `ie3.comun.usearch_sincronia` e `servicio.sincronia_usearch`. `verificar` e `instalar`
+recusam uma candidata fora de sincronia. No IE1 e no IE2, a conferência precisa da tabela de grupos de letras do projeto
+em espanhol, que não existe neste computador; sem ela o erro é `USEARCH_SIN_DECODIFICADOR`.
+
 ## Limpeza
+
+`python tools/limpiar_work.py --auto` apaga só caches, temporários de montagem e cópias antigas da montagem instalada, e
+nunca algo mexido há menos de uma hora. `--informe` lista, sem apagar, os `.fa` e ROMs grandes esquecidos.
+
 
 `python tools/limpiar_work.py` lista o que sobra da montagem do projeto em espanhol e, com `--borrar`, apaga. Leia
 a lista antes: ele não conhece as pastas deste fork.
