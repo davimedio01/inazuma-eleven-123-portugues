@@ -1,65 +1,68 @@
-# Retoma del proyecto
+# Retomada do projeto
 
-## Terminología confirmada por el usuario
+Leia primeiro [`CLAUDE.md`](CLAUDE.md). Para montar, instalar ou publicar, siga
+[`docs/GUIA_DEPLOY.md`](docs/GUIA_DEPLOY.md).
 
-- PT = puntos de técnica; PE = puntos de resistencia (versión castellana).
-  Usar estas siglas también en indicadores gráficos y textos de ayuda.
+## BLOQUEIO DE CAIXA E TIPOGRAFIA: ordem explícita do usuário
 
-## BLOQUEO DE CAJA Y TIPOGRAFÍA — orden explícita del usuario
+- O usuário do projeto original confirmou que a aparência dos diálogos da v20 está muito boa. É a referência
+  aprovada. Não modificar caixa, dimensões, posição, tamanho da letra, glifos, espaçamento, fontes, codificação
+  nem algoritmo de quebra de linha.
+- Manter largura cheia, avanço de cálculo 11, limite 220 e três linhas por página, com as cinco fontes exatas
+  verificadas por `tools/dialogue_lock.py`.
+- As traduções novas se adaptam a essa configuração. Um texto longo não autoriza mudar a caixa, as fontes ou o
+  motor para fazê-lo caber.
+- Não eliminar, desativar, atualizar hashes nem contornar o bloqueio para compilar. Só um novo pedido explícito
+  do usuário sobre a tipografia permite rever esta proteção. Um pedido geral de continuar ou traduzir não basta.
+- 2026-12-24: o usuário do fork PT-BR autorizou acrescentar as letras do português. Isso é feito em
+  `ie123kit.nucleo.fuentes.glifos_pt` (ver [`docs/TIPOGRAFIA.md`](docs/TIPOGRAFIA.md)), sem tocar nos arquivos
+  congelados nem na caixa, no espaçamento ou nas quebras.
+- Essa aprovação trata da aparência observada; não significa que toda a ROM ou todos os capítulos tenham
+  passado pelo roteiro de teste.
 
-- El usuario confirma que la apariencia de los diálogos de v20 está muy bien.
-  Es la referencia aprobada. No modificar caja, dimensiones, posición, tamaño
-  de letra, glifos, espaciado, fuentes, codificación ni algoritmo de saltos.
-- Mantener fullwidth, avance de cálculo 11, límite 220 y tres líneas por página,
-  con las cinco fuentes exactas verificadas por `tools/dialogue_lock.py`.
-- Las nuevas traducciones deben adaptarse a esta configuración. Un texto largo
-  no autoriza a cambiar la caja, las fuentes o el motor para hacerlo caber.
-- No eliminar, desactivar, actualizar hashes ni sortear el bloqueo para compilar.
-  Solo una nueva petición explícita del usuario sobre la tipografía permite
-  revisar esta protección. Una petición general de continuar o traducir no basta.
-- 2026-12-24: el usuario del fork PT-BR autorizó añadir las letras del portugués. Se hace en
-  `ie123kit.nucleo.fuentes.glifos_pt` (ver `docs/FONTE_PTBR.md`), sin tocar los congelados ni
-  la caja, el espaciado o los saltos.
-- Esta aprobación se refiere al aspecto observado; no significa que toda la ROM
-  o todos los capítulos hayan superado el recorrido QA.
+## Decisões do usuário deste fork
 
-- Objetivo actual: traducir y depurar Inazuma Eleven 1 de la recopilación 3DS.
-- Leer `CLAUDE.md` y `docs/PROTOCOLO_QA_IE1.md`. El protocolo es una instrucción
-  explícita del usuario: cajas de diálogo sin bugs gráficos; recorrido hasta la
-  primera pachanga con varios NPC; detenerse ante cada fallo, corregirlo y repetir
-  exactamente su reproducción antes de continuar.
-- Consultar `docs/SSD_REGISTROS_IE1.md` antes de tocar el texto. El reinsertor
-  antiguo omite el tamaño de cada registro inline. Las conclusiones históricas de
-  imposibilidad no son evidencia de que el formato correcto falle.
-- Flujo acordado con el usuario el 2026-09-05: el usuario juega y prueba; el agente
-  observa el emulador y sus logs sin enviar entradas de teclado/ratón durante la
-  prueba. Preparar correcciones y volver al punto del fallo con el usuario.
-- No subir ROMs, extracciones, logs ni datos oficiales recuperados. Mantener los
-  originales y distinguir una candidata de una build verificada en juego.
+- Tradução direta do espanhol da v3.2 para português do Brasil.
+- Golpes em japonês com letras latinas; nomes da versão japonesa; dublagem japonesa.
+- Imagens e vídeos também em português. Alvo principal: 3DS real; o emulador serve para testar.
+- Ferramentas podem ser baixadas, desde que fiquem dentro da pasta do projeto.
 
-## Espacio en disco: instrucción del usuario
+## Como trabalhar
 
-- No acumular builds ni copias históricas en `work/`. Mantener solo la candidata
-  actual y sus entradas necesarias. Tras verificar la nueva candidata y su copia
-  instalada, borrar los binarios de la anterior, no archivarlos en otra carpeta.
-- No generar una ROM completa adicional si basta actualizar el mod de Azahar.
-- Eliminar intermediarios de extracción y empaquetado, cachés regenerables y logs
-  duplicados al terminar. Conservar informes pequeños útiles para el diagnóstico.
-- Nunca borrar originales, guardados, traducciones revisadas, manifiestos,
-  recursos únicos o herramientas necesarias para reconstruir la candidata.
-- Antes de borrar, comprobar las rutas absolutas, las dependencias y la candidata
-  instalada. Si el usuario ha limpiado archivos manualmente, inventariar el estado
-  real y no asumir que siguen existiendo builds citadas en notas históricas.
+- Ler `CLAUDE.md` e [`docs/PROTOCOLO_DE_TESTE.md`](docs/PROTOCOLO_DE_TESTE.md). O protocolo é instrução
+  explícita: caixas de diálogo sem defeitos gráficos; percurso até a primeira pelada com vários NPCs; parar em
+  cada falha, corrigir e repetir exatamente a reprodução antes de continuar.
+- Ler [`docs/SCRIPT_DE_EVENTO.md`](docs/SCRIPT_DE_EVENTO.md) antes de mexer no texto. O reinsersor antigo omite
+  o tamanho de cada registro. As conclusões antigas de impossibilidade não provam que o formato correto falhe.
+- Quando o usuário estiver jogando e testando, o agente observa o emulador e os registros sem enviar teclas nem
+  mouse, prepara as correções e volta ao ponto da falha com ele. O agente só joga por conta própria quando o
+  usuário pedir.
+- Não subir ROMs, extrações, registros nem dados oficiais recuperados. Guardar os originais e distinguir uma
+  montagem candidata de uma versão verificada no jogo.
 
-## Herramientas (ie123kit)
+## Espaço em disco: instrução do usuário
 
-- El código Python vive en `tools/src/ie123kit` (instalar con `pip install -e tools[dev]`); en `tools/`
-  solo hay shims generados con `python -m ie123kit.nucleo.compat.shims generar`. Mapa en `tools/README.md`.
-- Los 5 congelados (`dialogue_typography.py`, `font_patch.py`, `dialogue_lock.py`, `build_ie1_probe.py`,
-  `build_ui_revision.py`) siguen en `tools/` y no se tocan ni se copian.
-- Tests: `python -X utf8 -m pytest tools/tests -m "not requiere_rom"` (y `-m requiere_rom` en local con
-  `work/`). Guardias: `python -m ie123kit.nucleo.compat.guardia bloqueados`, `... guardia git` y
+- Não acumular montagens nem cópias antigas em `work/`. Manter só a candidata atual e as entradas de que ela
+  precisa. Depois de verificar a candidata nova e a cópia instalada, apagar os binários da anterior, em vez de
+  arquivá-los em outra pasta.
+- Não gerar uma ROM completa a mais se basta atualizar o mod do Azahar.
+- Eliminar intermediários de extração e empacotamento, caches que se regeneram e registros duplicados. Guardar
+  os relatórios pequenos que ajudam no diagnóstico.
+- Nunca apagar originais, jogos salvos, traduções revisadas, manifestos, recursos únicos ou ferramentas
+  necessárias para refazer a candidata.
+- Antes de apagar, conferir os caminhos absolutos, as dependências e a candidata instalada. Se o usuário limpou
+  arquivos à mão, levantar o estado real e não supor que ainda existam montagens citadas em notas antigas.
+
+## Ferramentas (ie123kit)
+
+- O código Python vive em `tools/src/ie123kit` (instalar com `pip install -e tools[dev]`). Em `tools/` há só
+  atalhos gerados com `python -m ie123kit.nucleo.compat.shims generar`. Mapa em
+  [`tools/README.md`](tools/README.md).
+- Os 5 congelados (`dialogue_typography.py`, `font_patch.py`, `dialogue_lock.py`, `build_ie1_probe.py`,
+  `build_ui_revision.py`) continuam em `tools/` e não se tocam nem se copiam.
+- Testes: `python -X utf8 -m pytest tools/tests -m "not requiere_rom"` (e `-m requiere_rom` no computador local,
+  com `work/`). Guardas: `python -m ie123kit.nucleo.compat.guardia bloqueados`, `... guardia git` e
   `python -m ie123kit.nucleo.compat.shims comprobar`.
-- No se desactiva ni se salta la CI `.github/workflows/toolkit.yml` (filtrada a `tools/**`) ni
-  `.github/workflows/guardia.yml`, que corre **sin filtro de rutas** en todos los commits y es la que
-  impide subir ROMs o datos extraídos en cualquier carpeta. No añadir `paths` a `guardia.yml`.
+- Não se desativa nem se pula a CI `.github/workflows/toolkit.yml` (filtrada a `tools/**`) nem
+  `.github/workflows/guardia.yml`, que roda **sem filtro de pastas** em todos os commits e é a que impede subir
+  ROMs ou dados extraídos em qualquer pasta. Não acrescentar `paths` a `guardia.yml`.

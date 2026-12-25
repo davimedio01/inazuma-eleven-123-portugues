@@ -1,0 +1,60 @@
+# Vídeos e áudio
+
+## Vídeos
+
+São 140 arquivos `.moflex` dentro do `archive.fa`, com vídeo Mobiclip e **sem som**: a voz toca à parte, de um
+arquivo `.SAD`.
+
+- Imagem de 320x240 guardada **em pé** (240x320), 24 quadros por segundo.
+- O byte de orientação de cada marca de sincronia tem de ser `0x16`. Com `0x06`, a imagem sai deitada errada. O
+  mobipeg grava `0x06`; é preciso corrigir depois.
+- O jogo tem arquivos de legenda (`movie/txt/*.dat`), mas **o 3DS não os mostra**. A legenda japonesa faz parte da
+  imagem, na faixa preta de baixo. A tradução tem de ser desenhada no vídeo.
+- Os tempos dos `.dat` são em **1/30 de segundo**, qualquer que seja a velocidade do vídeo. Tratá-los como quadros
+  atrasa a legenda.
+
+### Como os vídeos em português são feitos
+
+1. Vídeo **japonês** de origem, para não regravar duas vezes o que a v3.2 já regravou.
+2. A faixa de baixo é coberta de preto a partir da linha 206 (210 nos trailers `pv_`), e a legenda é escrita nela em
+   Arial 15 negrito.
+3. O mobipeg v2.1 x86 grava o resultado; depois se corrige o byte de orientação.
+
+A regravação parte dos vídeos espanhóis em 15 casos com letreiro na imagem: a lousa do placar (`am0601`), o painel
+de campeões (`a3m46a`) e os 13 logotipos das prévias do capítulo seguinte (`a2y*` e `a3y*`). O cartaz de `a3m31a`
+parte do japonês. Sete vídeos não têm texto a traduzir e usam o arquivo japonês; os outros 7 dos 140 ficam como na
+v3.2.
+
+Programas: `grava.py`, `codifica.py`, `todos.py` e `placas*.py`, em
+[`release/ptbr/ferramentas/`](../release/ptbr/ferramentas/).
+
+### Como vão no pacote público
+
+[`gera_videos.py`](../release/ptbr/gera_videos.py) compara cada quadro pronto com o original e guarda só os blocos de
+2x2 pontos que mudaram. Quadros com a mesma legenda usam o mesmo remendo. No fim são 3,5 MB para 126 vídeos.
+
+[`videos.py`](../release/ptbr/videos.py), no computador de quem instala, abre o vídeo do usuário, aplica os remendos
+e grava com o mobipeg. O SHA-256 de cada vídeo tem de ser igual ao da montagem, o que só acontece com a **mesma
+versão do mobipeg** e uma única linha de execução por vídeo.
+
+Formato de um remendo: `u8` fonte de base (0 japonês, 1 espanhol), `u16` número de trechos, trechos
+`{u16 bloco inicial, u8 quantidade, u8 tipo}` e os pontos em YUV 4:2:0. O tipo 0 copia da outra fonte; o tipo 1 traz
+pontos novos.
+
+### mobipeg
+
+- Usar a v2.1 para Windows **x86**. A x64 falhou com vídeos complexos.
+- O arquivo da v2.1 foi trocado no GitHub depois que o projeto original o fixou. O hash atual é
+  `168e0cb0…ca17a`, igual ao publicado lá, e está em `videos.py` e em `tools/setup_mobipeg.ps1`.
+- Ele não tem os filtros `ass` nem o leitor de PNG. Por isso o instalador desenha os remendos em Python, e a
+  montagem usa também um `ffmpeg` comum.
+
+## Áudio
+
+Esta tradução **não muda o áudio**: as vozes são as japonesas. Notas do projeto original, úteis se isso mudar:
+
+- As vozes são arquivos `.SAD` (SADL) soltos na `romfs`, e podem ser trocadas por arquivos de mesmo nome. A
+  frequência está no cabeçalho de cada um.
+- Os bancos (`sound.pb`, `sound.pkb`, `.SED`, `.SWD`, `.SMD`) misturam efeitos, instrumentos e gritos. Não trocar
+  inteiros.
+- `tools/setup_vgmstream.ps1` baixa um leitor para conferir os `.SAD`.

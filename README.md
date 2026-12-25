@@ -1,71 +1,63 @@
-> **Português do Brasil:** este fork traduz a coletânea para português. O instalador está nas
-> [versões publicadas](https://github.com/davimedio01/inazuma-eleven-123-portugues/releases), e os
-> detalhes, em [`docs/PTBR.md`](docs/PTBR.md). O texto abaixo é do projeto original, em espanhol.
+# Inazuma Eleven 1·2·3!! Endou Mamoru Densetsu em português do Brasil
 
-# Inazuma Eleven 1·2·3!! Endō Mamoru Densetsu — traducción al español
+Tradução de fãs, gratuita e não oficial, da coletânea de Nintendo 3DS que só saiu no Japão.
+Traz os três jogos: Inazuma Eleven, Inazuma Eleven 2 (Fire e Blizzard) e Inazuma Eleven 3 (Spark,
+Bomber e The Ogre).
 
-Traducción de aficionados, sin ánimo de lucro, de la recopilación de Nintendo 3DS que
-solo salió en Japón.
+**Aqui não há ROMs nem arquivos do jogo.** O pacote leva só as diferenças da tradução, e você usa a
+sua própria cópia. Veja [`LEGAL.md`](LEGAL.md).
 
-**Aquí no hay ROMs.** Solo el parche y las herramientas. Pones tu copia, que debe ser
-legal. Ver [`LEGAL.md`](LEGAL.md).
+## O que está em português
 
-## Qué está traducido
+- Diálogos, objetivos, menus, itens, telas de ajuda e imagens com texto dos três jogos.
+- Legendas e letreiros dos vídeos, a partir da v0.2.0.
 
-- **Inazuma Eleven 1**: historia, menús, objetos, técnicas y jugadores, con nombres
-  europeos oficiales (Mark Evans, Axel Blaze, Raimon…).
-- **Voces y cinemáticas** en español.
-- **Interfaz de la recopilación**.
-- Los juegos **2 y 3 siguen en japonés**.
+O que foi mantido em japonês, por escolha:
 
-Detalle en [`docs/PROGRESO.md`](docs/PROGRESO.md).
+- **Vozes:** a dublagem original.
+- **Nomes:** os da versão oriental (Endou Mamoru, Gouenji Shuuya, Raimon).
+- **Golpes:** em japonês com letras latinas (God Hand, Fire Tornado, Koutei Penguin 2-gou).
 
-## Cómo jugarlo
+## Como jogar
 
-> **Por ahora solo emulador.** El `.3ds` que genera IE-repack funciona en Azahar y Lime3DS,
-> pero no pasa la verificación en una 3DS real. Es un fallo de la herramienta, ya comunicado.
+Baixe a versão mais nova em
+[Releases](https://github.com/davimedio01/inazuma-eleven-123-portugues/releases) e siga o `LEIA-ME.txt`
+do pacote. Você vai precisar de:
 
-**Necesitas:** tu copia de *Inazuma Eleven 1·2·3!!* (3DS, `CTR-P-AETJ`) volcada y
-**descifrada**, en `.3ds` o `.cia`; el paquete `inazuma123-es-v1.0-pack.zip` de [Releases](../../releases); la herramienta [IE-repack](https://github.com/Javiju555/IE-repack)
-de Javiju555; y unos 12 GB libres.
+- a sua cópia japonesa do jogo, descriptografada, em `.3ds` ou `.cia`, e a atualização 1.1 (arquivo 1.4.0);
+- a [tradução em espanhol v3.2](https://github.com/luishidalgoa/inazuma-eleven-123-spanish/releases/tag/v3.2),
+  que serve de base;
+- Python 3.10 ou mais novo.
 
-1. Descomprime IE-repack entero (necesita su carpeta `sidecars` al lado) y el paquete en
-   otra carpeta.
-2. Abre IE-repack y elige el modo **Pack (manifiesto)**.
-3. Base: tu copia japonesa. Pack: la carpeta `pack` (la que trae `manifiesto.json`).
-   Elige dónde guardar y pulsa el botón.
-4. Abre el `.3ds` resultante en **Azahar** o **Lime3DS**: Archivo → Cargar archivo.
+Funciona no 3DS com Luma3DS e no emulador Azahar. O passo a passo, com os erros mais comuns, está no
+[guia de montagem, instalação e publicação](docs/GUIA_DEPLOY.md).
 
-La herramienta verifica el hash de cada archivo antes y después de parchear. Si sale
-**«ningún origen cuadra con el manifiesto»**, tu copia no es la ROM japonesa original:
-no vale una ya traducida, ni una cifrada, ni otra región.
+## Situação
 
-Si usas la carpeta de mods de Azahar (`load/mods/<TitleID>/romfs/`), desactívala para
-probar el `.3ds`: sus archivos tienen prioridad sobre cualquier ROM que cargues.
+Os textos, as imagens e os vídeos dos três jogos estão traduzidos. Em emulador, a tradução foi jogada até o
+fim da primeira partida de cada jogo. **Faltam testar o 3DS real e o resto da história.** Detalhes em
+[`docs/ESTADO.md`](docs/ESTADO.md) e [`docs/PENDENCIAS.md`](docs/PENDENCIAS.md).
 
-> Las releases **v1 y v1.1** siguen publicadas para DeltaPatcher, pero exigen un volcado
-> byte a byte idéntico al nuestro. Ver [`docs/DISTRIBUCION_DELTAPATCHER.md`](docs/DISTRIBUCION_DELTAPATCHER.md).
+## Para quem quer mexer
 
-## Límites conocidos
+| Quero... | Documento |
+|---|---|
+| Montar, instalar ou publicar uma versão | [`docs/GUIA_DEPLOY.md`](docs/GUIA_DEPLOY.md) |
+| Corrigir um texto ou relatar um erro | [`docs/CONTRIBUTING.md`](docs/CONTRIBUTING.md) |
+| Preparar o ambiente e entender o código | [`docs/DESENVOLVIMENTO.md`](docs/DESENVOLVIMENTO.md) |
+| Conhecer os formatos do jogo | [`docs/FORMATOS.md`](docs/FORMATOS.md) |
+| Saber o que já foi tentado e não funciona | [`docs/LICOES.md`](docs/LICOES.md) |
+| Trabalhar com uma IA no projeto | [`CLAUDE.md`](CLAUDE.md) e [`AGENTS.md`](AGENTS.md) |
 
-Parchear el código del juego es inviable, los eventos de sistema y de intro no pueden
-crecer, y parte del diálogo no tiene datos de traducción. No es un fallo del motor: es el
-techo de lo que hay. Cada intento fallido está documentado en
-[`docs/FURIGANA_LECCIONES.md`](docs/FURIGANA_LECCIONES.md); léelo antes de reintentar nada.
-
-## Colaborar
-
-- **Desarrollo** (clonar, requisitos, build): [`docs/DESARROLLO.md`](docs/DESARROLLO.md)
-- **Traducir texto** (estilo, glosario): [`docs/CONTRIBUTING.md`](docs/CONTRIBUTING.md)
-- **Formatos técnicos**: [`docs/FORMATOS.md`](docs/FORMATOS.md) ·
-  [`docs/EVENT_SCRIPT_FORMAT.md`](docs/EVENT_SCRIPT_FORMAT.md)
-- **Herramientas** (paquete `ie123kit`): [`tools/README.md`](tools/README.md)
+O código das ferramentas (`tools/`) continua em espanhol, porque vem do projeto original e assim é mais
+fácil receber as correções dele.
 
 ## Créditos
 
-- Dirección y traducción: **luishidalgoa**
-- Colaboración: **TitoGalan**
-- Herramienta de parcheo [IE-repack](https://github.com/Javiju555/IE-repack): **Javiju555**
-- Terceros: ver [`tools/README.md`](tools/README.md)
+- Projeto original em espanhol, base técnica e texto de origem: **luishidalgoa**, com **TitoGalan** e
+  colaboradores ([repositório](https://github.com/luishidalgoa/inazuma-eleven-123-spanish)).
+- Versão em português: **davimedio01**.
+- Conversor de vídeo [mobipeg](https://github.com/quatric/mobipeg): **quatric**.
+- Outras ferramentas: [`tools/README.md`](tools/README.md).
 
-No asociado a LEVEL-5. Las marcas y el contenido del juego pertenecen a sus dueños.
+Sem relação com a LEVEL-5 nem com a Nintendo. As marcas e o conteúdo do jogo são dos seus donos.

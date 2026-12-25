@@ -1,0 +1,166 @@
+# Lições: o que NÃO funciona, e por quê
+
+> **Leia antes de mexer em `tools/reinsert.py`, no furigana, nos limites de texto ou nas CRO.**
+> Cada caminho marcado com ❌ foi testado **em emulador** e FALHOU. Não repita. Cada linha custou uma montagem de
+> cerca de 15 minutos e um teste do usuário.
+
+Traduzido e condensado do documento em espanhol do projeto original, cujo código ainda cita a numeração ❌#1 a
+❌#17. O texto completo, com toda a história de cada tentativa, está no
+[`HISTORICO.md`](HISTORICO.md). Quando este documento diz "confirmado", foi no projeto original, salvo indicação.
+
+## O que vale hoje, em resumo
+
+- O diálogo do IE1 e do IE2 vive em `eve.pkb`, em eventos SSD. O código do evento cita cada texto **pelo índice**,
+  não pela posição. Por isso o texto pode crescer, desde que se atualize o **byte de tamanho de cada registro**
+  (ver [`SCRIPT_DE_EVENTO.md`](SCRIPT_DE_EVENTO.md)). As falhas antigas ao crescer vinham de não atualizar esse
+  byte e de "corrigir" índices como se fossem posições.
+- O diálogo do IE3 vive em `evet.pkb` e é citado **por posição em bytes**, na forma `@posição,tamanho` dentro do
+  `eve`. Se um registro muda de tamanho, todas as citações seguintes têm de ser refeitas (ver [`IE3.md`](IE3.md)).
+- Em português não se usa furigana. Os marcadores `%NF` saem junto com as leituras correspondentes, sem deixar
+  sobras de nenhum dos dois lados.
+- Mudar um valor fixo no lugar, numa CRO, funciona, se nenhuma entrada de relocação cobre aqueles bytes. **Pôr
+  código novo nos "espaços vazios" não funciona** (ver abaixo).
+- O motor quebra a linha **por número de letras**, não por largura.
+
+## ❌ Código novo nos espaços vazios
+
+- **CRO (`ina_main1.cro`, arquivo `0x50E14`):** parece espaço livre, mas é área de **relocação**. O carregador
+  escreve por cima e o jogo fecha em `0xAD9E1C`. A conclusão antiga de que "o remendo do ruby funciona" era falsa:
+  o jogo fechava antes de chegar lá.
+- **`code.bin`:** os trechos de zeros são dados que o jogo lê. Usá-los dá tela preta. Aumentar o `.code` faz o
+  Azahar fechar ao carregar. Saltar do `code.bin` para a CRO falha, porque ela é carregada cerca de 30 segundos
+  depois.
+- Os scripts que faziam isso (`patch_cro.py`, `patch_code.py`) estão em `tools/_archivo/` e não devem ser usados.
+
+O que funciona: trocar uma instrução ou constante **no próprio lugar**, reaproveitar instruções comprovadamente
+mortas dentro do mesmo segmento, e verificar sempre a tabela de relocação.
+
+## ❌ Diálogo e furigana (IE1 e IE2)
+
+| # | Tentativa | Resultado | Motivo |
+|---|---|---|---|
+| 1 | Tirar os marcadores `%NF` e deixar as leituras | Trava ao criar jogo novo | O motor consome uma leitura por marcador; sobrando leituras, a abertura (92010200) se perde |
+| 2 | Pôr os marcadores no fim da linha | Trava | `%NF` desenha sobre a letra seguinte, que não existe |
+| 3 | Marcador seguido de espaços de 1 byte | Trava | Ele espera N letras de largura cheia (2 bytes) |
+| 4 | Completar páginas vazias só com marcadores | Trava ao criar jogo novo | Uma página sem texto confunde o motor |
+| 5 | Número de páginas `\f` diferente do japonês, mantendo o furigana | Trava | Os marcadores são contados por página |
+| 6 | Deixar um `%NF` solto no texto traduzido | Trava em certos lugares | O marcador perde as letras que esperava |
+| 7 | Carregar um save state feito com outra montagem | "Trava" sempre | Não é defeito da tradução: o save state guarda a memória da outra montagem |
+| 8 | Corrigir todo número que coincida com o começo de um texto | Erro fatal na primeira fala | São números comuns (coordenadas, contadores), não posições |
+| 9 | Fazer crescer uma linha que mantém o furigana | Erro fatal ao avançar | A rotina do ruby se perde com o texto maior |
+| 10 | Deslocar uma linha com furigana porque outra cresceu | Texto vazio e congelamento | O mesmo da ❌#9 |
+| 11 | Corrigir posições conforme o tipo do trecho apontado | Erro fatal depois de cerca de 20 minutos | Contadores coincidem por acaso com posições de texto |
+| 12 | Tirar o furigana de todos os eventos, esvaziando leituras com outro tamanho | Tela preta ao criar jogo novo | Leituras e marcadores ficam desiguais |
+| 13 | Crescer eventos com citações a etiquetas de 1 byte | Diálogo vazio | Essas etiquetas dividem o código com números comuns |
+
+As de número 8, 10, 11 e 13 deixaram de importar quando se descobriu que as citações são **índices**: o código do
+evento não deve ser alterado.
+
+**Eventos muito sensíveis.** `92010100` a `92010509` (criar jogo) e `81000040` (tutorial, 473 marcadores) travaram
+com várias das tentativas acima. A v3.2 e a montagem em português já os trazem traduzidos, com o formato correto
+dos registros. Ao mexer neles, teste um jogo novo e a conversa inteira.
+
+**NPC sem texto e controles presos** (área do clube, 92010510): sobravam leituras depois de tirar os marcadores.
+A correção é eliminar as leituras das linhas traduzidas e só delas, para que marcadores e leituras continuem em
+número igual.
+
+## ❌ Emparelhar textos pela ordem das linhas
+
+Alinhar o diálogo do DS com o do 3DS pela posição deixou **931 frases trocadas** por outras do mesmo evento: em 621
+eventos o DS tem instruções a mais. O certo é usar o **número de cada texto** e alinhar o padrão de saltos
+(`tools/audit_dialogo_ids.py`). Não usar `tools/ds_official.py` para gerar textos de novo.
+
+## Limites de texto
+
+| Lugar | Limite | Observação |
+|---|---|---|
+| Registro de texto (SSD ou `evet`) | 247 bytes mais o NUL | O tamanho é um byte e múltiplo de quatro |
+| Linha de diálogo, janela de fábrica | 22 letras | O motor conta 12 pontos por letra: (240 + 32) / 12 |
+| Linha de diálogo, janela ampliada | 37 letras | Exige mudar as duas larguras na CRO (abaixo) |
+| Página de diálogo | 3 linhas | `%s` se expande antes da conta: deixe folga |
+| Página no IE2 | 2 × letras + (linhas − 1) ≤ 131 bytes | Passar disso corta o texto e corrompe a pilha |
+| Rótulo do lugar no minimapa | 10 casas, contando espaços | Com mais, a placa sai **vazia** |
+| Aba do nome de quem fala (IE1) | 7 letras | Grupos de letras ajudam |
+| Nome de item | 9 casas (18 bytes) | ❌ Letras de 1 byte não resolvem: o menu parte a linha depois de 10 letras |
+| Título de time (`rpgtitle.STR`) | 9 letras | O campo tem 32 bytes, mas o jogo copia para um espaço de 18 |
+| Nome de time na tela de pelada | 9 letras | |
+| Objetivo (IE2) | 40 bytes | |
+| Textos das CRO | O tamanho em bytes do japonês | O jogo copia para um espaço desse tamanho; sobra vira lixo na tela |
+
+### ❌ Quebrar linhas pela largura real das letras (também ❌#15, no IE3)
+
+Medir o desenho dá linhas que parecem caber, mas o motor conta 12 pontos fixos por letra e parte a palavra no meio.
+Aplicar **as duas** contas: número de letras (onde o motor quebra) e largura do desenho (se sai da caixa).
+
+### ❌ Alargar a caixa mudando um argumento do evento
+
+O argumento 4 de `0x301c` escreve a largura, mas cada `0x301a` a escreve de novo antes da fala. Só mudar as
+constantes na CRO funciona:
+
+| Jogo | Arquivo | Quebra de linha (`0xF0`) | Desenho (`0x120`) |
+|---|---|---|---|
+| IE2 | `ina_main2.cro` | `0x66A24` e `0x4CABC` | `0x4D6A0` |
+| IE3 | `ina_main3ogre.cro` | `0x04F3CC` e `0x039CEC` | `0x03A928` |
+
+Mudar só a quebra, sem o desenho, continua mostrando a linha cortada.
+
+## IE3
+
+### ❌ #14: acrescentar páginas `\f`
+
+De 79 715 linhas japonesas, só 22 têm `\f`. O motor desenha uma caixa por fala e o `\f` apenas volta ao começo, sem
+limpar nem esperar o botão. O que vier depois se sobrepõe ou se perde. **Não acrescentar páginas.**
+
+### ❌ #16: mudar o tamanho de um registro do `evet` sem refazer as citações
+
+As falas seguintes perdem os primeiros bytes, exatamente na soma das diferenças anteriores (medido em três
+capturas). O caminho certo é refazer todas as citações `@posição,tamanho` do evento, como em [`IE3.md`](IE3.md).
+
+### ❌ #17: achar a citação por estatística
+
+Procurar qual argumento "coincide com começos de registro" apontou `0x301a`, argumento 2, com 95 % de acerto, e era
+falso: valores pequenos como 0 e 2 coincidem sempre. Antes de confiar numa correlação, pegar **um** evento e ver se
+os valores têm a ordem de grandeza certa. Ao descartar uma hipótese, remover também o código que a usava.
+
+### Nome de quem fala
+
+A aba usa FONT8 com 8 pontos fixos por letra e um limite de 64, então a oitava letra pulava de linha ("Maserat" e
+um "i" fora do lugar). A solução foi uma guarda na CRO, só para esse chamador, que respeita o espaço de 15 letras.
+
+## Textos dentro das CRO
+
+- Antes de trocar um texto, procurar citações **para dentro** dele, e não só para o começo. A opção "montanha" do
+  IE1 usava os últimos bytes do nome de uma escola.
+- Nunca deixar um texto vazio: o jogo desenha lixo. Usar um espaço de largura cheia.
+- Listas lidas em sequência (`strlen + 1`) exigem que o bloco inteiro mantenha o tamanho. Os bytes podem ser
+  redistribuídos entre os itens se nada aponta para dentro do bloco.
+- Se um número vem depois do texto, ele tem posição fixa: não passar do número de letras do japonês.
+- Verificar qual fonte aquela tela usa. Números romanos existem na BCFNT, mas não na NFTR, e saem em branco.
+
+## Grupos de letras
+
+❌ Desenhar o grupo só em FONT12: a aba do nome mostrou os kanji originais, porque usa FONT8. Ver
+[`TIPOGRAFIA.md`](TIPOGRAFIA.md).
+
+## Imagens
+
+- Respeitar o retângulo QNA de cada peça (`tools/qna_regions.py`), e não a célula do atlas.
+- Não mudar coordenadas, tamanho nem metadados do CTPK.
+- Comprimir de verdade com SSZL (`tools/sszl.py`). Embrulhar sem comprimir deixou um fundo seis vezes maior, e o
+  jogo não o carregou.
+- Procurar cópias da mesma textura em outros `.arc`.
+- Ignorar pontos transparentes ao medir a cor dominante.
+
+## Vídeos
+
+Resumo aqui, detalhes em [`MIDIA.md`](MIDIA.md): o 3DS não mostra os `.dat` de legenda; a orientação tem de ser
+`0x16`; a versão x64 do mobipeg falha com vídeo complexo no Windows.
+
+## Como investigar um travamento novo
+
+1. Ligar o registro imediato do Azahar: `instant_debug_log=true` em
+   `%APPDATA%\Azahar\config\qt-config.ini`. Sem isso o registro fica vazio quando o jogo fecha.
+2. Anotar o PC do erro. `python tools/harvest_log.py` agrupa os erros por PC.
+3. Localizar o evento (`DEBUG_IDS` ou busca do texto) e comparar com o original byte a byte.
+4. Reduzir pela metade até achar o registro culpado.
+5. Testar sempre com um **jogo novo**, nunca com save state de outra montagem.
