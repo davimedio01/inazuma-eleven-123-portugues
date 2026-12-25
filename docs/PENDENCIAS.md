@@ -16,10 +16,6 @@ Os issues do GitHub estão desativados neste fork, então a lista fica aqui (Nor
    gravam os mesmos bytes. Sem isso, use `--sem-videos`.
 7. **Instalador direto do jogo japonês**, sem passar pela v3.2. O pacote ficaria maior, porque teria de levar o
    que hoje vem dela.
-8. **34 avisos do `ruff` em código do IE3**, herdados do projeto original (importações fora de ordem e parecidos). Os
-   testes passam, mas o passo "Lint" de `toolkit.yml` falha enquanto eles não forem corrigidos.
-9. **CI do GitHub parada.** Nenhum workflow rodou neste fork até 2026-12-25. Num fork, o GitHub costuma pedir que o
-   dono os ative na aba Actions.
 
 ## Concluídas
 
@@ -31,6 +27,7 @@ Os issues do GitHub estão desativados neste fork, então a lista fica aqui (Nor
 - Hash do mobipeg v2.1 corrigido em `tools/setup_mobipeg.ps1`: o arquivo foi trocado no GitHub depois que o
   projeto o fixou, e o novo confere com o hash publicado lá (2026-12-25).
 - Documentação do repositório em português (2026-12-25).
+- Os 34 avisos do `ruff` no código do IE3, que faziam falhar o passo "Lint" da CI (2026-12-25).
 - Primeira versão pública, v0.1.0 (2026-12-25).
 - Créditos da coletânea e do IE1, tela da abertura e tela inicial da tradução em português. Estavam em `.lzs` e num
   vídeo da tela de cima, que a primeira separação de imagens não olhou (2026-12-25).

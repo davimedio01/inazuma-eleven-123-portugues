@@ -34,7 +34,7 @@ def auto():
             log.parent.mkdir(exist_ok=True)
             with log.open('a', encoding='utf-8') as f:
                 f.write(f'{time.strftime("%Y-%m-%d %H:%M:%S")} borrados={borrados} liberado_mb={liberado / 2**20:.1f}\n')
-    except Exception:  # noqa: BLE001
+    except Exception:  # noqa: BLE001, S110
         pass
     return 0
 
