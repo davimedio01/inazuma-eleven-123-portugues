@@ -1,44 +1,59 @@
 ﻿Inazuma Eleven 1-2-3!! Endou Mamoru Densetsu (3DS) em português do Brasil
-Versão inicial v0.1.0 - tradução de fãs, gratuita e não oficial
+Versão v0.2.0 - tradução de fãs, gratuita e não oficial
 
 ESTE PACOTE NÃO TRAZ O JOGO
-Ele traz só as diferenças da tradução. Você precisa ter:
-- a sua própria cópia japonesa do jogo, com a atualização 1.1 (o arquivo dela se chama 1.4.0);
-- a tradução em espanhol v3.2 de luishidalgoa (a de 13 de dezembro de 2026), com os nomes
-  "Occidentales": https://github.com/luishidalgoa/inazuma-eleven-123-spanish/releases
-- Windows, Linux ou macOS com Python 3.10 ou mais novo: https://www.python.org/downloads/
-- 1,7 GB livres no computador e no cartão SD.
+Ele traz só as diferenças da tradução e as legendas dos vídeos. Você precisa ter:
+- a sua própria cópia japonesa do jogo, descriptografada, em .3ds ou .cia, e a atualização 1.1
+  (o arquivo dela se chama 1.4.0);
+- a tradução em espanhol v3.2 de luishidalgoa (a de 13 de dezembro de 2026):
+  https://github.com/luishidalgoa/inazuma-eleven-123-spanish/releases
+- Python 3.10 ou mais novo: https://www.python.org/downloads/
+- internet, para o instalador baixar o conversor de vídeo gratuito mobipeg v2.1 (24 MB);
+- 3 GB livres no computador, além da tradução em espanhol, e 1,8 GB no cartão SD.
 
 COMO INSTALAR
 1. Prepare a tradução em espanhol com o instalador dela. A opção "Solo preparar" basta: ela cria
    no computador a pasta "Inazuma123-es-3.2". Escolha também o arquivo da atualização e os nomes
    "Occidentales" (os nomes japoneses entram depois, com o português).
-2. Descompacte este pacote inteiro e abra "Instalar.bat". No Linux e no macOS:
-   python3 instalar.py
-3. Informe a pasta da tradução em espanhol e uma pasta nova para a versão em português.
-   O programa confere tudo antes e depois, e não altera a pasta em espanhol.
-4. No 3DS com Luma3DS: se já existir no cartão a pasta luma/titles/00040000000BB800, renomeie-a
+2. Descompacte este pacote inteiro e abra "Instalar.bat".
+3. Informe a pasta da tradução em espanhol, o arquivo do jogo japonês e uma pasta nova para a
+   versão em português. O programa confere tudo e não altera os seus arquivos.
+4. Espere. Os vídeos são gravados no seu computador, a partir da sua cópia do jogo. Isso leva de
+   20 minutos, num computador rápido, a mais de uma hora. Se parar no meio, rode de novo com a
+   mesma pasta: os vídeos prontos são aproveitados.
+5. No 3DS com Luma3DS: se já existir no cartão a pasta luma/titles/00040000000BB800, renomeie-a
    para guardar uma cópia. Copie a pasta "luma" criada para a raiz do cartão SD. Ligue o console
    segurando SELECT, marque "Enable game patching" e salve com START. Use Luma3DS 13.1 ou mais novo.
-5. No Azahar: clique com o botão direito no jogo, abra a pasta de mods e copie para lá a pasta
+6. No Azahar: clique com o botão direito no jogo, abra a pasta de mods e copie para lá a pasta
    "romfs" que está em luma/titles/00040000000BB800.
 
 Para desinstalar, apague a pasta 00040000000BB800 do cartão. O jogo instalado não é alterado.
 
+OPÇÕES PELO TERMINAL
+  python instalar.py PASTA_DO_ESPANHOL PASTA_NOVA --jogo ARQUIVO_DO_JOGO
+  --sem-videos        não grava os vídeos: é rápido e dispensa o arquivo do jogo, mas as legendas
+                      ficam em espanhol
+  --conversor PASTA   usa um mobipeg v2.1 já baixado, para quem está sem internet
+  --paralelos N       quantos vídeos gravar ao mesmo tempo
+No Linux e no macOS a gravação dos vídeos não foi testada. Use --conversor ou --sem-videos.
+
 O QUE ESTÁ EM PORTUGUÊS
-Diálogos, menus, itens, telas de ajuda e imagens com texto dos três jogos e do Ogre. As vozes são as
-japonesas, os nomes são os japoneses (Endou Mamoru) e os golpes ficam em japonês com letras latinas.
+Diálogos, menus, itens, telas de ajuda, imagens com texto e legendas dos vídeos dos três jogos e do
+Ogre. As vozes são as japonesas, os nomes são os japoneses (Endou Mamoru) e os golpes ficam em
+japonês com letras latinas.
 
 LIMITES DESTA VERSÃO
-- As legendas dos vídeos continuam em espanhol. Os vídeos em português não podem ser distribuídos,
-  porque um vídeo regravado é o próprio vídeo do jogo.
 - Foi testada em emulador só até o fim da primeira partida de cada jogo. O resto da história e o
   console de verdade ainda não foram testados.
 - Ao carregar um jogo salvo com outra versão, o nome do lugar pode aparecer embaralhado até você
   mudar de área.
-- Alguns créditos e telas secundárias ainda podem estar em espanhol.
+- Alguns créditos e telas secundárias ainda podem estar em espanhol ou japonês.
+
+GUIA COMPLETO E PROBLEMAS COMUNS
+https://github.com/davimedio01/inazuma-eleven-123-portugues/blob/ptbr-v0.2.0/docs/GUIA_DEPLOY.md
 
 CRÉDITOS
 Base técnica e tradução de origem: luishidalgoa, TitoGalan e colaboradores do projeto em espanhol.
+Conversor de vídeo mobipeg: quatric.
 Versão em português: davimedio01.
 Não associado à LEVEL-5 nem à Nintendo. As marcas e o conteúdo do jogo são dos seus donos.

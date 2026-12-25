@@ -12,5 +12,10 @@ sem a ROM, a v3.2 extraída e os textos traduzidos, servem de referência.
 | `monta_cro.py`, `espaco_cro.py`, `cro_*.py` | Textos dentro das CRO e rotina de espaço entre letras |
 | `ligas.py`, `pares.py`, `folga.py`, `caneta.py`, `pt_cod.py` | Códigos e larguras das letras |
 | `img_*.py`, `ul*.py`, `logos.py`, `ajuda_let.py` | Imagens com texto |
-| `placas*.py`, `codifica.py` | Letreiros dentro dos vídeos e regravação |
+| `legendas.py` | Lê os textos e os tempos das legendas do jogo e da v3.2 |
+| `grava.py`, `codifica.py`, `todos.py` | Desenham as legendas e regravam os vídeos |
+| `placas*.py` | Letreiros dentro dos vídeos |
 | `cxi.py`, `so_cro.py` | Cópia de teste para o emulador |
+
+O passo a passo da montagem está em [`docs/GUIA_DEPLOY.md`](../../../docs/GUIA_DEPLOY.md). Ao mudar um programa em
+`work/shared/levantamento/`, copie-o para cá.

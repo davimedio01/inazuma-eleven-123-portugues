@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """Gera o pacote público da tradução: só as diferenças em relação à tradução em espanhol v3.2.
 
-    python release/ptbr/gera_pacote.py ROMFS_ES ROMFS_PT SAIDA
+    python release/ptbr/gera_pacote.py ROMFS_ES ROMFS_PT ROMFS_JP VIDEOS SAIDA
 
 Os blocos comprimidos (SSZL e LZ10) são abertos antes de comparar, para que o pacote leve apenas os
-bytes que mudaram e nunca dados do jogo recomprimidos. Arquivos .moflex (vídeos) ficam de fora: um
-vídeo regravado é o vídeo do jogo inteiro.
+bytes que mudaram e nunca dados do jogo recomprimidos. Nenhum .moflex (vídeo) entra: VIDEOS é a pasta
+com videos.xz e videos.json (legendas e letreiros, feitos por gera_videos.py) e pt/ (vídeos prontos,
+usados só para calcular o resultado esperado).
 """
 import bisect
 import collections
@@ -181,8 +182,8 @@ def indice(h):
     return r
 
 
-def main(es, pt, saida):
-    es, pt, saida = Path(es), Path(pt), Path(saida)
+def main(es, pt, jp, vid, saida):
+    es, pt, jp, vid, saida = map(Path, (es, pt, jp, vid, saida))
     a, ia, dados = abre_fa(es / 'archive.fa')
     n, im, _ = abre_fa(pt / 'archive.fa')
     assert set(ia) == set(im)
@@ -238,12 +239,33 @@ def main(es, pt, saida):
         if r[0] == 'archive.fa':
             m[r[3]:r[3] + len(v)] = v
             struct.pack_into('<II', m, r[4], r[3] - dados, len(v))
+    sem = [len(m), hashlib.sha256(m).hexdigest()]
+    # vídeos: vão por último, para que a instalação sem eles seja o começo desta
+    _, ij, _ = abre_fa(jp / 'archive.fa')
+    prontos = json.loads((vid / 'videos.json').read_text('utf8'))
+    lidos = {hashlib.sha256(b).hexdigest(): b for b in (f.read_bytes() for f in (vid / 'pt').glob('*.moflex'))}
+    for v in prontos:
+        p, b = v['nome'], lidos[v['sha']]
+        o, _, fe = ia[p]
+        k = bisect.bisect_right(ordem, o)
+        if len(b) > (ordem[k] if k < len(ordem) else len(a)) - o or pos_usadas[o] > 1:
+            m += bytes(-len(m) % 16)
+            o = len(m)
+            m += b
+        else:
+            m[o:o + len(b)] = b
+        struct.pack_into('<II', m, fe, o - dados, len(b))
+        v['pos'], v['fe'] = o, fe
+        v['fontes'] = [h and [*i[p][:2], h] for i, h in zip((ij, ia), v['fontes'])]
+    vx = (vid / 'videos.xz').read_bytes()
+    (saida / 'dados/videos.xz').write_bytes(vx)
     ficha = lambda b: [len(b), hashlib.sha256(b).hexdigest()]  # noqa: E731
-    man = {'versao': '0.1.0', 'base': {q: ficha((es / q).read_bytes()) for q in nomes},
+    man = {'versao': '0.2.0', 'base': {q: ficha((es / q).read_bytes()) for q in nomes},
            'resultado': {'archive.fa': ficha(m)} | {q: ficha((pt / q).read_bytes()) for q in nomes[1:]},
-           'pacote': hashlib.sha256(x).hexdigest(), 'dados_fa': dados, 'arquivos': arquivos}
+           'pacote': hashlib.sha256(x).hexdigest(), 'sem_videos': sem,
+           'pacote_videos': hashlib.sha256(vx).hexdigest(), 'videos': prontos, 'dados_fa': dados, 'arquivos': arquivos}
     (saida / 'dados/manifesto.json').write_text(json.dumps(man, separators=(',', ':')), 'utf8')
-    for f in ('instalar.py', 'LEIA-ME.txt', 'Instalar.bat'):
+    for f in ('instalar.py', 'videos.py', 'LEIA-ME.txt', 'Instalar.bat'):
         if (q := Path(__file__).with_name(f)).exists():
             shutil.copyfile(q, saida / f)
     print('pacote', len(x), 'bytes; aberto', len(cru))
