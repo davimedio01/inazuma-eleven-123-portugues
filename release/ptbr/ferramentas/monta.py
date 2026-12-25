@@ -41,11 +41,12 @@ def main():
     print({k:len(v) for k,v in l23.items()}); assert not any(l23.get(k) for k in('fala sem tradução','fala longa','objetivo longo'))
     monta_tab23.LG=lg; t2=monta_tab23.tudo(e,j,T); print('apelidos sem par',len(lg.sem),sorted(lg.sem)); print('grupos',len(lg.cod),'códigos livres',len(lg.livres)); assert not set(t2)&set(novo); novo.update(t2); print({k:len(v) for k,v in monta_tab23.LOG.items() if k[:2]!='ok'})
     import pickle
+    pickle.dump(dict(lg.cod),open(L+'lg_cod.pkl','wb'))   # para audita_nomes.py ler os pares
     for f in sorted(glob.glob(L+'img/*.pkl')):   # imagens refeitas (img_junta.py)
         I=pickle.load(open(f,'rb')); assert not set(I)&set(novo),f; novo.update(I); print('imagens',os.path.basename(f),len(I))
     import gamestring; g='message/jp/GameString.'; novo[g+'bin'],novo[g+'tbl']=gamestring.gera(e.read(g+'bin'),e.read(g+'tbl'))
-    import museu; cro['ina_menu']=museu.monta(open(R+'es/cro/ina_menu.cro','rb').read(),lg)
     import folga; print('folga',len(folga.folga(lg.F['FONT12'],folga.letras()+[ord(c) for c in lg.cod.values()])))
+    import museu; cro['ina_menu']=museu.monta(open(R+'es/cro/ina_menu.cro','rb').read(),lg)   # depois da folga, que muda o recuo de algumas letras
     for n in ft: novo[f'font/{n}.bcfnt']=bytes(lg.F[n].data)
     V=videos(e); print('videos',len(V))
     os.makedirs(OUT+'cro',exist_ok=True); shutil.copyfile(ES,OUT+'archive.fa')

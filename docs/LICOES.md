@@ -195,6 +195,9 @@ funciona numa tela pode não valer em outra. A lista completa, com endereços, e
 - O menu da coletânea (`ina_menu.cro`) usa a FONT12 sem compensar o recuo de cada letra: "i", "l" e "!" saem por cima
   da letra anterior. Lá os textos são UTF-8 num trecho de tamanho fixo.
 
+- O nome do lugar no mapa fica gravado no salvamento com os códigos das tiras. Se `lugar_pt.py` mudar a ordem dos
+  códigos, quem já tem um salvamento vê o nome embaralhado até trocar de área. A 0.3.0 mantém os códigos da 0.2.1.
+
 ## Imagens
 
 - Procurar texto também nas ilustrações da história (`demo_bg`, `demobg`), nas fotos do museu, nos minimapas e nos

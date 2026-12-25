@@ -57,7 +57,7 @@ def nomes2(e,j,G,out):
         n0,n1,n2=e1(nome),(LG and LG.apelido(ap)) or e1(ap),e1(full); assert max(len(n0),len(n1))<=14,t
         if len(n2)>26: LOG['nome completo longo'].append(full); n2=n1
         if len(n2)>12:   # a linha pequena da ficha só tem 12 posições; o resto caía fora do quadro
-            g=LG.junta(full,12) if LG else None
+            g=LG.completo(full,12) if LG else None
             if g is None: LOG['nome completo sem grupos'].append(full)
             n2=g.encode('cp932') if g else n0.strip()
         q=bytearray(b[i*96:i*96+96]); q[0:16]=n0.ljust(16,b'\0'); q[16:31]=n1.ljust(15,b'\0'); q[31]=0; q[32:64]=n2.ljust(32,b'\0')

@@ -29,6 +29,8 @@ Os issues do GitHub estão desativados neste fork, então a lista fica aqui (Nor
 - Ilustrações da história, placas do minimapa, barras de treino e logotipo do álbum que ainda estavam em espanhol
   (2026-12-25).
 - Títulos das músicas do Museu com as letras no lugar e nomes de times iguais no botão e na lista (2026-12-25).
+- Conferência de todos os nomes de jogador dos três jogos (`audita_nomes.py`), nome completo separado nas fichas do
+  IE2 e nome completo dos convidados do Professor Layton na galeria (2026-12-25).
 - Vídeos regravados com mais qualidade (2026-12-25).
 - Crédito de davimedio01 na tela inicial e nos créditos da coletânea, versão 0.2.1 (2026-12-25).
 - Letras do português na fonte, vistas no emulador (2026-12-24).

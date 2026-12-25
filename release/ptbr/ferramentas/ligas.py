@@ -62,6 +62,15 @@ class Ligas:
         c=min(q)[1]; o=[]; i=n
         while i: a,b=d[i,c][1]; o.append(t[a:i]); i,c=a,b
         return ''.join(s.grupo(g) for g in reversed(o))
+    def completo(s,t,k):
+        """nome completo em até k códigos, com o espaço num código próprio quando couber (senão, dentro de um grupo)"""
+        a,_,b=t.partition(' ')
+        if b:
+            for i in sorted(range(1,k-1),key=lambda i:abs(i/(k-1)-len(a)/(len(a)+len(b)))):
+                if s.minimo(a)<=i and s.minimo(b)<=k-1-i: return s.junta(a,i)+'　'+s.junta(b,k-1-i)
+        r=s.junta(t,k)
+        if r is None and b and s.minimo(a)+s.minimo(b)<=k: r=s.junta(a,s.minimo(a))+s.junta(b,s.minimo(b))   # cinco nomes só cabem inteiros sem o espaço
+        return r
     def cabe(s,t,cap):
         """menor alteração que cabe em cap bytes: larga, senão grupos; devolve bytes ou None"""
         b=enc(largo(t.replace('\n','\\n')).replace('\\n','\n'))

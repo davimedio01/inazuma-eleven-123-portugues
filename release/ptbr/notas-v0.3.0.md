@@ -2,6 +2,7 @@ Correções a partir dos primeiros testes no 3DS, e vídeos com mais qualidade.
 
 - **Nomes nas falas:** nomes compridos, como Kabeyama e Kurimatsu, apareciam amassados na aba de quem fala. Agora saem legíveis nos três jogos.
 - **Listas e busca de jogadores:** centenas de nomes continuavam em japonês ou em espanhol, principalmente nas listas de times dos Extras. A ficha de cada jogador traz o nome completo.
+- **Museu e botões dos Extras:** títulos das músicas sem letras sobrepostas, e botões de times com o mesmo nome da lista que abrem.
 - **Imagens:** ilustrações da história que ainda estavam em espanhol (cadernos, tabelas de torneio, jornal e cartas), placas do minimapa, barras de treino e o logotipo do álbum.
 - **Vídeos:** regravados com mais qualidade, dentro do que os vídeos originais já exigem do 3DS. A resolução é a do jogo e não muda.
 
