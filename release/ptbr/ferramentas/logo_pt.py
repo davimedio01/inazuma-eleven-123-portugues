@@ -3,7 +3,7 @@ import subprocess,sys
 import numpy as np
 from PIL import Image,ImageDraw,ImageFont
 from base import *
-V='work/shared/levantamento/video/pl/'; F='C:/Windows/Fonts/'; VERSAO='Versão 0.2.0 (base: v3.2 em espanhol)'
+V='work/shared/levantamento/video/pl/'; F='C:/Windows/Fonts/'; VERSAO='Versão 0.2.1 (base: v3.2 em espanhol)'
 BR,AM,CZ,LA=(255,255,255),(255,215,50),(150,165,195),(240,125,35)
 def bahn(t,p='Bold'): f=ImageFont.truetype(F+'bahnschrift.ttf',t); f.set_variation_by_name(p); return f
 sg=lambda t:ImageFont.truetype(F+'segoeui.ttf',t)
@@ -23,7 +23,7 @@ def cena(im,n):
         selo('INAZUMA ELEVEN 1·2·3'); t(22,61,'Créditos',bahn(27),BR)
         t(22,83,'TRADUÇÃO PARA O ESPANHOL (BASE)',bahn(9),AM); d.line((22,89,172,89),fill=(90,100,125))
         for i,s in enumerate(('luishidalgoa','TitoGalan','Javiju555','AlbertooCh')): t(22,105+16*i,s,sg(12),BR)
-        t(22,175,'VERSÃO EM PORTUGUÊS',bahn(9),AM); d.line((22,181,172,181),fill=(90,100,125)); t(22,198,'Feita a partir da v3.2 espanhola',sg(11),BR)
+        t(22,175,'VERSÃO EM PORTUGUÊS',bahn(9),AM); d.line((22,181,172,181),fill=(90,100,125)); t(22,198,'davimedio01',sg(12),BR)
         t(22,224,'Obrigado por jogar!',sg(9.5),LA)
     return np.array(m)
 def main():

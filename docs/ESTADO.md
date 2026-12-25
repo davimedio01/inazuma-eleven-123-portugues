@@ -53,6 +53,7 @@ O pacote é uma diferença sobre a v3.2 instalada com os nomes "Occidentales" e 
 |---|---|---|
 | `ptbr-v0.1.0` | 2026-12-25 | Textos e imagens em português; vídeos com legendas em espanhol |
 | `ptbr-v0.2.0` | 2026-12-25 | Vídeos também em português, montados pelo instalador |
+| 0.2.1 (ainda não publicada) | 2026-12-25 | Crédito da versão em português na tela inicial e nos créditos |
 
 As versões do projeto original (`v1` a `v3.2`) são em espanhol. O resumo delas está em
 [`HISTORICO.md`](HISTORICO.md).

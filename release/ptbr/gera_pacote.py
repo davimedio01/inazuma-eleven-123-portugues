@@ -260,7 +260,7 @@ def main(es, pt, jp, vid, saida):
     vx = (vid / 'videos.xz').read_bytes()
     (saida / 'dados/videos.xz').write_bytes(vx)
     ficha = lambda b: [len(b), hashlib.sha256(b).hexdigest()]  # noqa: E731
-    man = {'versao': '0.2.0', 'base': {q: ficha((es / q).read_bytes()) for q in nomes},
+    man = {'versao': '0.2.1', 'base': {q: ficha((es / q).read_bytes()) for q in nomes},
            'resultado': {'archive.fa': ficha(m)} | {q: ficha((pt / q).read_bytes()) for q in nomes[1:]},
            'pacote': hashlib.sha256(x).hexdigest(), 'sem_videos': sem,
            'pacote_videos': hashlib.sha256(vx).hexdigest(), 'videos': prontos, 'dados_fa': dados, 'arquivos': arquivos}

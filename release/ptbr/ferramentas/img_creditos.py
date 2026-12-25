@@ -71,7 +71,7 @@ def menu(im,n):
         d.rectangle((x0-3,y0-2,x1+3,y1+2),fill=bg+(255,)); d.text((160,y0+8),t,font=cabe(t,312,11),fill=cz+(255,),anchor='ms')
     if n==14:
         d.rectangle((0,170,320,239),fill=bg+(255,)); b=(255,)*3+(255,)
-        for y,t,s in ((172,'Versão em português do Brasil',12),(187,'baseada na tradução para o espanhol de',11),(206,'Luishidalgoa · TitoGalan',12),(224,'Javiju555 · AlbertooCh',12)): d.text((160,y),t,font=cabe(t,312,s),fill=b,anchor='ms')
+        for y,t,s in ((172,'Versão em português do Brasil: davimedio01',12),(189,'Baseada na tradução para o espanhol de',11),(206,'Luishidalgoa · TitoGalan',12),(224,'Javiju555 · AlbertooCh',12)): d.text((160,y),t,font=cabe(t,312,s),fill=b,anchor='ms')
 def abertura(im):
     m=Image.new('RGBA',im.size,(0,0,0,255)); d=ImageDraw.Draw(m)
     for y,t,s in ((32,'Tema de abertura',12),(50,'Yokatta Na!',18),(64,'Artistas: T-Pistonz + KMC',12),(77,'Letra e música: Tōru Yamazaki e KMC',11),(91,'Arranjos: Tomoki Kikuya',11),(104,'Arranjo de metais: Yoshinari Takegami',11)):

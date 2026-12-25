@@ -1,5 +1,5 @@
 ﻿Inazuma Eleven 1-2-3!! Endou Mamoru Densetsu (3DS) em português do Brasil
-Versão v0.2.0 - tradução de fãs, gratuita e não oficial
+Versão v0.2.1 - tradução de fãs, gratuita e não oficial
 
 ESTE PACOTE NÃO TRAZ O JOGO
 Ele traz só as diferenças da tradução e as legendas dos vídeos. Você precisa ter:
@@ -51,7 +51,7 @@ LIMITES DESTA VERSÃO
   secundária ainda pode ter escapado em espanhol ou japonês.
 
 GUIA COMPLETO E PROBLEMAS COMUNS
-https://github.com/davimedio01/inazuma-eleven-123-portugues/blob/ptbr-v0.2.0/docs/GUIA_DEPLOY.md
+https://github.com/davimedio01/inazuma-eleven-123-portugues/blob/main/docs/GUIA_DEPLOY.md
 
 CRÉDITOS
 Base técnica e tradução de origem: luishidalgoa, TitoGalan e colaboradores do projeto em espanhol.

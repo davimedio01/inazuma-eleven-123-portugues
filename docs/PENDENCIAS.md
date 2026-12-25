@@ -19,6 +19,7 @@ Os issues do GitHub estão desativados neste fork, então a lista fica aqui (Nor
 
 ## Concluídas
 
+- Crédito de davimedio01 na tela inicial e nos créditos da coletânea, versão 0.2.1 (2026-12-25).
 - Letras do português na fonte, vistas no emulador (2026-12-24).
 - Base da v3.2 conferida: 1234 arquivos de `pack-1.0` e 7 de `pack-1.4` (2026-12-24).
 - Textos que a v3.2 deixou em japonês nos IE2 e IE3 (2026-12-25).
