@@ -1,64 +1,42 @@
-# tools/_archivo — scripts retirados
+# tools/_archivo: scripts aposentados
 
-Esta carpeta guarda scripts **retirados** de `tools/` durante la migración al paquete
-`ie123kit` (subfases F1.2, [issue #43](https://github.com/luishidalgoa/inazuma-eleven-123-spanish/issues/43), y F1.4, [issue #45](https://github.com/luishidalgoa/inazuma-eleven-123-spanish/issues/45)).
+Scripts retirados de `tools/` pelo projeto em espanhol na passagem para o pacote `ie123kit`.
 
-- **No son importables**: la carpeta no tiene `__init__.py` y no está en `sys.path`.
-- Se conservan **solo como referencia histórica**. Lo más probable es que no se puedan
-  ejecutar tal cual: usan rutas `parents[N]` y estructuras antiguas de `work/` que ya no existen.
-- Está excluida de ruff/black, de pytest (`testpaths = tests`) y de `unittest discover`.
-- Se han movido con `git mv` sin tocar su contenido, así que el historial sigue con `git log --follow`.
+- **Não são importáveis:** a pasta não tem `__init__.py` nem está no caminho do Python.
+- Ficam **só como registro**. O mais provável é que não rodem: usam estruturas antigas de `work/`.
+- Estão fora do ruff, do black e dos testes.
 
-Antes de rescatar cualquier idea de aquí, lee [`docs/FURIGANA_LECCIONES.md`](../../docs/FURIGANA_LECCIONES.md).
+Antes de reaproveitar uma ideia daqui, leia [`docs/LICOES.md`](../../docs/LICOES.md). Os números de issue são do
+[repositório original](https://github.com/luishidalgoa/inazuma-eleven-123-spanish/issues).
 
-## Scripts archivados
-
-| Script | Motivo | Sustituto o dónde vive ahora |
+| Script | Motivo | Substituto |
 |---|---|---|
-| `pkb_scan.py` | Diagnóstico sin importadores. Su premisa (texto en bytecode sin LZ10) es errónea según EVENT_SCRIPT_FORMAT.md. | `ie123kit.nucleo.eventos.packnum` |
-| `reinsert_test.py` | Prueba de concepto de la etapa 7. Nadie la referencia. | `ie123kit.nucleo.texto.sjis_portador` / `_legado/reinsert.py` |
-| `recompress_test.py` | Diagnóstico v9 con efectos al importar y rutas inexistentes (`work/fa_extract`). | Ninguno |
-| `build_translation.py` | **PELIGROSO: no reutilizar.** Sobrescribe `translation/ie*/dialogo.csv` con emparejamiento por orden. | Emparejamiento por ID (`tools/audit_dialogo_ids.py`); ver [#36](https://github.com/luishidalgoa/inazuma-eleven-123-spanish/issues/36) |
-| `str_align.py` | Emparejamiento por índice ingenuo (item.STR 300 frente a 603). NDS_FIX superada. | `ie123kit.nucleo.texto.nds_latin` |
-| `nds_str_dump.py` | Volcado ASCII trivial de la fase 2 inicial. Sin importadores. | `nds_latin` + `tools/build_glossary.py` |
-| `tr_prepare.py` | Flujo de lotes IA de 2026-06-14 ya terminado, con rutas rotas. | Validaciones de `ie123 textos importar` (fase 2): %NF fuera y conteo de `\f` |
-| `tr_merge.py` | Mitad de fusión del mismo flujo. | Validación «solo rellenar pendiente o vacío» del importador de textos (fase 2) |
-| `align_events.py` | Alineador por orden (Needleman-Wunsch), fallido. | Emparejamiento por ID; ver [#36](https://github.com/luishidalgoa/inazuma-eleven-123-spanish/issues/36). `dialogue_runs`/`is_furigana` siguen en la fachada `_legado` de pkb_unpack |
-| `audit_ie1_voiced_text.py` | Sustituido por la auditoría por ID. Sin importadores. | `work/ie1/capas/v51/voces/auditoria.py`; regla documentada en `ie1/media/voces.py` |
-| `verify_build.py` | Comprobaciones SAME_SIZE de la era v27. Sin llamadores. | `tools/verify_candidate.py` (sigue como shim de `ie123kit._legado.verify_candidate`) |
-| `verify_v21.py` | Aserciones puntuales contra v21, que ya no existe. | `tools/verify_candidate.py` (sigue como shim de `ie123kit._legado.verify_candidate`) |
-| `fix_ie1_title_logo.py` | Rehecho por capas posteriores; tenía una ruta fija a Downloads. | Capas v60/v62/v63 y `work/ie1/capas/v67/titulo_logo` |
-| `compact_typography.py` | Experimentos v4/v8 superados por el bloqueo v20. | Bloqueo tipográfico v20 (`tools/dialogue_lock.py`, `AGENTS.md`) |
-| `build_match_content_patch.py` | Produjo mch v23-v27. | `work/ie1/capas/v33/mch_story` y `work/ie1/capas/v55/pachangas`; invariantes a `ie1/texto/mch.py` (fase 2) |
-| `build_mch_patch.py` | Variante solo Royal (v21), contenida en la anterior. | `work/ie1/capas/v33/mch_story` y `work/ie1/capas/v55/pachangas` |
-| `build_3ds.py` | Constructor in situ de la etapa 8 (parches v1-v9). | `work/ie1/capas/v33/_final/build_rom.py` + `tools/build_ui_revision.py` + `tools/verify_candidate.py` |
-| `build_3ds_var.py` | **PELIGROSO: no reutilizar.** Sin SKIP_CRO/NO_CODE_PATCH aplica parches fallidos. | `work/ie1/capas/v33/_final/build_rom.py` + `tools/build_ui_revision.py` + `tools/verify_candidate.py` |
-| `build_fontui.py` | **PELIGROSO: no reutilizar.** Diagnóstico v7 con efectos al importar; pasa FONT12T por el editor 4bpp incompatible. | Bloqueo tipográfico v20 (`tools/font_patch.py`, `tools/dialogue_lock.py`) |
-| `ui_insert.py` | **PELIGROSO: no reutilizar.** Escribía unitbase +0 en ASCII sin NUL. | Regla +16/NUL: [#16](https://github.com/luishidalgoa/inazuma-eleven-123-spanish/issues/16), `work/ie1/capas/v36/nombres` |
-| `probe_ie1_spacing.py` | Experimento v18 retirado; sus fuentes chocan con el bloqueo v20. | Bloqueo tipográfico v20 (`tools/dialogue_lock.py`, `AGENTS.md`) |
-| `build_ie1_movies.py` | Sustituido: las 21 películas de v66/v67 son idénticas a su `extra/`. | `work/ie1/capas/v58/cinematicas/build.py` |
-| `reorganizar_proyecto.py` | Migración del 2026-09-16 ya aplicada. | Ninguno (la migración a juego_principal será una acción aparte que copia) |
-| `tests/test_compact_typography.py` | Prueba un módulo archivado; ya se saltaba por faltar `work/fa_extract`. | Ninguno |
-| `tests/test_validate_inputs.py` | Prueba `validate.py`, que queda en cuarentena. | `ie123kit/_legado/validate.py` (F1.4) |
-| `ie1_tables.py` | F1.4: sin importadores; lógica dividida. | `ie123kit.nucleo.registros.tabla_fija` + `ie123kit.ie1.texto.tablas` |
-| `ie1_media.py` | F1.4: sin importadores. El stage legacy (v34) ya no es válido. | `ie123kit.nucleo.media.audio` + `ie123kit.ie1.media.voces` (`python -m ie123kit.ie1.media.voces --stage`) |
-| `validate_ie1_media.py` | F1.4: sin importadores; sus reglas pasan a la verificación de IE1. | `ie123kit.ie1.verificar` + `ie123kit.nucleo.media.moflex.disposicion_rotacion` |
-| `patch_exefs.py` | F1.4: su ruta code.bin/exheader dependía de `patch_code`. | La primitiva ExeFS vive en `ie123kit.nucleo.contenedores.exefs` (experimental) |
-| `patch_code.py` | **PELIGROSO: no reutilizar.** Saltos a cuevas de la CRO imposibles (crash en 0xAD9E38). Regla vigente: `NO_CODE_PATCH=1`. | Ninguno |
-| `patch_cro.py` | **PELIGROSO: no reutilizar.** La cueva 0x50E14 es zona de reubicación (crash en 0xAD9E1C). Regla vigente: `SKIP_CRO=1`. | Ninguno |
-
-Issues relacionados: [#9](https://github.com/luishidalgoa/inazuma-eleven-123-spanish/issues/9),
-[#16](https://github.com/luishidalgoa/inazuma-eleven-123-spanish/issues/16),
-[#36](https://github.com/luishidalgoa/inazuma-eleven-123-spanish/issues/36).
-
-## Archivados en F1.4
-
-`patch_code.py` y `patch_cro.py`, que en F1.2 seguían en `tools/` porque `patch_exefs.py` los importaba,
-se archivaron en F1.4 ([#45](https://github.com/luishidalgoa/inazuma-eleven-123-spanish/issues/45)) junto
-con `patch_exefs.py`, `ie1_tables.py`, `ie1_media.py` y `validate_ie1_media.py`. Ambos parches son
-**obsolete_dangerous** según [`FURIGANA_LECCIONES.md`](../../docs/FURIGANA_LECCIONES.md).
-
-## Nota
-
-No se crean stubs en `tools/` para estos nombres. En la fase 2, `ie123 compat equivalencias`
-indicará la orden sustituta de cada script retirado.
+| `pkb_scan.py` | Partia de uma ideia errada: texto dentro do código, sem LZ10 | `ie123kit.nucleo.eventos.packnum` |
+| `reinsert_test.py` | Prova de conceito | `ie123kit.nucleo.texto.sjis_portador`, `_legado/reinsert.py` |
+| `recompress_test.py` | Diagnóstico da v9, com caminhos que não existem mais | Nenhum |
+| `build_translation.py` | **PERIGOSO: não reutilizar.** Sobrescreve `translation/ie*/dialogo.csv` emparelhando pela ordem | Emparelhar pelo id (`tools/audit_dialogo_ids.py`), issue 36 |
+| `str_align.py` | Emparelhamento ingênuo por índice | `ie123kit.nucleo.texto.nds_latin` |
+| `nds_str_dump.py` | Despejo simples da fase inicial | `nds_latin` e `tools/build_glossary.py` |
+| `tr_prepare.py`, `tr_merge.py` | Fluxo de lotes já terminado, com caminhos quebrados | Nenhum |
+| `align_events.py` | Alinhador pela ordem, falhou | Emparelhar pelo id |
+| `audit_ie1_voiced_text.py` | Trocado pela auditoria por id | `ie1/media/voces.py` |
+| `verify_build.py` | Verificações da época da v27 | `tools/verify_candidate.py` |
+| `verify_v21.py` | Verificações da v21, que não existe mais | `tools/verify_candidate.py` |
+| `fix_ie1_title_logo.py` | Refeito por camadas posteriores | Camada `v67/titulo_logo` do projeto original |
+| `compact_typography.py` | Experimentos superados pelo bloqueio v20 | `tools/dialogue_lock.py` |
+| `build_match_content_patch.py`, `build_mch_patch.py` | Geraram as partidas da v21 à v27 | Camadas `v33/mch_story` e `v55/pachangas` |
+| `build_3ds.py` | Montador das versões v1 a v9 | `tools/build_ui_revision.py` e `tools/verify_candidate.py` |
+| `build_3ds_var.py` | **PERIGOSO: não reutilizar.** Sem `SKIP_CRO` e `NO_CODE_PATCH`, aplica remendos que falharam | Idem |
+| `build_fontui.py` | **PERIGOSO: não reutilizar.** Passa FONT12T por um editor incompatível | `tools/font_patch.py`, `tools/dialogue_lock.py` |
+| `ui_insert.py` | **PERIGOSO: não reutilizar.** Escrevia nomes sem o NUL final | Issue 16 do projeto original |
+| `probe_ie1_spacing.py` | Experimento da v18; as fontes contrariam o bloqueio v20 | Bloqueio v20 |
+| `build_ie1_movies.py` | Trocado por uma camada | Camada `v58/cinematicas` |
+| `reorganizar_proyecto.py` | Mudança de pastas de 2026-09-16, já feita | Nenhum |
+| `tests/test_compact_typography.py` | Testa um módulo aposentado | Nenhum |
+| `tests/test_validate_inputs.py` | Testa `validate.py`, em quarentena | `ie123kit/_legado/validate.py` |
+| `ie1_tables.py` | Dividido | `ie123kit.nucleo.registros.tabla_fija`, `ie123kit.ie1.texto.tablas` |
+| `ie1_media.py` | Dividido | `ie123kit.nucleo.media.audio`, `ie123kit.ie1.media.voces` |
+| `validate_ie1_media.py` | Regras movidas | `ie123kit.ie1.verificar` |
+| `patch_exefs.py` | Dependia de `patch_code.py` | `ie123kit.nucleo.contenedores.exefs` (experimental) |
+| `patch_code.py` | **PERIGOSO: não reutilizar.** Saltos impossíveis para a CRO; o jogo fecha em `0xAD9E38` | Nenhum |
+| `patch_cro.py` | **PERIGOSO: não reutilizar.** `0x50E14` é área de relocação; o jogo fecha em `0xAD9E1C` | Nenhum |

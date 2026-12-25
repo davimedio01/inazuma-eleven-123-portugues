@@ -1,5 +1,5 @@
 # ===========================================================================
-#  ROMs y material con copyright  ->  NUNCA se suben a GitHub
+#  ROMs e material com direitos autorais  ->  NUNCA sobem para o GitHub
 # ===========================================================================
 roms/
 *.3ds
@@ -11,7 +11,7 @@ roms/
 *.ncch
 *.bin.dec
 
-# Contenido extraído de las ROMs (RomFS / ExeFS / assets originales)
+# Conteúdo extraído das ROMs (RomFS / ExeFS / recursos originais)
 work/
 romfs/
 exefs/
@@ -19,23 +19,23 @@ extracted/
 *.romfs
 *.exefs
 
-# Logos oficiales usados solo como referencia local para las pruebas de UI
+# Logotipos oficiais usados só como referência local
 logos/
 
-# ROM traducida intermedia (solo se distribuye el .xdelta, no la ROM)
+# ROM traduzida intermediária (só se distribuem as diferenças, nunca a ROM)
 *_es.3ds
 *_translated.3ds
 build/
 
 # ===========================================================================
-#  Herramientas de terceros (se enlazan, no se re-suben)
+#  Programas de terceiros (há links para eles; não são enviados)
 # ===========================================================================
 tools/bin/
 *.exe
 *.dll
 
 # ===========================================================================
-#  Basura del sistema / editores
+#  Arquivos do sistema e dos editores
 # ===========================================================================
 __pycache__/
 *.pyc
@@ -49,22 +49,24 @@ desktop.ini
 .claude/
 .claude/settings.local.json
 
-# Diálogo oficial extraído del DS (copyright Nintendo): regenerar con tools/ds_official.py
+# Diálogo oficial extraído do DS (direitos autorais): só local
 translation/*/dialogo_oficial.csv
 .firecrawl/
 
-# Registro de errores de runtime cosechado de Azahar (tools/harvest_log.py):
-# datos locales de la maquina (rutas, PCs). El registro persiste en local; a GitHub
-# solo van las herramientas, no la cosecha.
+# Registro de erros do Azahar (tools/harvest_log.py): dados locais deste computador.
 logs/
 
-# Paquete ie123kit (tools/pyproject.toml)
-# Configuración local de la máquina (rutas de Azahar, fuentes, herramientas).
-# ie123.toml SÍ va a git; ie123.local.toml no.
+# Pacote ie123kit (tools/pyproject.toml)
+# Configuração local (caminhos do Azahar, fontes, programas).
+# ie123.toml vai para o Git; ie123.local.toml não.
 ie123.local.toml
 *.egg-info/
 .pytest_cache/
 .ruff_cache/
 
-# Dialogo oficial de IE3 por version (copyright): solo local
+# Diálogo oficial do IE3 por versão (direitos autorais): só local
 translation/*/*/dialogo_oficial.csv
+
+# Emulador e pacotes baixados que ficam na pasta do projeto
+emulator/
+inazuma123-*.zip

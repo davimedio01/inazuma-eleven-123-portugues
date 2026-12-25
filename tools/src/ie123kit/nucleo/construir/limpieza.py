@@ -1,4 +1,4 @@
-"""Limpieza de work/ según docs/ARQUITECTURA.md.
+"""Limpieza de work/ según docs/ARQUITETURA.md.
 
 Borra lo que se puede regenerar o está superado: candidatas probe_ie1_vN que no sean las dos últimas,
 imágenes de ROM reconstruidas de releases publicadas, volcados de texturas de auditorías antiguas,

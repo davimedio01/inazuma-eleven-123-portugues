@@ -1,11 +1,8 @@
-# tools/jugar.ps1 — lanza la build en Azahar y, al cerrar el emulador, COSECHA
-# automaticamente los errores de la sesion en nuestro registro persistente
-# (logs/runtime_errors.json) + informe. Asi cada partida queda auto-analizada sin
-# mirar el log en vivo. (Peticion: registro automatico en CADA arranque, mas
-# eficiente que escuchar en directo.)
+﻿# tools/jugar.ps1: abre a montagem no Azahar e, ao fechar o emulador, junta os erros da
+# sessão em logs/runtime_errors.json e num relatório.
 #
-# Uso:  pwsh -File tools\jugar.ps1 [ruta\build.3ds]
-#       Sin argumento usa la build mas reciente (work\build o roms\*ES*).
+# Uso:  pwsh -File tools\jugar.ps1 [caminho\montagem.3ds]
+#       Sem argumento, usa a montagem mais recente (work\build ou roms).
 param(
     [string]$Build,
     [string]$Azahar = (Join-Path $env:ProgramFiles "Azahar\azahar.exe")
@@ -15,9 +12,9 @@ $ErrorActionPreference = "Stop"
 $REPO   = Split-Path -Parent $PSScriptRoot
 $LOG    = Join-Path $env:APPDATA "Azahar\log\azahar_log.txt"
 
-if (-not (Test-Path $AZAHAR)) { Write-Error "No encuentro azahar.exe en $AZAHAR"; exit 1 }
+if (-not (Test-Path $AZAHAR)) { Write-Error "Não encontrei o azahar.exe em $AZAHAR"; exit 1 }
 
-# 1) elegir build (la mas reciente si no se pasa)
+# 1) escolher a montagem (a mais recente, se nenhuma for informada)
 if (-not $Build) {
     $Build = Get-ChildItem "$REPO\work\build\*.3ds", "$REPO\roms\*ES*.3ds", "$REPO\roms\JUGAR*.3ds" `
                  -ErrorAction SilentlyContinue |
@@ -25,13 +22,13 @@ if (-not $Build) {
              Select-Object -First 1 -ExpandProperty FullName
 }
 if (-not $Build -or -not (Test-Path $Build)) {
-    Write-Error "No hay build. Pasa la ruta: tools\jugar.ps1 <build.3ds>"; exit 1
+    Write-Error "Não há montagem. Informe o caminho: tools\jugar.ps1 <montagem.3ds>"; exit 1
 }
-Write-Host "[jugar] Build: $Build" -ForegroundColor Cyan
+Write-Host "[jugar] Montagem: $Build" -ForegroundColor Cyan
 
-# 2) conservar el registro anterior. Azahar rota el log al iniciar otra sesion.
+# 2) guardar o registro anterior: o Azahar o substitui ao abrir de novo
 if (Get-Process azahar -ErrorAction SilentlyContinue) {
-    throw "Azahar ya esta abierto. Cierra la sesion anterior antes de iniciar otra."
+    throw "O Azahar já está aberto. Feche a sessão anterior antes de abrir outra."
 }
 if (Test-Path $LOG) {
     $history = Join-Path $REPO "logs\sessions"
@@ -39,12 +36,12 @@ if (Test-Path $LOG) {
     Copy-Item -LiteralPath $LOG -Destination (Join-Path $history ("before-" + (Get-Date -Format "yyyyMMdd-HHmmss-fff") + ".log"))
 }
 
-# 3) lanzar y ESPERAR a que se cierre Azahar
-Write-Host "[jugar] Lanzando Azahar... (cierra el emulador al terminar de jugar)" -ForegroundColor Cyan
+# 3) abrir e ESPERAR o Azahar fechar
+Write-Host "[jugar] Abrindo o Azahar... (feche o emulador quando terminar)" -ForegroundColor Cyan
 Start-Process -FilePath $AZAHAR -ArgumentList "`"$Build`"" -Wait
 while (Get-Process azahar -ErrorAction SilentlyContinue) { Start-Sleep -Seconds 1 }
 
-# 4) cosechar la sesion en el registro
-Write-Host "[jugar] Cosechando errores de la sesion..." -ForegroundColor Cyan
+# 4) juntar os erros da sessão
+Write-Host "[jugar] Juntando os erros da sessão..." -ForegroundColor Cyan
 $name = [IO.Path]::GetFileNameWithoutExtension($Build)
 & python "$REPO\tools\harvest_log.py" --session $name

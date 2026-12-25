@@ -1,44 +1,41 @@
-# Aviso legal y política de copyright
+# Aviso legal e política de direitos autorais
 
-Este es un **proyecto de fans, sin ánimo de lucro y no oficial**. No está
-afiliado, patrocinado ni respaldado por **Level-5**, **Nintendo** ni ninguna de
-sus filiales. Todas las marcas, nombres, personajes y contenidos de *Inazuma
-Eleven* son propiedad de sus respectivos dueños (© Level-5).
+Este é um **projeto de fãs, sem fins lucrativos e não oficial**. Não é afiliado, patrocinado nem apoiado pela
+**Level-5**, pela **Nintendo** ou por qualquer subsidiária. Todas as marcas, nomes, personagens e conteúdos de
+*Inazuma Eleven* pertencem aos seus donos (© Level-5).
 
-## Qué SÍ se distribuye en este repositorio
+## O que este repositório distribui
 
-- **Un parche** (`.xdelta`) que contiene únicamente las **diferencias** que
-  introduce la traducción. Un parche no es jugable por sí mismo y no incluye el
-  contenido original del juego.
-- **Herramientas y scripts** propios para extraer, editar y reinsertar texto.
-- **Textos traducidos** (cadenas en español), glosarios y documentación.
+- **Pacotes de diferenças** da tradução, em [`release/ptbr/`](release/ptbr/) e nas versões publicadas, e os
+  arquivos `.xdelta` herdados do projeto em espanhol. Não são jogáveis sozinhos: precisam da cópia do usuário.
+- **Legendas e letreiros traduzidos dos vídeos**, como camadas de pontos. Os vídeos são montados no computador de
+  quem instala, a partir da própria cópia.
+- **Ferramentas e scripts** próprios para extrair, editar e reinserir texto.
+- **Glossários e documentação.**
 
-## Qué NO se distribuye NUNCA
+## O que NUNCA se distribui
 
-- ❌ La ROM del juego (`.3ds`, `.cia`, `.nds`, etc.).
-- ❌ El contenido **binario** extraído de la ROM (RomFS, ExeFS, `archive.fa`,
-  `.pkb`, fuentes, gráficos, audio u otros recursos originales).
-- ❌ Binarios de herramientas de terceros (se enlazan a sus repositorios).
+- ❌ A ROM do jogo (`.3ds`, `.cia`, `.nds` etc.).
+- ❌ O conteúdo **binário** extraído da ROM (RomFS, ExeFS, `archive.fa`, `.pkb`, fontes, gráficos, áudio, vídeos
+  ou outros recursos originais), nem vídeos do jogo regravados.
+- ❌ Programas de terceiros. Eles são baixados ou indicados a partir dos repositórios deles.
 
-## Texto de traducción (sí versionado)
+## Texto da tradução
 
-Los **ficheros de texto de la traducción** (`translation/`) — diálogos y términos
-con su origen japonés de referencia y la versión en español — **sí se versionan**:
-son el producto de trabajo del proyecto y no se puede traducir/colaborar sin ellos
-(práctica estándar en fan-translations). No incluyen binarios ni assets del juego.
-El repositorio es privado mientras el proyecto está en desarrollo.
+- Os diálogos completos em português ficam só no computador de quem traduz, em `work/`.
+- Herdados do projeto em espanhol, continuam versionados os arquivos `translation/ie1/dialogo.csv` e
+  `translation/ie2/dialogo.csv` (texto de trabalho com o japonês de referência). O texto oficial extraído dos
+  jogos (`dialogo_oficial.csv`) nunca é versionado.
 
-El archivo [`.gitignore`](.gitignore) está configurado para impedir que estos
-materiales se suban por accidente.
+O [`.gitignore`](.gitignore) e a verificação automática
+[`guardia.yml`](.github/workflows/guardia.yml) existem para impedir que esse material suba por acidente.
 
-## Requisito para los usuarios
+## Exigência para quem usa
 
-Para usar la traducción **debes aportar tu propia copia legal** del juego,
-obtenida mediante el volcado de tu propio cartucho. Este proyecto no facilita ni
-enlaza descargas de ROMs.
+Para usar a tradução **você precisa ter a sua própria cópia legal** do jogo, obtida a partir do seu cartucho ou
+da sua compra. Este projeto não fornece nem indica downloads de ROMs.
 
-## Retirada de contenido
+## Retirada de conteúdo
 
-Si eres titular de derechos y consideras que algo en este repositorio infringe tu
-propiedad intelectual, abre una *issue* o contacta con los responsables del
-repositorio y se atenderá la solicitud.
+Se você é titular de direitos e considera que algo aqui viola a sua propriedade intelectual, entre em contato com
+os responsáveis pelo repositório, e o pedido será atendido.

@@ -1,6 +1,6 @@
 """Tests de arquitectura de ie123kit: reglas de importación por AST.
 
-Ver docs/toolkit/ESPECIFICACION.md, «API de librería → REGLAS DE IMPORTACIÓN».
+Ver docs/toolkit/README.md, «API de librería → REGLAS DE IMPORTACIÓN».
 Solo se analiza tools/src/ie123kit; los scripts de tools/*.py quedan fuera.
 """
 from __future__ import annotations

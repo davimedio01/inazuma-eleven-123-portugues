@@ -30,11 +30,11 @@ GAMES = R.GAMES
 # (vacio) Antes forzaba strip de 92040800/92062100 (正門エリア) pero el strip CRECE el texto
 # y DESPLAZA las señales de sonido/animacion que el motor consume por POSICION -> desync ->
 # diálogos VACIOS en runtime (datos OK pero render roto). Ahora se tratan como no-strip
-# (blank-readings, mismo tamaño): truncado pero estable. Ver FURIGANA_LECCIONES ❌#12.
+# (blank-readings, mismo tamaño): truncado pero estable. Ver LICOES ❌#12.
 STRIP_ZONA = set()
 # Eventos de gameplay que CRASHEAN con texto-completo (el motor de ruby ❌#9): se tratan como
 # SISTEMA (conservar marcadores, furigana en japones, planas en español) = estable sin crash.
-# Se amplia segun se cazan jugando. Ver FURIGANA_LECCIONES ❌#9.
+# Se amplia segun se cazan jugando. Ver LICOES ❌#9.
 DONT_STRIP = {81000040}   # NPC tutorial (回復サイト)
 # Eventos HIPER-SENSIBLES: crashean con CUALQUIER cambio (strip Y blank-readings). Se dejan
 # 100% ORIGINALES (japones, sin traducir): el original no crashea. Se pierde la traduccion de
@@ -52,7 +52,7 @@ def is_grow_safe(dec, string_slots):
     numeros = crash Read32 ❌#11. Por eso no estan en string_slots. Al crecer el texto, esos
     byte-id se desplazan y la ref apunta mal -> DIALOGO VACIO. Esos eventos -> blank-readings
     (mismo tamaño = no se desplaza nada = sin vacio). Es la clasificacion automatica que
-    sustituye al whack-a-mole de zonas. Ver FURIGANA_LECCIONES ❌#12/#13."""
+    sustituye al whack-a-mole de zonas. Ver LICOES ❌#12/#13."""
     if dec[:4] != b"SSD\x00":
         return True
     s10 = struct.unpack_from("<I", dec, 0x10)[0]
@@ -191,7 +191,7 @@ def reencode_var(dec, trans, strip=False, string_slots=frozenset(), dbg_eid=None
     strip=True (HISTORIA): QUITA el furigana (marcadores %NF) y crece el texto a longitud
     completa, vaciando las N lecturas siguientes (mismo tamano). strip=False (sistema/
     intro): furigana a MISMO TAMANO (=v25 INPLACE) para no romper el crear-partida
-    (FURIGANA_LECCIONES ❌#1) ni el runtime de ruby al crecer (❌#8)."""
+    (LICOES ❌#1) ni el runtime de ruby al crecer (❌#8)."""
     if dec[:4] != b"SSD\x00":
         return dec, 0
     s10 = struct.unpack_from("<I", dec, 0x10)[0]
@@ -326,7 +326,7 @@ def reencode_var(dec, trans, strip=False, string_slots=frozenset(), dbg_eid=None
 
 def main():
     if "--legado-lo-se" not in sys.argv:
-        sys.stderr.write("ERROR: reinsert_var está en cuarentena (obsolete_dangerous; ver docs/FURIGANA_LECCIONES.md). Sustituto: ninguno (el offset-fixup corrompía eventos, ❌#8/#11/#13). Para ejecutarlo igualmente añade --legado-lo-se.\n")
+        sys.stderr.write("ERROR: reinsert_var está en cuarentena (obsolete_dangerous; ver docs/LICOES.md). Sustituto: ninguno (el offset-fixup corrompía eventos, ❌#8/#11/#13). Para ejecutarlo igualmente añade --legado-lo-se.\n")
         return 2
     sys.argv.remove("--legado-lo-se")
     sys.stdout.reconfigure(encoding="utf-8")

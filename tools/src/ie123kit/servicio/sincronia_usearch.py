@@ -17,7 +17,7 @@ regenera como ÚLTIMO paso de la construcción, sin importar qué capa tocó uni
   ``instalar`` (se niega).
 * El registro de capas de ``work/`` (qué protege y qué no) está en :mod:`ie123kit.servicio.capas_nombres`.
 
-Orden de uso en la cadena imperativa de ``apply.py`` sobre una COPIA (docs/HARNESS.md §4): capas de nombres ->
+Orden de uso en la cadena imperativa de ``apply.py`` sobre una COPIA (docs/HISTORICO.md §4): capas de nombres ->
 ``python -m ie123kit.servicio.sincronia_usearch cerrar <copia>`` (sincroniza los tres juegos y verifica; código 1 =
 no copiar ni instalar) -> instalar. Importar este módulo no tiene efectos.
 """
@@ -381,7 +381,7 @@ def main(argv: list[str] | None = None) -> int:
     * ``sincronizar``: calcula; solo escribe con ``--escribir`` y sobre el fichero indicado (trabajar sobre una copia).
       Sale con 1 si, tras lo previsto/escrito, usearch sigue sin quedar sincronizado (también si no había nada que
       escribir).
-    * ``cerrar``: PASO FINAL ÚNICO de la cadena en sitio (docs/HARNESS.md §4): sincroniza EN SITIO la copia, vuelve a
+    * ``cerrar``: PASO FINAL ÚNICO de la cadena en sitio (docs/HISTORICO.md §4): sincroniza EN SITIO la copia, vuelve a
       verificarla desde el disco e imprime su sha256. Sale con 1 si no queda sincronizada; entonces la copia NO debe
       copiarse al PC ni instalarse.
     """

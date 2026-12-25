@@ -23,7 +23,7 @@ def run(cmd, log, allow_failure=False):
     cmd = [str(x) for x in cmd]
     log(f"$ {subprocess.list2cmdline(cmd)}")
 
-    result = subprocess.run(
+    result = subprocess.run(  # noqa: PLW1510
         cmd,
         stdout=subprocess.PIPE,
         stderr=subprocess.STDOUT,

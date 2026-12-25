@@ -5,27 +5,24 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "ie123kit"
 dynamic = ["version"]
-description = "Herramientas de la traducción al español de Inazuma Eleven 1·2·3 (3DS)"
+description = "Ferramentas da tradução de Inazuma Eleven 1·2·3 (3DS)"
 requires-python = ">=3.12"
-# La licencia MIT cubre solo el código; no cubre el contenido del juego.
+# A licença MIT cobre só o código, não o conteúdo do jogo.
 license = "MIT"
 dependencies = ["Pillow", "numpy", "capstone"]
-# F2.2 adelanta el punto de entrada porque el gate de la subfase exige poder ejecutar la orden
-# (`ie123 parche`) y `python -m ie123kit.cli construir …`. La CLI completa (todos los verbos y los
-# alias en inglés con su tabla de equivalencias) sigue siendo F2.4; hoy solo hay construir/parche/doctor.
+# Hoje só há os verbos construir, parche e doctor (docs/toolkit/README.md).
 [project.scripts]
 ie123 = "ie123kit.cli.main:main"
 
 [project.optional-dependencies]
-# opencv-python-headless es necesario para los tests: nucleo/graficos/pintado.py importa cv2
-# en cuanto una operación lleva 'image' (pintado.py:70) o erase='bright'. Sin él la CI fallaba
-# en los dos SO (#58) y solo pasaba en máquinas con OpenCV ya instalado en el entorno.
-# jsonschema solo lo usan los tests y el validador opcional de servicio/esquemas (hay respaldo propio).
-# ruff lleva tope de versión porque cada menor amplía sus reglas por defecto: sin él, una
-# versión nueva vuelve rojo un CI que no ha cambiado (el lint es puerta, no sugerencia).
+# opencv-python-headless é necessário para os testes: nucleo/graficos/pintado.py importa cv2
+# quando uma operação leva 'image' ou erase='bright'.
+# jsonschema só é usado pelos testes e pelo validador opcional de servicio/esquemas.
+# ruff tem limite de versão porque cada versão menor aumenta as regras padrão: sem o limite,
+# uma versão nova derruba uma CI que não mudou.
 dev = ["pytest>=8", "ruff>=0.5,<0.17", "opencv-python-headless", "jsonschema>=4"]
-# Capas gráficas de work/ (v69/v70: borrado de texto sobre fondos); el comprobador
-# de importaciones las trata como externas (EXTERNOS en nucleo/compat/importaciones.py).
+# Camadas gráficas do projeto original; o verificador de importações as trata como
+# externas (EXTERNOS em nucleo/compat/importaciones.py).
 graficos = ["opencv-python-headless", "scipy"]
 
 [tool.setuptools.dynamic]
@@ -40,13 +37,13 @@ ie123kit = ["**/*.toml", "**/*.json"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "--import-mode=importlib"
-markers = ["requiere_rom: necesita ROMs o work/ local; se salta en CI"]
+markers = ["requiere_rom: precisa de ROMs ou da work/ local; pulado na CI"]
 
 [tool.ruff]
 target-version = "py312"
 line-length = 120
 force-exclude = true
-# bloqueo tipográfico v20: un reformateo cambiaría el hash
+# bloqueio tipográfico v20: reformatar mudaria o hash
 extend-exclude = [
     "dialogue_typography.py",
     "font_patch.py",
@@ -57,23 +54,20 @@ extend-exclude = [
 ]
 
 [tool.ruff.lint.per-file-ignores]
-# Fachadas de legado (F1.4/F1.5): copias literales de los scripts de tools/ que reexportan
-# a las capas de work/ los nombres que ya tenían. No se reformatean ni se «limpian»:
-#  - F401: los imports que ruff ve sin usar SON la reexportación. Quitarlos deja sin
-#    DS_TABLE, GREEK, paint_condensed… y tumba tests/compat/test_fachadas_*.py y
-#    test_traslados_f14.py, además de las capas de work/ que los importan.
-#  - El resto es deuda del script original (abrir sin context manager, % de formato,
-#    noqa heredados…). Se arregla al reescribir cada módulo en su destino de nucleo/,
-#    no tocando la fachada, cuya superficie está congelada por superficie_v0.json.
+# Fachadas antigas: cópias dos scripts de tools/ que mantêm os nomes que já existiam.
+# Não se reformatam nem se "limpam":
+#  - F401: as importações que o ruff vê sem uso SÃO a reexportação. Tirá-las derruba
+#    tests/compat/test_fachadas_*.py e test_traslados_f14.py.
+#  - O resto é herança do script original. Corrige-se ao reescrever o módulo em nucleo/,
+#    não na fachada, cujos nomes estão congelados em superficie_v0.json.
 "src/ie123kit/_legado/*" = ["BLE001", "F401", "F841", "FURB192", "I001", "RUF059", "RUF100",
                             "S112", "SIM115", "UP031"]
-# servicio/api.py es la frontera sin cabeza (CLI y GUI solo hablan con ella): su contrato
-# es que ningún método lanza y que cualquier fallo del juego sale como Resultado con una
-# Incidencia que lleva el texto de la excepción. Capturar Exception ahí es la regla.
+# servicio/api.py é a fronteira com a linha de comando: nenhum método lança exceção, e toda
+# falha sai como Resultado com uma Incidencia. Capturar Exception ali é a regra.
 "src/ie123kit/servicio/api.py" = ["BLE001"]
 
 [tool.black]
-# bloqueo tipográfico v20: un reformateo cambiaría el hash
+# bloqueio tipográfico v20: reformatar mudaria o hash
 extend-exclude = '''
 (
     (^|/)dialogue_typography\.py$

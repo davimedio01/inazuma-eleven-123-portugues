@@ -9,8 +9,8 @@ QUÉ PROTEGE CADA PIEZA (leer antes de fiarse de ella):
   Eso cubre cualquier capa, pasada o futura, sepa o no que existe el hook (``servicio.sincronia_usearch``).
 * ESTE registro NO protege nada por sí mismo: es documentación comprobable. Dice qué capas de ``work/`` escriben nombres
   de jugador (y por tanto exigen cerrar la cadena imperativa de ``apply.py`` sobre una copia del ``archive.fa`` instalado
-  con ``python -m ie123kit.servicio.sincronia_usearch cerrar <copia>``, docs/HARNESS.md §4) y cuáles se ha mirado y no
-  los tocan. Las ``apply.py`` de esas capas no se modifican: la regla es la de HARNESS.md y la validación de la salida.
+  con ``python -m ie123kit.servicio.sincronia_usearch cerrar <copia>``, docs/HISTORICO.md §4) y cuáles se ha mirado y no
+  los tocan. Las ``apply.py`` de esas capas no se modifican: la regla es la de docs/HISTORICO.md y la validación de la salida.
 * La GUARDIA (:func:`sin_clasificar`, usada por ``tests/requiere_rom``; corre solo con ``work/``, nunca en CI) detecta
   capas nuevas que probablemente toquen nombres y exige clasificarlas. NO es una prueba: es un detector heurístico con
   falsos positivos (obliga a clasificar de más) y falsos negativos (una capa que escriba unitbase por un camino que

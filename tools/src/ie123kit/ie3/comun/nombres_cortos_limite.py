@@ -1,7 +1,7 @@
 """Nombres cortos de jugador del IE3 (unitbase.dat +0x1C) dentro del límite de 6 caracteres del partido.
 
 Con 7 caracteres o más el partido se cuelga (#87, bisección del 2026-09-26) y las placas de alineación sacan
-letras fuera; las parejas de letras (bigramas) tampoco valen (docs/FURIGANA_LECCIONES.md). Por decisión del
+letras fuera; las parejas de letras (bigramas) tampoco valen (docs/LICOES.md). Por decisión del
 usuario (2026-09-26) se acortan lo mínimo: las 5 primeras letras y un punto, como los oficiales europeos
 («Tomlins.», «Bluebel.»). Si el recorte deja un espacio o un punto al final, se quita antes de poner el punto.
 """

@@ -1,87 +1,84 @@
-# Guía para Claude (y colaboradores) — Proyecto de traducción Inazuma Eleven 1·2·3
+# Guia para o Claude (e colaboradores): Inazuma Eleven 1·2·3 em português
 
-> TIPOGRAFÍA BLOQUEADA por petición explícita del usuario: v20 es la referencia
-> visual aprobada. Cumplir el bloqueo de AGENTS.md y tools/dialogue_lock.py.
-> No cambiar caja, fuentes, codificación, espaciado o saltos ni desactivar sus
-> comprobaciones al continuar la traducción. Requiere una nueva petición explícita
-> del usuario sobre la tipografía; no una orden general de continuar.
+> **CAIXA DE DIÁLOGO BLOQUEADA a pedido explícito do usuário do projeto original:** a v20 é a referência
+> visual aprovada. Cumprir o bloqueio de [`AGENTS.md`](AGENTS.md) e de `tools/dialogue_lock.py`. Não mudar
+> caixa, fontes, codificação, espaçamento ou quebras de linha, nem desativar as verificações, ao continuar a
+> tradução. Isso exige um novo pedido explícito do usuário sobre a tipografia, e não um pedido geral de
+> continuar. Única exceção já autorizada (2026-12-24): acrescentar as letras do português, descrita em
+> [`docs/TIPOGRAFIA.md`](docs/TIPOGRAFIA.md).
 
-> **Actualización 2026-11-10 (orden del usuario):** el diálogo de IE1/IE3 sigue hoy los avances,
-> los saltos y la ventana del original europeo (autorización del 2026-09-23, confirmada), no el
-> «avance 11 / límite 220» de v20. No reconstruir con el constructor antiguo. Detalle en AGENTS.md.
+> **Atualização de 2026-11-10 (ordem do usuário do projeto original):** o diálogo do IE1 e do IE3 segue hoje os
+> avanços, as quebras e a janela do original europeu, e não mais o "avanço 11 / limite 220" da v20. Não reconstruir
+> com o montador antigo. Detalhes no [`AGENTS.md`](AGENTS.md).
 
-Este archivo lo lee Claude Code al inicio de cada sesión. Resume las **normas de
-trabajo** del proyecto. Léelo antes de actuar.
+O Claude Code lê este arquivo no início de cada sessão. Ele resume as **normas de trabalho**. Leia antes de agir.
 
-## Norma 1 — Todo el trabajo se gestiona con GitHub Issues + Project board
+## Norma 1: o trabalho fica registrado
 
-**Cada tarea pendiente o nueva se registra como un issue de GitHub.** Nada se queda
-solo "en la cabeza" o en el chat. En concreto:
+**Cada tarefa pendente ou nova é registrada.** Nada fica só no chat.
 
-- Antes de empezar algo nuevo, comprueba si existe un issue; si no, **créalo**
-  (`gh issue create`) con título claro, descripción y etiqueta(s).
-- Al **empezar** una tarea, deja constancia (asignación/comentario) y, si hay
-  Project board, muévela a "In progress".
-- Al **terminar**, **cierra el issue** (`gh issue close` o `Closes #N` en el commit/PR)
-  y muévelo a "Done".
-- Si surge trabajo derivado (un bug, un formato nuevo que decodificar, una mejora),
-  **abre un issue** en el momento en lugar de dejarlo suelto.
-- Usa el Project board del repo para la visión de conjunto.
+- Este fork está com os issues do GitHub desativados. Enquanto for assim, o registro é
+  [`docs/PENDENCIAS.md`](docs/PENDENCIAS.md). Se os issues forem ativados, criar um para cada item, com
+  `gh issue create`, e fechar com `gh issue close` ou `Closes #N`.
+- Antes de começar algo, ver se já existe registro; se não, criar.
+- Ao começar, anotar que está em andamento. Ao terminar, marcar como concluído.
+- Se surgir trabalho derivado (um erro, um formato novo, uma melhoria), registrar na hora.
 
-> Si `gh` no está autenticado en una sesión, redacta los issues nuevos en
-> `docs/ISSUES_PENDIENTES.md` y créalos en GitHub en cuanto haya autenticación.
+## Norma 2: direitos autorais, nunca subir ROMs nem conteúdo extraído
 
-## Norma 2 — Copyright: nunca subir ROMs ni contenido extraído
+- **Jamais** subir ROMs (`.3ds`, `.nds`, `.cia`…) nem conteúdo extraído delas (RomFS, `.STR`, `.dat`, `.arc`,
+  diálogos ou descrições completos, fontes, gráficos, vídeos).
+- O `.gitignore` bloqueia `roms/` e `work/`. Não desativar.
+- Distribuem-se **só as diferenças** da tradução, as ferramentas e os glossários de termos curtos. Ver
+  [`LEGAL.md`](LEGAL.md).
+- Os vídeos em português não são publicados prontos: o pacote leva as legendas e os letreiros, e o instalador
+  monta os vídeos com a cópia de quem instala.
+- Antes de cada push, conferir com `git ls-files` que não entrou nada sensível.
 
-- **Jamás** se suben ROMs (`.3ds`, `.nds`, `.cia`…) ni contenido extraído de ellas
-  (RomFS, `.STR`, `.dat`, `.arc`, diálogos/descripciones completas, fuentes, gráficos).
-- El `.gitignore` bloquea `roms/` y `work/`. No lo desactives.
-- Se distribuye **solo el parche `.xdelta`** + herramientas/scripts + glosarios de
-  términos cortos. Ver [`LEGAL.md`](LEGAL.md).
-- Antes de cada push, verifica con `git ls-files` que no se cuela nada sensible.
+## Norma 3: estilo e decisões do projeto
 
-## Norma 3 — Estilo y decisiones del proyecto
+- **Português do Brasil**, traduzido direto do espanhol da v3.2.
+- **Nomes de personagens e times na versão japonesa** (Endou Mamoru, Raimon, Teikoku).
+- **Golpes em japonês com letras latinas.** Vozes japonesas.
+- Termos já decididos: `translation/shared/glossary/ptbr_*.csv`.
+- Commits pequenos e descritivos. Formatos em [`docs/FORMATOS.md`](docs/FORMATOS.md) e andamento em
+  [`docs/ESTADO.md`](docs/ESTADO.md).
+- Ferramentas em `tools/` (Python e PowerShell, sem interface gráfica). O código Python vive no pacote
+  `tools/src/ie123kit`; em `tools/` ficam os atalhos com os nomes antigos e os 5 arquivos congelados do
+  bloqueio v20. O código continua em espanhol, para facilitar a junção com o projeto original.
+- **Os diálogos não são reescritos para caber.** Se uma frase não cabe na janela, ela é repartida em mais
+  caixas ou páginas, ou a janela é ampliada, mas nunca se condensa nem se tiram palavras. Onde o jogo não
+  permite outra página, seguir os limites de [`docs/LICOES.md`](docs/LICOES.md).
 
-- Traducción al **español de España**, con **nombres europeos oficiales**
-  (Mark Evans, Axel Blaze, Raimon…). Fuente canónica: el texto oficial ES de las
-  ROMs NDS (ver `translation/shared/glossary/`).
-- Commits incrementales y descriptivos. Documenta los formatos en `docs/FORMATOS.md`
-  y el avance en `docs/PROGRESO.md`.
-- Herramientas en `tools/` (Python/PowerShell, sin GUI: el proyecto se maneja por CLI).
-- El código Python vive en el paquete `tools/src/ie123kit`; en `tools/` quedan shims con los
-  nombres antiguos y los 5 ficheros congelados del bloqueo v20.
+## Norma 4: não repetir erros já detectados
 
-- **Los diálogos no se reescriben para que quepan.** Se usa el texto oficial íntegro (el port europeo de 3DS para el IE1, la NDS española para el IE2). Si una frase no cabe en la ventana, se reparte en más cajas o páginas, o se amplía la ventana, pero nunca se condensa ni se le quitan palabras.
+Antes de mexer na **reinserção de diálogos ou no furigana** (`tools/reinsert.py`, código real em
+`ie123kit._legado.reinsert`), ler **[`docs/LICOES.md`](docs/LICOES.md)**. Ele lista cada caminho que JÁ foi
+testado em emulador e FALHOU, com o motivo. Cada entrada custou uma montagem de cerca de 15 minutos e um teste
+do usuário. **Não repetir o que está marcado com ❌.** Ao descobrir uma falha ou limitação nova, **acrescentar
+ali** na hora.
 
-## Norma 4 — NO repetir errores ya detectados
+## Norma 5: organização por jogo
 
-Antes de tocar la **reinserción de diálogo / furigana** (`tools/reinsert.py`, código real en `ie123kit._legado.reinsert`), lee
-**[`docs/FURIGANA_LECCIONES.md`](docs/FURIGANA_LECCIONES.md)**: lista cada enfoque que
-YA se probó en emulador y FALLÓ (con el motivo). Cada entrada costó una build de
-~15 min + una prueba del usuario. **No reintentar lo que está marcado como ❌.**
-Si descubres un fallo/limitación nuevo, **añádelo a ese documento** en el momento.
+Todo recurso fica na pasta do seu jogo (`ie1/`, `ie2/<versão>/`, `ie3/<versão>/`) ou em `shared/`, se for
+comum à coletânea, tanto em `work/` como em `Roms/` e `translation/`. Nada novo na raiz de `work/`. Ver
+**[`docs/ARQUITETURA.md`](docs/ARQUITETURA.md)**.
 
-## Norma 5 — Arquitectura por juego
+## Estado e documentação
 
-Todo recurso se guarda en la carpeta de su juego (`ie1/`, `ie2/<versión>/`, `ie3/<versión>/`) o en
-`shared/` si es común a la recopilación, tanto en `work/` como en `Roms/` y `translation/`. Nada nuevo en
-la raíz de `work/`. Ver **[`docs/ARQUITECTURA.md`](docs/ARQUITECTURA.md)**; tras instalar una candidata,
-`python tools/limpiar_work.py --borrar`.
-
-## Estado y documentación
-
-- **Criterio obligatorio del usuario para IE1 (2026-09-05):** seguir
-  **[`docs/PROTOCOLO_QA_IE1.md`](docs/PROTOCOLO_QA_IE1.md)**. Probar hasta la primera
-  pachanga, hablar con varios NPC, detenerse ante el primer fallo, corregirlo y
-  repetir su reproducción antes de continuar. No aceptar cajas de diálogo con bugs
-  gráficos ni declarar estabilidad solo con validación offline.
-
-- **⚠️ Lecciones (qué NO funciona): [`docs/FURIGANA_LECCIONES.md`](docs/FURIGANA_LECCIONES.md)**
-- Avance: [`docs/PROGRESO.md`](docs/PROGRESO.md)
-- Formatos técnicos (B123, ARCV, .STR, .dat, codificación): [`docs/FORMATOS.md`](docs/FORMATOS.md)
-- Herramientas: [`tools/README.md`](tools/README.md)
-- Especificación del toolkit ie123kit: [`docs/toolkit/ESPECIFICACION.md`](docs/toolkit/ESPECIFICACION.md)
-- CI del toolkit (Windows y Ubuntu; no se desactiva): [`.github/workflows/toolkit.yml`](.github/workflows/toolkit.yml)
-- Guardia global anti-ROM (Norma 2) y bloqueo v20, en todos los commits y sin filtro de rutas:
+- **Critério obrigatório para o IE1 (2026-09-05):** seguir
+  **[`docs/PROTOCOLO_DE_TESTE.md`](docs/PROTOCOLO_DE_TESTE.md)**. Testar até a primeira pelada, falar com
+  vários NPCs, parar na primeira falha, corrigir e repetir a reprodução antes de continuar. Não aceitar caixas
+  de diálogo com defeito gráfico nem declarar estabilidade só com validação fora do jogo.
+- **Montar, instalar e publicar: [`docs/GUIA_DEPLOY.md`](docs/GUIA_DEPLOY.md)**
+- **⚠️ Lições (o que NÃO funciona): [`docs/LICOES.md`](docs/LICOES.md)**
+- Situação: [`docs/ESTADO.md`](docs/ESTADO.md). Pendências: [`docs/PENDENCIAS.md`](docs/PENDENCIAS.md)
+- Formatos (B123, ARCV, `.STR`, `.dat`, codificação): [`docs/FORMATOS.md`](docs/FORMATOS.md) e
+  [`docs/SCRIPT_DE_EVENTO.md`](docs/SCRIPT_DE_EVENTO.md). Particularidades do IE3: [`docs/IE3.md`](docs/IE3.md)
+- Vídeos e áudio: [`docs/MIDIA.md`](docs/MIDIA.md)
+- Ferramentas: [`tools/README.md`](tools/README.md) e [`docs/toolkit/README.md`](docs/toolkit/README.md)
+- Registros antigos em espanhol: [`docs/HISTORICO.md`](docs/HISTORICO.md)
+- CI do toolkit (Windows e Ubuntu; não se desativa): [`.github/workflows/toolkit.yml`](.github/workflows/toolkit.yml)
+- Guarda global contra ROMs (Norma 2) e bloqueio v20, em todos os commits e sem filtro de pastas:
   [`.github/workflows/guardia.yml`](.github/workflows/guardia.yml)
-- Glosario: [`translation/shared/glossary/`](translation/shared/glossary/)
+- Glossário: [`translation/shared/glossary/`](translation/shared/glossary/)

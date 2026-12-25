@@ -1,7 +1,7 @@
 """Paquete de los tests del toolkit.
 
 Existe para que `python -m unittest discover -s tools -p "test_*.py"` —la puerta (1) de
-todas las fases en docs/toolkit/ESPECIFICACION.md— vuelva a recoger los tests heredados
+todas las fases en docs/toolkit/README.md— vuelva a recoger los tests heredados
 de `unittest.TestCase`. Desde Python 3.11 `unittest` ya no desciende a directorios que no
 sean paquetes importables, así que al trasladar los antiguos `tools/test_*.py` a
 `tools/tests/unidad/**` (F1.5, #46) la orden pasó a decir «Ran 0 tests». Con este

@@ -1,34 +1,33 @@
-# Configuración del proyecto (versionada en git).
+# Configuração do projeto (versionada no Git).
 #
-# Aquí SOLO van decisiones del proyecto. Nunca rutas de esta máquina, rutas de
-# ROM, sha de ROM, secretos ni nada extraído del juego (Norma 2 de CLAUDE.md).
-# Lo local va en ie123.local.toml, que está en .gitignore.
+# Aqui SÓ entram decisões do projeto. Nunca caminhos deste computador, caminhos ou
+# hashes de ROM, segredos nem nada extraído do jogo (Norma 2 do CLAUDE.md).
+# O que é local vai em ie123.local.toml, que está no .gitignore.
 #
-# Precedencia: flags de CLI > variables IE123_* > ie123.local.toml > ie123.toml
-# > valores por defecto.
+# Precedência: opções da linha de comando > variáveis IE123_* > ie123.local.toml >
+# ie123.toml > valores padrão.
 
 [proyecto]
-idioma = "es-ES"
-nombres_europeos = true
+idioma = "pt-BR"
+nombres_europeos = false
 
 [release]
-# Versión de la traducción en desarrollo (la publicada es la 3.1): UNA sola fuente. La pantalla de créditos del
-# juego (work/ie1/capas/graficos/creditos_javiju/render.py) la lee de aquí y
-# `python -m ie123kit.nucleo.compat.guardia version [--tag vX.Y]` comprueba que
-# coincide. Súbela ANTES de reconstruir y publicar una release.
+# Versão da tradução em ESPANHOL que serve de base. É conferida por
+# `python -m ie123kit.nucleo.compat.guardia version [--tag vX.Y]` e por release.yml.
+# A versão em português fica em release/ptbr/gera_pacote.py.
 version = "3.2"
 
 [candidatas]
-# Nombre de las candidatas en work/shared/candidatas/.
+# Nome das candidatas em work/shared/candidatas/.
 patron = "probe_ie1_v{n}"
-# Cuántas candidatas recientes se conservan al limpiar work/.
+# Quantas candidatas recentes se guardam ao limpar work/.
 conservar = 2
-# Candidatas congeladas: no se borran y sirven de referencia de compatibilidad.
+# Candidatas congeladas: não se apagam e servem de referência de compatibilidade.
 golden = ["probe_ie1_v66", "probe_ie1_v67"]
 
 [objetivos]
-# Objetivos con extracción disponible hoy. El resto se habilitará cuando la
-# tenga; están declarados para que su versión no se invente en el código.
+# Objetivos que o ie123kit sabe montar. Os outros estão declarados só para fixar o
+# nome da versão. A montagem em português não usa esta lista (release/ptbr/).
 habilitados = ["juego_principal", "ie1"]
 
 [objetivos.juego_principal]
@@ -53,5 +52,5 @@ version = "fuego_explosivo"
 version = "amenaza_del_ogro"
 
 [golden]
-# Manifiestos y hashes congelados de las candidatas golden.
+# Manifestos e hashes congelados das candidatas de referência.
 manifiestos = "tools/tests/compat/golden"

@@ -23,7 +23,7 @@ from ie123kit.nucleo.tipos import Incidencia, Resultado
 
 __all__ = ["DirsObjetivo", "ManifiestoCandidata", "Workspace"]
 
-# Nombre de las carpetas comunes de ie2/ie3 dentro de work/ (docs/ARQUITECTURA.md).
+# Nombre de las carpetas comunes de ie2/ie3 dentro de work/ (docs/ARQUITETURA.md).
 _COMUN_EN_WORK = "shared"
 
 _VARIABLES = {
@@ -262,7 +262,7 @@ class ManifiestoCandidata:
             "salidas": {str(k): str(v) for k, v in self.salidas.items()},
             "objetivos": list(self.objetivos),
             # Solo una persona marca esto a true tras la QA en emulador
-            # (docs/PROTOCOLO_QA_IE1.md): ningún proceso automático puede hacerlo.
+            # (docs/PROTOCOLO_DE_TESTE.md): ningún proceso automático puede hacerlo.
             "runtime_verified": False,
             "generado_en": self.generado_en or util.ahora_iso(),
         }

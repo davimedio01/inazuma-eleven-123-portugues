@@ -10,7 +10,7 @@ Antes de copiar nada comprueba que ``usearch.dat`` corresponde al ``unitbase.dat
 opt-out es el argumento nombrado ``comprobar_sincronia_usearch=False``.
 
 Nunca toca la ROM original ni envía entradas al emulador: la QA la hace una persona
-(docs/PROTOCOLO_QA_IE1.md), por eso ``runtime_verified`` siempre sale ``false``.
+(docs/PROTOCOLO_DE_TESTE.md), por eso ``runtime_verified`` siempre sale ``false``.
 """
 
 from __future__ import annotations

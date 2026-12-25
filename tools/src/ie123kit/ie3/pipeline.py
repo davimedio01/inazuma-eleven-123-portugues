@@ -82,7 +82,7 @@ GAMES = {
 
 PACK_NAMES = ("eve", "evet")
 
-# Donde se extrae cada juego, siguiendo docs/ARQUITECTURA.md.
+# Donde se extrae cada juego, siguiendo docs/ARQUITETURA.md.
 WORKDIRS = {
     "jp": WORK / "shared" / "base_3ds",
     "rayo": WORK / "ie3" / "rayo_celeste" / "fuentes" / "3ds_eu",
@@ -738,7 +738,7 @@ def cmd_reinsert(args):
     from ie123kit.nucleo.contenedores.fa import FaArchive, reemplazar_entrada
     from ie123kit.nucleo.eventos import packnum
     if args.crecer:
-        die("--crecer esta deshabilitado: corrompe offsets de evet; ver docs/IE3_RE_DIALOGO.md")
+        die("--crecer esta deshabilitado: corrompe offsets de evet; ver docs/IE3.md")
 
     log.section("REINSERTAR IE3 EN archive.fa  (mismo tamano)")
 
@@ -787,7 +787,7 @@ def cmd_reinsert(args):
         # individuales de nombres; los bigramas v5 se retiraron porque la
         # prueba visual demostró que fusionaban trazos.
         from ie123kit.ie3.comun.nombres import caracteres_cortos
-        from ie123kit.ie3.comun.tipografia import adaptar_font12, adaptar_font8_nombres
+        from ie123kit.ie3.comun.tipografia import adaptar_font8_nombres, adaptar_font12
 
         oficial_archive = WORK / "ie3" / "rayo_celeste" / "fuentes" / "3ds_eu" / "romfs" / "archive_sz.fa"
         if not oficial_archive.is_file():
@@ -932,7 +932,7 @@ def cmd_reinsert(args):
                         continue
                     # NO se recolocan offsets. La hipotesis de que 0x301a
                     # arg2 fuese un offset a evet quedo DESMENTIDA (❌#17 de
-                    # FURIGANA_LECCIONES: correlacion del 95% que era ruido de
+                    # LICOES: correlacion del 95% que era ruido de
                     # valores pequenos; los valores reales son 0, 2, 8 y los
                     # registros estan en 204, 216, 228). Ademas 0x301a ni
                     # siquiera es el opcode del dialogo: lo es 0x301d, y sus

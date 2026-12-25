@@ -224,7 +224,7 @@ def run(games=("game1", "game2")):
 
 def main():
     if "--legado-lo-se" not in sys.argv:
-        sys.stderr.write("ERROR: validate está en cuarentena (obsolete_dangerous; ver docs/FURIGANA_LECCIONES.md). Sustituto: ninguno (pipeline eve_var abandonado). Para ejecutarlo igualmente añade --legado-lo-se.\n")
+        sys.stderr.write("ERROR: validate está en cuarentena (obsolete_dangerous; ver docs/LICOES.md). Sustituto: ninguno (pipeline eve_var abandonado). Para ejecutarlo igualmente añade --legado-lo-se.\n")
         return 2
     sys.argv.remove("--legado-lo-se")
     games = [g for g in SUF if g in sys.argv] or ["game1", "game2"]

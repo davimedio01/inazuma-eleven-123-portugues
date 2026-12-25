@@ -1,13 +1,15 @@
 import os
 import time
 
+import pytest
+
 from ie123kit.nucleo.construir import limpieza as lz
 
 
 def _viejo(p, horas=5):
     t = time.time() - horas * 3600
     for f in [p, *(p.rglob('*') if p.is_dir() else [])]:
-        os.utime(f, (t, t), follow_symlinks=False)
+        os.utime(f, (t, t), follow_symlinks=os.utime not in os.supports_follow_symlinks)
     return p
 
 
@@ -70,7 +72,10 @@ def test_nunca_toca_enlaces_ni_rutas_fuera_de_la_raiz(tmp_path):
     fuera.mkdir()
     (fuera / "dato.bin").write_bytes(b"1")
     enlace = raiz / "work/__pycache__"
-    enlace.symlink_to(fuera, target_is_directory=True)
+    try:
+        enlace.symlink_to(fuera, target_is_directory=True)
+    except OSError as e:  # Windows sem o modo de desenvolvedor não deixa criar links
+        pytest.skip(f"sem permissão para criar links: {e}")
     assert lz.objetivos_auto(raiz) == []
     assert not lz._seguro(fuera, raiz)
     assert not lz._seguro(raiz, raiz)

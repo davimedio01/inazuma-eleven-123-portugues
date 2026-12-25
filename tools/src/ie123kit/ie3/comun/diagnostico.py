@@ -2,7 +2,7 @@
 
 Todo lo que se sabe del ancho y del alto de la caja de IE3 esta deducido del
 desensamblado y de mirar capturas. Eso ya ha fallado varias veces (❌#14 a ❌#17
-de FURIGANA_LECCIONES). Esto lo mide directamente.
+de LICOES). Esto lo mide directamente.
 
 ------------------------------------------------------------------
 Que se escribe

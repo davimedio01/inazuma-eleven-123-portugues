@@ -41,7 +41,7 @@ def reencode_ssd(dec, trans, system=False, blank_readings=True, dbg_eid=None, gt
 
     system=True (eventos de SISTEMA/MENU/INTRO, eid>=90000000): conserva los marcadores
     furigana en el diálogo y lo deja a MISMO TAMAÑO (INPLACE). Quitar los marcadores en
-    estos eventos cuelga el motor (FURIGANA_LECCIONES ❌#1, runtime, no de datos -> persiste
+    estos eventos cuelga el motor (LICOES ❌#1, runtime, no de datos -> persiste
     aun con el formato correcto). system=False (gameplay): texto COMPLETO (crece libre)."""
     if dec[:4] != b"SSD\x00":
         return dec, 0
@@ -148,7 +148,7 @@ def _validate(dec):
 
 def main():
     if "--legado-lo-se" not in sys.argv:
-        sys.stderr.write("ERROR: ssd_reinsert está en cuarentena (obsolete_dangerous; ver docs/FURIGANA_LECCIONES.md). Sustituto: ie123kit.nucleo.eventos.ssd (replace). Para ejecutarlo igualmente añade --legado-lo-se.\n")
+        sys.stderr.write("ERROR: ssd_reinsert está en cuarentena (obsolete_dangerous; ver docs/LICOES.md). Sustituto: ie123kit.nucleo.eventos.ssd (replace). Para ejecutarlo igualmente añade --legado-lo-se.\n")
         return 2
     sys.argv.remove("--legado-lo-se")
     from ie123kit.nucleo.contenedores.fa import FaArchive

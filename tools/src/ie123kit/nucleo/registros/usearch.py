@@ -77,7 +77,7 @@ EXCLUIDOS = frozenset({0xC9, 0xFF, 0xD7})
 #: Registros (id de usearch/unitbase) a los que se admite que su nombre de unitbase vuelva a kana mientras usearch
 #: ``+0x10`` conserva el latín anterior, como AVISO en vez de error. Por juego (``ie1``, ``ie2``) ->
 #: ``{id: motivo documentado y revisado}``. Vacía a propósito: hoy no hay ningún caso (0 en las candidatas medidas) y
-#: cada entrada nueva debe llevar el motivo y haber sido revisada por una persona; ver docs/BACKLOG.md, «Hook de nombres».
+#: cada entrada nueva debe llevar el motivo y haber sido revisada por una persona; ver docs/HISTORICO.md, «Hook de nombres».
 EXCEPCIONES_VUELTO_A_KANA: dict[str, dict[int, str]] = {"ie1": {}, "ie2": {}}
 
 #: caracteres que el teclado latino de la búsqueda puede producir (celdas de fcode0/1/2): sin apóstrofo ni guion

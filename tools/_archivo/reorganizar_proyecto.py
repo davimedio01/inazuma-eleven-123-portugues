@@ -1,4 +1,4 @@
-"""Migración única a la arquitectura por juego (docs/ARQUITECTURA.md).
+"""Migración única a la arquitectura por juego (docs/ARQUITETURA.md).
 
 Mueve work/, Roms/ y translation/ a carpetas ie1/ ie2/ ie3/ shared/, reescribe las rutas escritas en
 scripts y documentos, y corrige `parents[N]` en los .py movidos para que sigan apuntando a la raíz.
