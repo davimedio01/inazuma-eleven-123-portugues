@@ -6,7 +6,7 @@ Traslado de ``work/ie1/legacy/vs_revision/install.py``: se niega a instalar con 
 coincide, y deja ``installation.json`` junto a la candidata.
 
 Nunca toca la ROM original ni envía entradas al emulador: la QA la hace una persona
-(docs/PROTOCOLO_QA_IE1.md), por eso ``runtime_verified`` siempre sale ``false``.
+(docs/PROTOCOLO_DE_TESTE.md), por eso ``runtime_verified`` siempre sale ``false``.
 """
 
 from __future__ import annotations

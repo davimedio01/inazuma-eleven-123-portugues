@@ -2,7 +2,7 @@
 
 unitbase es una tabla plana de objetos de 0x68 bytes, incluido el objeto cero.
 El consumidor 301A usa el campo corto +0x1C, no el nombre completo +0.
-El ajuste del override requiere el CRO v7 exacto; ver IE3_NOMBRES_FASE3.md.
+El ajuste del override requiere el CRO v7 exacto; ver docs/HISTORICO.md.
 """
 from __future__ import annotations
 

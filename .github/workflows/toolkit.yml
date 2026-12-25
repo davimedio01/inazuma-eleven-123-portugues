@@ -1,17 +1,15 @@
-# CI del toolkit ie123kit.
-# Norma 2 (CLAUDE.md, LEGAL.md): esta CI nunca descarga ROMs ni datos extraídos;
-# la guardia `git` falla si se rastrea alguno. Los tests `requiere_rom` se excluyen.
-# Bloqueo tipográfico v20 (AGENTS.md): la guardia `bloqueados` exige que los 5
-# ficheros congelados coincidan byte a byte; no desactivar esta comprobación.
+# CI do pacote ie123kit.
+# Norma 2 (CLAUDE.md, LEGAL.md): esta CI nunca baixa ROMs nem dados extraídos; a
+# guarda `git` falha se algum for rastreado. Os testes `requiere_rom` ficam de fora.
+# Bloqueio tipográfico v20 (AGENTS.md): a guarda `bloqueados` exige que os 5
+# arquivos congelados coincidam byte a byte; não desativar esta verificação.
 #
-# OJO con el filtro `paths` de abajo: en GitHub Actions se aplica al workflow
-# entero, no a un job suelto, así que este workflow NO se dispara con commits
-# fuera de tools/. Las guardias de alcance de repositorio (Norma 2 anti-ROM y
-# bloqueo v20) viven además en `.github/workflows/guardia.yml`, que se ejecuta
-# en todos los commits sin filtro de rutas; los pasos de guardia de aquí son una
-# repetición barata para los commits de tools/. Si se amplía el alcance de este
-# workflow, mantener guardia.yml: es el que cubre translation/, docs/ y las
-# carpetas nuevas.
+# ATENÇÃO ao filtro `paths` abaixo: no GitHub Actions ele vale para o workflow
+# inteiro, então este NÃO dispara com commits fora de tools/. As guardas do
+# repositório todo vivem também em `.github/workflows/guardia.yml`, que roda em
+# todos os commits, sem filtro; os passos de guarda daqui são uma repetição barata.
+# Se o alcance deste workflow aumentar, manter o guardia.yml: é ele que cobre
+# translation/, docs/ e as pastas novas.
 name: Toolkit ie123kit
 
 on:
@@ -39,14 +37,14 @@ env:
 
 jobs:
   pruebas:
-    name: Pruebas (${{ matrix.os }})
+    name: Testes (${{ matrix.os }})
     runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
       matrix:
         os: [windows-latest, ubuntu-latest]
     steps:
-      - name: Desactivar autocrlf (Windows)
+      - name: Desativar autocrlf (Windows)
         if: runner.os == 'Windows'
         shell: bash
         run: git config --global core.autocrlf false
@@ -59,30 +57,29 @@ jobs:
           cache: pip
           cache-dependency-path: tools/pyproject.toml
 
-      - name: Instalar ie123kit
+      - name: Instalar o ie123kit
         run: python -m pip install -e "tools[dev]"
 
-      - name: Guardia de ficheros bloqueados
+      - name: Guarda dos arquivos bloqueados
         run: python -X utf8 -m ie123kit.nucleo.compat.guardia bloqueados
 
-      - name: Guardia de ficheros rastreados (Norma 2)
+      - name: Guarda dos arquivos rastreados (Norma 2)
         run: python -X utf8 -m ie123kit.nucleo.compat.guardia git
 
-      - name: Comprobar shims
+      - name: Conferir atalhos
         run: python -X utf8 -m ie123kit.nucleo.compat.shims comprobar
 
-      # tools/pyproject.toml excluye los 5 ficheros bloqueados v20 y _archivo/, y documenta
-      # en per-file-ignores por qué las fachadas de _legado/ y servicio/api.py se salvan de
-      # dos reglas concretas. Con `ruff>=0.5,<0.17` el conjunto de reglas no cambia solo.
+      # tools/pyproject.toml deixa de fora os 5 arquivos bloqueados e _archivo/, e explica em
+      # per-file-ignores as exceções de _legado/ e servicio/api.py. Com `ruff>=0.5,<0.17`
+      # o conjunto de regras não muda sozinho.
       - name: Lint (ruff)
         run: python -X utf8 -m ruff check tools
 
-      - name: Tests (sin ROM)
+      - name: Testes (sem ROM)
         run: python -X utf8 -m pytest tools/tests -m "not requiere_rom" -q
 
-      # Puerta (1) de todas las fases de docs/toolkit/ESPECIFICACION.md. Ojo: «Ran 0 tests»
-      # devuelve 0, así que este paso solo detecta fallos, no la pérdida del descubrimiento
-      # (lo que pasó al trasladar los tests heredados en F1.5). De que se recojan se encarga
-      # tools/tests/arquitectura/test_descubrimiento_unittest.py, en el paso anterior.
-      - name: Tests heredados (unittest discover)
+      # "Ran 0 tests" devolve 0, então este passo só detecta falhas, não a perda dos testes.
+      # Que eles sejam encontrados é conferido no passo anterior, por
+      # tools/tests/arquitectura/test_descubrimiento_unittest.py.
+      - name: Testes herdados (unittest discover)
         run: python -X utf8 -m unittest discover -s tools -p "test_*.py"

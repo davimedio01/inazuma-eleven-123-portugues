@@ -2,12 +2,12 @@
 
 F2.2 adelanta solo los verbos que el gate de la subfase ejecuta literalmente:
 `construir`, `parche` y `doctor`. F2.4 amplía la CLI al resto de verbos de
-docs/toolkit/ESPECIFICACION.md (proyecto, objetivos, extraer, verificar, instalar,
+docs/toolkit/README.md (proyecto, objetivos, extraer, verificar, instalar,
 work limpiar, compat, acciones por objetivo) y añade los alias en inglés con su
 tabla de equivalencias. No añadir aquí ninguna regla de negocio: si algo falta,
 va en `nucleo` y se expone por `servicio`.
 
-Códigos de salida (docs/toolkit/ESPECIFICACION.md, spec.cli):
+Códigos de salida (docs/toolkit/README.md, spec.cli):
 0 ok · 1 incidencias de validación · 2 uso incorrecto · 3 bloqueo tipográfico
 4 falta una herramienta externa · 5 operación no soportada.
 """

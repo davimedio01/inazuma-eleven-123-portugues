@@ -1,5 +1,5 @@
-# Ficheros bloqueados (tipografía v20, AGENTS.md / tools/dialogue_lock.py):
-# se versionan con sus bytes exactos, sin conversión de fin de línea.
+# Arquivos bloqueados (tipografia v20, AGENTS.md / tools/dialogue_lock.py):
+# versionados com os bytes exatos, sem conversão de fim de linha.
 tools/dialogue_typography.py -text
 tools/font_patch.py -text
 tools/dialogue_lock.py -text

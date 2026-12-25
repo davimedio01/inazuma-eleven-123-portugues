@@ -44,7 +44,7 @@ Seguridad
 
 Un CRO es un módulo reubicable: el cargador reescribe las palabras que aparecen
 en sus tablas de parches. Escribir encima de una de esas palabras es el «muro
-#1» de ``docs/FURIGANA_LECCIONES.md``. Por eso, antes de tocar nada, se
+#1» de ``docs/LICOES.md``. Por eso, antes de tocar nada, se
 comprueba que ninguna de las tres direcciones aparece en la tabla de
 importación (0xF8), en la de reubicación interna (0x128) ni en la 0x130, y que
 cada palabra contiene exactamente la instrucción esperada.

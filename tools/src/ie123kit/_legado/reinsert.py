@@ -97,7 +97,7 @@ def load_translations(game):
     """{event_id: {japones_limpio: es_final}} para lineas con es_final (re-ajustadas)."""
     out = {}
     # Las carpetas se renombraron a ie1/ie2 en la migracion del 2026-09-16
-    # (docs/ARQUITECTURA.md) pero la clave interna sigue siendo game1/game2.
+    # (docs/ARQUITETURA.md) pero la clave interna sigue siendo game1/game2.
     # ds_official.py ya hacia esta misma conversion al escribir; aqui faltaba,
     # asi que load_translations no encontraba nada y el bucle de dialogo se
     # saltaba EN SILENCIO: la build salia con las fuentes parcheadas y el

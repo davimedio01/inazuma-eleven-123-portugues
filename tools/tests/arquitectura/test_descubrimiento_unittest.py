@@ -1,4 +1,4 @@
-"""La puerta `unittest discover` de ESPECIFICACION.md debe seguir recogiendo tests.
+"""La puerta `unittest discover` de docs/toolkit/README.md debe seguir recogiendo tests.
 
 Al trasladar los antiguos `tools/test_*.py` a `tools/tests/unidad/**` (F1.5, #46) la orden
 `python -m unittest discover -s tools -p "test_*.py"` pasó a decir «Ran 0 tests» sin fallar,

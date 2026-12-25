@@ -1,9 +1,9 @@
-<#
+﻿<#
 .SYNOPSIS
-  Genera el parche xdelta a partir de la ROM original y la ROM traducida.
+  Gera um .xdelta entre a ROM original e a ROM traduzida.
 .DESCRIPTION
-  Requiere xdelta3.exe en tools/bin/. El parche es el UNICO entregable que se
-  distribuye (no contiene datos originales del juego).
+  Precisa do xdelta3.exe em tools/bin/. Script herdado do projeto em espanhol: a versão
+  em português é distribuída com release/ptbr/gera_pacote.py.
 .EXAMPLE
   pwsh ./tools/build_patch.ps1 -Translated "build\123_es.3ds"
 #>
@@ -21,12 +21,12 @@ $out  = Join-Path $repo $Patch
 $tool = Join-Path $repo "tools\bin\xdelta3.exe"
 
 if (-not (Test-Path $tool)) { throw "Falta tools/bin/xdelta3.exe" }
-if (-not (Test-Path $orig)) { throw "No se encuentra la ROM original: $orig" }
-if (-not (Test-Path $new))  { throw "No se encuentra la ROM traducida: $new" }
+if (-not (Test-Path $orig)) { throw "Não encontrei a ROM original: $orig" }
+if (-not (Test-Path $new))  { throw "Não encontrei a ROM traduzida: $new" }
 New-Item -ItemType Directory -Force -Path (Split-Path $out -Parent) | Out-Null
 
-Write-Host "==> Generando parche: $out"
-# -B 2147483648: ventana de fuente = tamaño de la ROM (2GB). Sin esto xdelta usa una ventana
-# de 64MB y el parche sale ENORME (~509MB) en vez de unos MB.
+Write-Host "==> Gerando: $out"
+# -B 2147483648: janela do tamanho da ROM (2 GB). Sem isso o xdelta usa 64 MB e o arquivo
+# sai enorme (uns 509 MB).
 & $tool -e -f -B 2147483648 -s $orig $new $out
-Write-Host "OK. Parche listo (este SI se sube a GitHub): $out"
+Write-Host "Pronto: $out"

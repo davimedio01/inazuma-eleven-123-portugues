@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""⚠️ NO USAR PARA REGENERAR (issue #36, docs/FURIGANA_LECCIONES.md): el alineado por
+"""⚠️ NO USAR PARA REGENERAR (issue #36, docs/LICOES.md): el alineado por
 orden de lineas empareja por POSICION y deja frases desplazadas en los 621 eventos donde la
 NDS tiene instrucciones de mas. Usar tools/audit_dialogo_ids.py (emparejado por id). Las
 funciones load_ds_events / decode_ds / DS_TABLE siguen siendo validas.

@@ -67,8 +67,10 @@ def test_portadores_antigos_iguais_aos_congelados():
 
 
 def test_codigos_novos():
+    # Tabela de docs/TIPOGRAFIA.md: à, Ê e À fogem da sequência para conviver com a v3.2.
+    codigos = [0xBF, 0xC0, 0xC1, 0xC2, 0xC3, 0xCF, 0xC5, 0xC6, 0xC7, 0xC8, 0xD0, 0xCA, 0xD1, 0xCC, 0xCD, 0xCE]
     assert pt_encode("".join(p[0] for p in PLAN_NOVOS)) == bytes(
-        b for i in range(16) for b in (0x83, 0xBF + i))
+        b for c in codigos for b in (0x83, c))
     assert pt_encode("Não!") == b"N\x83\xbfo!"
     assert pt_encode_largo("é %2Fvocê\\n") == "Β".encode("shift_jis") + b"\x81\x40%2F" \
         + "ｖｏｃδ".encode("shift_jis") + b"\\n"

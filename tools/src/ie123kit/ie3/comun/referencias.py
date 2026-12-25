@@ -2,7 +2,7 @@
 
 Los operandos tipo3 se enlazan por (ID instrucción, slot físico) de la tabla
 SSD, no por buscar enteros que parezcan offsets. Evidencia: CRO JP 4F05C,
-164814 y 161B24; véase docs/IE3_FASE2_REFERENCIAS.md.
+164814 y 161B24; véase docs/IE3.md.
 """
 
 import re

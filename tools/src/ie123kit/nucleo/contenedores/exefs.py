@@ -5,7 +5,7 @@ de cada fichero en orden INVERSO (la entrada i ocupa 0x200-(i+1)*0x20), seguida 
 cada uno rellenado a múltiplo de 0x200.
 
 Lógica tomada de ``build_exefs`` del antiguo ``tools/patch_exefs.py`` (archivado) SIN el parcheo de
-code.bin: patch_code y patch_cro son obsoletos y peligrosos (docs/FURIGANA_LECCIONES.md) y siguen
+code.bin: patch_code y patch_cro son obsoletos y peligrosos (docs/LICOES.md) y siguen
 vigentes NO_CODE_PATCH=1 y SKIP_CRO=1. Aquí no se toca el exheader ni code_size. Lo usará el juego
 principal para sustituir banner.bnr e icon.icn.
 """
