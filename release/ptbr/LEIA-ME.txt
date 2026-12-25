@@ -47,7 +47,8 @@ LIMITES DESTA VERSÃO
   console de verdade ainda não foram testados.
 - Ao carregar um jogo salvo com outra versão, o nome do lugar pode aparecer embaralhado até você
   mudar de área.
-- Alguns créditos e telas secundárias ainda podem estar em espanhol ou japonês.
+- Os créditos finais do Inazuma Eleven 2 e 3 são os oficiais europeus, em inglês. Alguma tela
+  secundária ainda pode ter escapado em espanhol ou japonês.
 
 GUIA COMPLETO E PROBLEMAS COMUNS
 https://github.com/davimedio01/inazuma-eleven-123-portugues/blob/ptbr-v0.2.0/docs/GUIA_DEPLOY.md

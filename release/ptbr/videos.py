@@ -18,8 +18,8 @@ import zipfile
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
-L, A = 240, 320                # quadro guardado em pé
-QY, QUADRO = L * A, L * A * 3 // 2
+L, A = 240, 320                # quadro guardado em pé (a tela de cima tem 400 de altura: veja 'tela')
+QUADRO = L * A * 3 // 2
 MOBIPEG = ('https://github.com/quatric/mobipeg/releases/download/v2.1/mobipeg-windows-x86.zip',
            '168e0cb04e83641a51fd5bf4734e31fd2d0cda1f3945111dd9de725fe1aca17a')
 SEM_JANELA = {'creationflags': 0x08000000} if os.name == 'nt' else {}
@@ -132,19 +132,19 @@ def acha_conversor(caminho, pasta, diz):
 
 # --- desenho e gravação -----------------------------------------------------------------------
 
-def aplica(remendo, fontes):
+def aplica(remendo, fontes, alt=A):
     """Desenha um remendo. Formato: base, nº de trechos, trechos (bloco, tamanho, tipo) e pontos.
 
     Cada bloco tem 2x2 pontos. Tipo 0 copia da outra fonte; tipo 1 traz os pontos no próprio remendo.
     """
     b, n = struct.unpack_from('<BH', remendo)
     f = bytearray(fontes[b])
-    p = 3 + 4 * n
+    p, qy = 3 + 4 * n, L * alt
     for i in range(n):
         ini, tam, tipo = struct.unpack_from('<HBB', remendo, 3 + 4 * i)
         y, x = divmod(ini, L // 2)
         for o, t in ((2 * y * L + 2 * x, 2 * tam), ((2 * y + 1) * L + 2 * x, 2 * tam),
-                     (QY + ini, tam), (QY + QY // 4 + ini, tam)):
+                     (qy + ini, tam), (qy + qy // 4 + ini, tam)):
             if tipo:
                 f[o:o + t] = remendo[p:p + t]
                 p += t
@@ -179,14 +179,14 @@ def deita(b):
     return bytes(d)
 
 
-def grava(conv, fontes, quadros, remendos, qp, destino, parar=None):
+def grava(conv, fontes, quadros, remendos, qp, destino, parar=None, alt=A, fps=24):
     """Lê os vídeos de fontes ({0: japonês, 1: espanhol}), desenha e grava em destino."""
     abre = {k: subprocess.Popen([str(conv), '-v', 'error', '-i', str(f), '-f', 'rawvideo', '-pix_fmt', 'yuv420p',
                                  '-'], stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
                                 stderr=subprocess.DEVNULL, **SEM_JANELA) for k, f in fontes.items()}
-    tmp = Path(f'{destino}.tmp')
+    tmp, quadro = Path(f'{destino}.tmp'), L * alt * 3 // 2
     sai = subprocess.Popen([str(conv), '-y', '-hide_banner', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt',
-                            'yuv420p', '-s:v', f'{L}x{A}', '-r', '24', '-i', '-', '-an', '-c:v', 'mobiclip',
+                            'yuv420p', '-s:v', f'{L}x{alt}', '-r', str(fps), '-i', '-', '-an', '-c:v', 'mobiclip',
                             '-mobiclip', '1', '-moflex', '1', '-qp', str(qp), '-pix_fmt', 'yuv420p', '-threads',
                             '1', '-x264opts', 'mvrange=32', '-f', 'moflex', str(tmp)], stdin=subprocess.PIPE,
                            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, **SEM_JANELA)
@@ -194,10 +194,10 @@ def grava(conv, fontes, quadros, remendos, qp, destino, parar=None):
         for q in quadros:
             if parar is not None and parar.is_set():
                 raise InterruptedError('interrompido')
-            v = {k: p.stdout.read(QUADRO) for k, p in abre.items()}
-            if any(len(x) != QUADRO for x in v.values()):
+            v = {k: p.stdout.read(quadro) for k, p in abre.items()}
+            if any(len(x) != quadro for x in v.values()):
                 raise ValueError('vídeo mais curto que o esperado')
-            sai.stdin.write(aplica(remendos[q], v))
+            sai.stdin.write(aplica(remendos[q], v, alt))
         sai.stdin.close()
         if sai.wait():
             raise ValueError('o conversor falhou')
@@ -247,7 +247,7 @@ def faz_todos(man, pacote, jogo, es_fa, conv, cache, diz, paralelos=None):
                 fontes[k] = cache / f'{final.name}.{k}'
                 fontes[k].write_bytes(le(c, o + f[0], f[1]))
             if 'qp' in v:
-                b = grava(conv, fontes, *leg[nome], v['qp'], final, parar)
+                b = grava(conv, fontes, *leg[nome], v['qp'], final, parar, *v.get('tela', (A, 24)))
             else:
                 b = fontes[0].read_bytes()     # igual ao japonês
             if hashlib.sha256(b).hexdigest() != v['sha']:

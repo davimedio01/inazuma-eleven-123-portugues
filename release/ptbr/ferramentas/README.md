@@ -12,6 +12,7 @@ sem a ROM, a v3.2 extraída e os textos traduzidos, servem de referência.
 | `monta_cro.py`, `espaco_cro.py`, `cro_*.py` | Textos dentro das CRO e rotina de espaço entre letras |
 | `ligas.py`, `pares.py`, `folga.py`, `caneta.py`, `pt_cod.py` | Códigos e larguras das letras |
 | `img_*.py`, `ul*.py`, `logos.py`, `ajuda_let.py` | Imagens com texto |
+| `img_creditos.py`, `logo_pt.py` | Créditos, tela da abertura e tela inicial da tradução |
 | `legendas.py` | Lê os textos e os tempos das legendas do jogo e da v3.2 |
 | `grava.py`, `codifica.py`, `todos.py` | Desenham as legendas e regravam os vídeos |
 | `placas*.py` | Letreiros dentro dos vídeos |

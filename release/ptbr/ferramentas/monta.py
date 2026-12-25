@@ -10,7 +10,7 @@ def videos(e):
     r={}
     for f in glob.glob(L+'video/pt/*.moflex'):
         g,n=os.path.basename(f).split('-',1)
-        dirs={'ie1':'inazuma1/','ie2':'inazuma2/','ie2_b':'inazuma2/','ie3':'inazuma3/','ie3_ogre':'inazuma3_ogre/'}[g]
+        dirs={'ie1':'inazuma1/','ie2':'inazuma2/','ie2_b':'inazuma2/','ie3':'inazuma3/','ie3_ogre':'inazuma3_ogre/','movie':'movie/'}[g]
         c=[p for p in e.index if p.startswith(dirs) and p.endswith('/'+n)]
         if g.startswith('ie2') and len(c)>1: c=[p for p in c if ('_b/' in p or 'blizzard' in p)==(g=='ie2_b')]
         assert len(c)==1,(f,c); r[c[0]]=f

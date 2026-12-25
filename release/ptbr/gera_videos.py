@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Prepara as legendas e os letreiros dos vídeos para o pacote público.
 
-    python release/ptbr/gera_videos.py quadros|grava|junta
+    python release/ptbr/gera_videos.py quadros|grava|junta [filtro]
 
 Usa os vídeos que já estão em work/. Para cada um calcula só o que muda sobre os vídeos do jogo, em
 blocos de 2x2 pontos, e confere que o instalador chega aos mesmos quadros. O resultado fica em
@@ -59,8 +59,8 @@ def blocos(d):
 def remendo(base, tipos, quadro):
     """tipos: 0 = fica, 1 = copia da outra fonte, 2 = pontos novos."""
     tr, pontos = [], []
-    q = quadro.tobytes()
-    for y in range(A // 2):
+    q, qy = quadro.tobytes(), L * 2 * len(tipos)
+    for y in range(len(tipos)):
         t, x = tipos[y], 0
         while x < L // 2:
             k = int(t[x])
@@ -72,7 +72,7 @@ def remendo(base, tipos, quadro):
                 tr.append(struct.pack('<HBB', i, n, k - 1))
                 if k == 2:
                     for o, m in ((2 * y * L + 2 * x, 2 * n), ((2 * y + 1) * L + 2 * x, 2 * n),
-                                 (L * A + i, n), (L * A + L * A // 4 + i, n)):
+                                 (qy + i, n), (qy + qy // 4 + i, n)):
                         pontos.append(q[o:o + m])
             x = f
     return struct.pack('<BH', base, len(tr)) + b''.join(tr) + b''.join(pontos)
@@ -121,16 +121,17 @@ def letreiro(a):
     p, npy, base = a
     n = Path(npy).stem[3:]
     novo = np.ascontiguousarray(np.rot90(np.load(npy), -1, (1, 2)))
-    r = subprocess.run(['ffmpeg', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{L}x{A}', '-r', '24',
+    alt = novo.shape[1]        # 320 na tela de baixo; 400 na de cima, que roda a 30 quadros por segundo
+    r = subprocess.run(['ffmpeg', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{L}x{alt}', '-r', '24',
                         '-i', '-', '-pix_fmt', 'yuv420p', '-f', 'rawvideo', '-'], input=novo.tobytes(),
                        capture_output=True, check=True)
-    ny = np.frombuffer(r.stdout, np.uint8).reshape(-1, Q)
+    ny = np.frombuffer(r.stdout, np.uint8).reshape(-1, L * alt * 3 // 2)
     arqs = [V / 'pl' / f'{k}_{n}.moflex' for k in ('jp', 'es')]
-    rgb = [le_tudo(['ffmpeg', '-v', 'error', '-i', f, '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-']).reshape(-1, A, L, 3)
+    rgb = [le_tudo(['ffmpeg', '-v', 'error', '-i', f, '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-']).reshape(-1, alt, L, 3)
            if f.exists() else None for f in arqs]
     dois = all(x is not None and x.shape == novo.shape for x in rgb)
     rem, seq, achado, nb, cop = [], [], {}, 0, 0
-    junta = lambda d: d.reshape(A // 2, 2, L // 2, 2).any((1, 3))  # noqa: E731
+    junta = lambda d: d.reshape(alt // 2, 2, L // 2, 2).any((1, 3))  # noqa: E731
     for i in range(len(novo)):
         d = junta((novo[i] != rgb[base][i]).any(2))
         t = d.astype(np.uint8) * 2
@@ -143,7 +144,7 @@ def letreiro(a):
         if k == len(rem):
             rem.append(r)
         seq.append(k)
-    guarda(p, rem, seq, {'fontes': [base] + ([1 - base] if cop else [])})
+    guarda(p, rem, seq, {'fontes': [base] + ([1 - base] if cop else [])} | ({'tela': [alt, 30]} if alt != A else {}))
     return p, f'letreiro: {len(seq)} quadros, {nb} blocos novos, {cop} copiados da outra versão'
 
 
@@ -155,13 +156,15 @@ def lista():
            for f in (V / 'pl').glob('pt_*.npy')}
     let = [(nomes[n], str(f), 0 if 'a3m31a' in n else 1) for n, f in npy.items()]
     iguais = [nomes[f] for f in os.listdir(V / 'pt') if nomes[f] not in logs and f not in npy]
-    assert len(logs) + len(let) + len(iguais) == 133
+    assert len(logs) + len(let) + len(iguais) == 134
     return nomes, logs, let, iguais
 
 
-def main(passo):
+def main(passo, filtro=''):
     OBRA.mkdir(parents=True, exist_ok=True)
     nomes, logs, let, iguais = lista()
+    if filtro:                 # só estes letreiros
+        let, logs = [x for x in let if filtro in x[0]], logs if passo == 'junta' else {}
     if passo == 'quadros':
         with ProcessPoolExecutor(6) as ex:
             for f, args in ((letreiro, let), (legendado, sorted(logs))):
@@ -186,8 +189,8 @@ def main(passo):
                 fontes[k] = n.with_suffix(f'.f{k}')
                 fontes[k].write_bytes((jp, es)[k].read(p))
             alvo = V / 'pt' / legenda.local(p)
-            velho, qp = alvo.stat().st_size, 18 if p.startswith('inazuma1') else 20
-            r = videos.grava(CONV, fontes, seq, rem, qp, n.with_suffix('.sai'))
+            velho, qp = alvo.stat().st_size if alvo.exists() else 0, 18 if p.startswith('inazuma1') else 20
+            r = videos.grava(CONV, fontes, seq, rem, qp, n.with_suffix('.sai'), None, *f.get('tela', (A, 24)))
             n.with_suffix('.novo').write_bytes(r)
             n.with_suffix('.json').write_text(json.dumps(dict(f, qp=qp)), 'utf8')
             return p, len(r), velho, len((jp, es)[1].read(p))
@@ -212,8 +215,7 @@ def main(passo):
                 continue
             fontes = [sha((jp, es)[k].read(p)) if k in f['fontes'] else None for k in (0, 1)]
             v = {'nome': p, 'sha': sha(fim), 'tam': len(fim), 'fontes': fontes}
-            if 'qp' in f:
-                v['qp'] = f['qp']
+            v |= {k: f[k] for k in ('qp', 'tela') if k in f}
             cont['qp' in f] += 1
             ficha.append(v)
         j = json.dumps(idx, separators=(',', ':')).encode()
@@ -224,4 +226,4 @@ def main(passo):
 
 
 if __name__ == '__main__':
-    main(sys.argv[1])
+    main(*sys.argv[1:])

@@ -22,8 +22,9 @@ arquivo `.SAD`.
 
 A regravação parte dos vídeos espanhóis em 15 casos com letreiro na imagem: a lousa do placar (`am0601`), o painel
 de campeões (`a3m46a`) e os 13 logotipos das prévias do capítulo seguinte (`a2y*` e `a3y*`). O cartaz de `a3m31a`
-parte do japonês. Sete vídeos não têm texto a traduzir e usam o arquivo japonês; os outros 7 dos 140 ficam como na
-v3.2.
+parte do japonês. Sete vídeos não têm texto a traduzir e usam o arquivo japonês; os outros 6 dos 140 ficam como na
+v3.2. A tela inicial da tradução (`movie/logo_l5.moflex`) é da tela de cima: 240x400 em pé, a 30 quadros por segundo.
+Ela é feita por `logo_pt.py` a partir do vídeo da v3.2.
 
 Programas: `grava.py`, `codifica.py`, `todos.py` e `placas*.py`, em
 [`release/ptbr/ferramentas/`](../release/ptbr/ferramentas/).
@@ -31,7 +32,7 @@ Programas: `grava.py`, `codifica.py`, `todos.py` e `placas*.py`, em
 ### Como vão no pacote público
 
 [`gera_videos.py`](../release/ptbr/gera_videos.py) compara cada quadro pronto com o original e guarda só os blocos de
-2x2 pontos que mudaram. Quadros com a mesma legenda usam o mesmo remendo. No fim são 3,5 MB para 126 vídeos.
+2x2 pontos que mudaram. Quadros com a mesma legenda usam o mesmo remendo. No fim são 4 MB para 127 vídeos.
 
 [`videos.py`](../release/ptbr/videos.py), no computador de quem instala, abre o vídeo do usuário, aplica os remendos
 e grava com o mobipeg. O SHA-256 de cada vídeo tem de ser igual ao da montagem, o que só acontece com a **mesma

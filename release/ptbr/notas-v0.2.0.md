@@ -2,6 +2,7 @@ A tradução agora é **toda em português, inclusive os vídeos**. *Inazuma Ele
 
 **O que mudou desde a v0.1.0**
 - As legendas e os letreiros dos vídeos estão em português. O instalador grava os vídeos no seu computador, a partir da sua cópia do jogo, e confere cada um.
+- Os créditos, a tela da abertura e a tela inicial, que ainda estavam em espanhol, foram traduzidos.
 - Novo [guia de instalação, montagem e publicação](https://github.com/davimedio01/inazuma-eleven-123-portugues/blob/ptbr-v0.2.0/docs/GUIA_DEPLOY.md), com os problemas mais comuns.
 - Documentação do repositório em português.
 
@@ -18,6 +19,6 @@ Baixe `inazuma123-ptbr-v0.2.0.zip`, descompacte e siga o `LEIA-ME.txt`. A grava�
 - Testada em emulador só até o fim da primeira partida de cada jogo. Falta testar no 3DS real e o resto da história.
 - A gravação dos vídeos foi testada só no Windows.
 - Ao carregar um jogo salvo com outra versão, o nome do lugar pode aparecer embaralhado até você mudar de área.
-- Alguns créditos e telas secundárias ainda podem estar em espanhol ou japonês.
+- Os créditos finais do Inazuma Eleven 2 e 3 são os oficiais europeus, em inglês. Alguma tela secundária ainda pode ter escapado em espanhol ou japonês.
 
 **Créditos:** a base técnica e a tradução de origem são de luishidalgoa, TitoGalan e colaboradores. Projeto de fãs, gratuito, sem relação com a LEVEL-5 nem com a Nintendo.

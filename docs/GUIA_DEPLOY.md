@@ -35,7 +35,7 @@ causa dos direitos autorais (Norma 2). Veja [o que guardar em backup](#o-que-gua
    python instalar.py "C:\caminho\Inazuma123-es-3.2" "C:\caminho\portugues" --jogo "C:\caminho\jogo.3ds"
    ```
 
-4. Espere. Os textos levam poucos minutos. Os 126 vídeos com texto são regravados no seu computador, e isso leva
+4. Espere. Os textos levam poucos minutos. Os 127 vídeos com texto são regravados no seu computador, e isso leva
    de 20 minutos (processador com 16 núcleos) a mais de uma hora. Se parar no meio, rode de novo com a mesma
    pasta: os vídeos prontos são aproveitados.
 
@@ -135,7 +135,8 @@ falta: não desative a verificação, ajuste o texto.
 
 ### Montar
 
-1. Se mudou imagem de menu: `python work/shared/levantamento/img_junta.py ui`.
+1. Se mudou imagem de menu: `python work/shared/levantamento/img_junta.py ui`. Para os créditos e a tela da abertura,
+   troque `ui` por `creditos`.
 2. Se mudou legenda de vídeo: apague a linha dele em `video/pt_log.jsonl` e rode
    `python work/shared/levantamento/todos.py`, que grava os que faltam.
 3. Montagem completa, cerca de 10 minutos, no Git Bash:
@@ -154,9 +155,11 @@ falta: não desative a verificação, ajuste o texto.
 ### Preparar
 
 1. Escolha o número. Correção de texto muda o último (`0.2.1`), recurso novo muda o do meio (`0.3.0`).
-2. Troque `versao` em [`release/ptbr/gera_pacote.py`](../release/ptbr/gera_pacote.py), atualize o
+2. A tela inicial do jogo mostra a versão. Troque `VERSAO` em `work/shared/levantamento/logo_pt.py`, rode o programa e
+   refaça o vídeo `logo_l5` como no passo 4.
+3. Troque `versao` em [`release/ptbr/gera_pacote.py`](../release/ptbr/gera_pacote.py), atualize o
    [`LEIA-ME.txt`](../release/ptbr/LEIA-ME.txt) e escreva `release/ptbr/notas-vX.Y.Z.md`.
-3. **Só se algum vídeo mudou**, refaça o pacote de legendas e letreiros (uns 5 minutos):
+4. **Se algum vídeo mudou**, refaça o pacote de legendas e letreiros (uns 5 minutos):
 
    ```powershell
    python release/ptbr/gera_videos.py quadros
@@ -167,8 +170,8 @@ falta: não desative a verificação, ajuste o texto.
    ```
 
    Quando muda um letreiro dentro da imagem, rode também `gera_videos.py grava` entre os dois e copie os
-   `.novo` para `video/pt/`.
-4. Gere o pacote (uns 5 minutos):
+   `.novo` para `video/pt/`. Os dois aceitam um trecho do nome do vídeo, para refazer só ele.
+5. Gere o pacote (uns 5 minutos):
 
    ```powershell
    python release/ptbr/gera_pacote.py work/shared/release_v32/es work/shared/teste_pt/romfs work/shared/base_3ds/romfs work/shared/levantamento/video work/shared/teste_pt/pub/inazuma123-ptbr-vX.Y.Z

@@ -16,8 +16,8 @@ Atualizado em 2026-12-25. Tradução feita a partir da v3.2 em espanhol de luish
 | Diálogos, objetivos e nomes de quem fala | Traduzidos nos três jogos |
 | Itens, golpes, jogadores, times, lugares, blog, senhas | Traduzidos |
 | Textos dentro dos programas do jogo (CRO) | Traduzidos |
-| Imagens com texto (menus, ajuda, títulos, placas) | Refeitas |
-| Vídeos | 126 regravados com legenda ou letreiro em português; 7 iguais aos japoneses |
+| Imagens com texto (menus, ajuda, títulos, placas, créditos) | Refeitas |
+| Vídeos | 127 regravados com legenda ou letreiro em português; 7 iguais aos japoneses |
 | Instalador e pacote público | [`release/ptbr/`](../release/ptbr/) |
 
 ## O que foi testado
@@ -26,6 +26,8 @@ Atualizado em 2026-12-25. Tradução feita a partir da v3.2 em espanhol de luish
   IE3 The Ogre, antes dos últimos ajustes de espaçamento. Depois deles, só alguns menus e falas.
 - **Pacote v0.1.0:** o resultado do instalador é igual à montagem local em 15414 arquivos, e o IE2 Fire abre o
   menu no Azahar.
+- **Pacote v0.2.0:** instalado com a gravação dos vídeos, com o SHA-256 final conferido. No Azahar foram vistos a tela
+  inicial, a abertura, o menu e os créditos da coletânea. Os créditos finais do IE1 não foram vistos em jogo.
 - **Falta:** o 3DS real e a história depois da primeira partida.
 
 ## O que está no Git e o que não está
@@ -41,7 +43,7 @@ O pacote é uma diferença sobre a v3.2 instalada com os nomes "Occidentales" e 
 
 - **Textos, imagens e programas:** `gera_pacote.py` abre os blocos comprimidos (SSZL e LZ10) antes de comparar,
   para levar só os bytes que mudaram. São uns 31 MB.
-- **Vídeos:** `gera_videos.py` guarda só as legendas e os letreiros, em blocos de 2x2 pontos, uns 3,5 MB.
+- **Vídeos:** `gera_videos.py` guarda só as legendas e os letreiros, em blocos de 2x2 pontos, uns 4 MB.
   `videos.py` desenha isso sobre os vídeos da cópia do usuário e grava de novo com o mobipeg.
 - **Conferência:** `instalar.py` compara o SHA-256 da base, de cada arquivo e do resultado final.
 

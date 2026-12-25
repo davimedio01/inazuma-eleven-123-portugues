@@ -7,6 +7,10 @@ from concurrent.futures import ProcessPoolExecutor
 D='work/shared/levantamento/img/'
 def um(a):
     p,orig,jp,T=a; nu=orig[:4]!=b'SSZL'; raw=orig if nu else sszl.unwrap(orig); r=bytearray(raw); feito=set()
+    if raw[:4]==b'CTPK':   # .lzs: uma textura só, sem ARCV
+        from PIL import Image
+        (n,t),=T.items(); r=encode(raw,Image.frombytes('RGBA',*t)); assert len(r)==len(raw) and metadata(r)==metadata(raw) and metadata(raw)[0]==n
+        f=r if nu else sszl.reenvolver_como(orig,r,'keep'); return p,f,len(f)/len(orig),len(f)/jp if jp else 0,len(orig)/jp if jp else 0
     for off,tam,_ in arcv.entries(raw):
         b=bytes(raw[off:off+tam])
         if b[:4]!=b'CTPK': continue

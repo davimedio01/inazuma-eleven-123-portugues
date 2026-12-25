@@ -7,8 +7,8 @@ Os issues do GitHub estão desativados neste fork, então a lista fica aqui (Nor
 1. **Testar no 3DS real.** Abertura de cada jogo, menus, uma partida e alguns vídeos.
 2. **Testar a história depois da primeira partida de cada jogo**, seguindo o
    [`PROTOCOLO_DE_TESTE.md`](PROTOCOLO_DE_TESTE.md).
-3. **Sobras em espanhol ou japonês:** créditos, capas do museu, textos do jogo de treino (`PracticeGame`), uma
-   imagem isolada (1042) e o rótulo "Videos".
+3. **Sobras em espanhol ou japonês:** textos do jogo de treino (`PracticeGame`), uma imagem isolada (1042) e o
+   rótulo "Videos". Os créditos finais do IE2 e do IE3 são os oficiais europeus, em inglês, e ficaram assim.
 4. **Acentos no teclado de nomes.** O teclado do jogo não oferece as letras novas do português.
 5. **Nome do lugar embaralhado ao carregar um jogo salvo de outra versão.** Some ao mudar de área. O texto
    fica gravado no salvamento com os códigos da versão antiga.
@@ -32,4 +32,6 @@ Os issues do GitHub estão desativados neste fork, então a lista fica aqui (Nor
   projeto o fixou, e o novo confere com o hash publicado lá (2026-12-25).
 - Documentação do repositório em português (2026-12-25).
 - Primeira versão pública, v0.1.0 (2026-12-25).
+- Créditos da coletânea e do IE1, tela da abertura e tela inicial da tradução em português. Estavam em `.lzs` e num
+  vídeo da tela de cima, que a primeira separação de imagens não olhou (2026-12-25).
 - Vídeos em português na versão pública, montados pelo instalador (2026-12-25).
