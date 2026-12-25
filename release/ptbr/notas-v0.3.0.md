@@ -1,0 +1,10 @@
+Correções a partir dos primeiros testes no 3DS, e vídeos com mais qualidade.
+
+- **Nomes nas falas:** nomes compridos, como Kabeyama e Kurimatsu, apareciam amassados na aba de quem fala. Agora saem legíveis nos três jogos.
+- **Listas e busca de jogadores:** centenas de nomes continuavam em japonês ou em espanhol, principalmente nas listas de times dos Extras. A ficha de cada jogador traz o nome completo.
+- **Imagens:** ilustrações da história que ainda estavam em espanhol (cadernos, tabelas de torneio, jornal e cartas), placas do minimapa, barras de treino e o logotipo do álbum.
+- **Vídeos:** regravados com mais qualidade, dentro do que os vídeos originais já exigem do 3DS. A resolução é a do jogo e não muda.
+
+O que é preciso ter e como instalar não mudou desde a [v0.2.0](https://github.com/davimedio01/inazuma-eleven-123-portugues/releases/tag/ptbr-v0.2.0). Baixe `inazuma123-ptbr-v0.3.0.zip`, descompacte e siga o `LEIA-ME.txt`.
+
+**Créditos:** a base técnica e a tradução de origem são de luishidalgoa, TitoGalan e colaboradores. Projeto de fãs, gratuito, sem relação com a LEVEL-5 nem com a Nintendo.

@@ -22,9 +22,10 @@ def fnv(b):
     return h
 def curto3(t,q=None):
     """nome curto do IE3: 14 bytes com ajustes + verificação"""
-    if q: assert len(q)<=13; return q.ljust(16,b'\0')
-    q=e1(t); v=0; nb=(2*(len(t)-1)+7)//8; assert len(q)<=13,t
-    for k,c in enumerate(t[:-1]): v|=AJ.get(c,2)<<(2*k)
+    if q: t=q.decode('cp932')
+    else: q=e1(t)
+    v=0; nb=(2*(len(t)-1)+7)//8; assert len(q)<=13,t
+    for k,c in enumerate(t[:-1]): v|=(AJ.get(c,2) if c<'\u3000' or not LG else max(0,min(3,8-LG.passo(c))))<<(2*k)
     if len(q)+1+nb>14: return q.ljust(16,b'\0')      # os ajustes não caberiam
     r=(q+b'\0'+v.to_bytes(4,'little')[:nb]).ljust(14,b'\0')
     return r+struct.pack('<H',fnv(r)>>16)
@@ -41,6 +42,7 @@ def nomeia(jp,cu):
     if not ap: return None
     return ap,ap,(n['rom'] if n and '　' in jp else ap)
 LG=None  # ligas.Ligas, posto por monta.py
+AP={}   # (pasta, número) -> apelido em letras comuns: os códigos dos pares são ideogramas e as listas/buscas os tomavam por japonês
 def nomes2(e,j,G,out):
     p=G+'unitbase.dat'; a,b=j.read(p),bytearray(e.read(p)); c=0
     for i in range(1,len(a)//96):
@@ -48,7 +50,7 @@ def nomes2(e,j,G,out):
         if not f[1] or 'ダミー' in f[0]+f[1] or f[0] in('未定','システム予約'): continue
         t=nomeia(f[0],f[1])
         if not t: LOG['nome sem tradução'].append((G,i,f)); continue
-        _,ap,full=t; w=full.split(' ')
+        _,ap,full=t; w=full.split(' '); AP[G,i]=ap
         nome=full if len(e1(full))<=14 else (w[0]+' '+w[1][0]+'.' if len(w)>1 and len(e1(w[0]))<=11 else ap)
         if len(e1(nome))>14: nome=ap
         if nome==full=='Endou Mamoru': nome='  '+full
@@ -59,8 +61,8 @@ def nomes2(e,j,G,out):
             if g is None: LOG['nome completo sem grupos'].append(full)
             n2=g.encode('cp932') if g else n0.strip()
         q=bytearray(b[i*96:i*96+96]); q[0:16]=n0.ljust(16,b'\0'); q[16:31]=n1.ljust(15,b'\0'); q[31]=0; q[32:64]=n2.ljust(32,b'\0')
-        W=[LARG[2].get(x,int(6) if x!=' ' else 5) for x in ap]
-        if len(n1)<=10 and max(W[:-1] or [0])<=9 and n1.isascii():
+        W=[LARG[2].get(x,6 if x!=' ' else 5) if x<'\u3000' or not LG else LG.passo(x) for x in n1.decode('cp932')]   # uma largura por casa; a tradução espanhola usa até 11
+        if len(W)<=10 and max(W[:-1] or [0])<=11 and len(n1)<=14:
             nb=bytearray(5)
             for k,v in enumerate(W[:-1]): nb[k//2]|=v<<(4*(k&1))
             h=crc(n1+b'\0'+b'\1'+bytes(nb[:4])+bytes([nb[4]&15])); q[59:64]=nb; q[15]=h&255; q[31]=1|((h>>8)&15)<<4; q[63]=(nb[4]&15)|(h>>12)<<4
@@ -74,7 +76,7 @@ def nomes3(e,j,G,out):
         if not cu or 'ダミー' in jp+cu or jp in('未定','システム予約'): continue
         t=nomeia(jp,cu)
         if not t: LOG['nome sem tradução'].append((G,i,jp,cu)); continue
-        _,ap,full=t; q=LG and LG.apelido(ap)
+        _,ap,full=t; AP[G,i]=ap; q=LG and LG.apelido(ap)
         if not q: ap=CUR3.get(ap,ap)
         if not q and len(ap)>10: LOG['apelido longo'].append(ap); ap=ap[:10]
         n0=enc(largo(full)) if len(full)<=13 else e1(full)
@@ -97,22 +99,21 @@ def busca2(e,j,G,out):
     p=G+'usearch.dat'; a,b=j.read(p),bytearray(e.read(p)); U=out[G+'unitbase.dat']; I={}; n=0
     for i in range(len(U)//96): I.setdefault(struct.unpack_from('<H',U,i*96+66)[0],i)
     for i in range(len(a)//48):
-        if a[i*48:i*48+48]==b[i*48:i*48+48]: continue
-        k=I[struct.unpack_from('<H',a,i*48+36)[0]]; t=z(U[k*96+16:k*96+31]).decode('cp932')
+        k=I[struct.unpack_from('<H',a,i*48+36)[0]]; t=AP.get((G,k)) or z(U[k*96+16:k*96+31]).decode('cp932')
         if not t or is_jp(t): continue
-        q=enc(''.join(largo(c) if ' '<=c<='~' else c for c in t))
-        while len(q)>16: t=t[:-1]; q=enc(''.join(largo(c) if ' '<=c<='~' else c for c in t))
+        q=enc(largo(t))
+        while len(q)>16: t=t[:-1]; q=enc(largo(t))
         b[i*48+16:i*48+32]=q.ljust(16,b'\0'); n+=1
     out[p]=bytes(b); LOG['ok usearch'].append(n)
 def busca3(e,j,G,out):
     p=G+'usearch.dat'; a=j.read(p); U=out[G+'unitbase.dat']; I={}; n=0; A=[];B=[];C=[]
     for i in range(len(U)//104): I.setdefault(struct.unpack_from('<H',U,i*104+78)[0],i)
     for i in range(len(a)//44):
-        r=a[i*44:i*44+44]; k=I[struct.unpack_from('<H',r,36)[0]]; t=z(U[k*104+28:k*104+42]); s=raw(z(r[:16]))
-        if s=='未定' or is_jp(raw(t)) or not t: C.append(r); continue
+        r=a[i*44:i*44+44]; k=I[struct.unpack_from('<H',r,36)[0]]; t=e1(AP[G,k]) if (G,k) in AP else z(U[k*104+28:k*104+42]); s=raw(z(r[:16])); assert len(t)<16,t
+        if s=='未定' or is_jp(raw(t)) or not t: C.append(r); LOG['ok usearch em japonês'].append((s,raw(t))); continue
         if t==b'???': A.append(t.ljust(16,b'\0')+r[16:]); continue
-        u=t.decode('cp932'); q=enc(''.join(largo(c) if ' '<=c<='~' else c for c in u))
-        while len(q)>16: u=u[:-1]; q=enc(''.join(largo(c) if ' '<=c<='~' else c for c in u))
+        u=t.decode('cp932'); q=enc(largo(u))
+        while len(q)>16: u=u[:-1]; q=enc(largo(u))
         B.append((u.lower(),t.ljust(16,b'\0')+q.ljust(16,b'\0')+r[32:])); n+=1
     B.sort(key=lambda x:x[0]); v=b''.join(A+[x for _,x in B]+C); assert len(v)==len(a); out[p]=v; LOG['ok usearch'].append(n)
 def pstr(e,j,G,dat,st,size,flds,trad,out,cresce,plano=(lambda b:b),volta=(lambda b:b)):

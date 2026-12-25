@@ -94,6 +94,9 @@ class Ligas:
             m=[ls[0][y]+[0]*v+ls[1][y] for y in range(min(H,len(ls[0])))]; w=len(m[0]); m=[l+[0]*(W-w) for l in m]+[[0]*W for _ in range(H-len(m))]; gi=F.cmap[ord(ch)]
             m,med=medida(n,m,w); F.escrever(gi,m); struct.pack_into('<bBB',F.data,F.cwdh(gi),*med)
         return ch
+    def passo(s,ch):
+        """avanço da casa na FONT8, na conta das placas (1 a menos que o da fonte, como nas letras soltas)"""
+        F=s.F['FONT8']; return struct.unpack_from('<bBB',F.data,F.cwdh(F.cmap[ord(ch)]))[2]-1
     def apelido(s,t):
         """bytes do apelido com no máximo 6 letras/pares, ou None se já cabe ou não dá"""
         if len(t)<=6: return None

@@ -183,7 +183,22 @@ funciona numa tela pode não valer em outra. A lista completa, com endereços, e
 ❌ Desenhar o grupo só em FONT12: a aba do nome mostrou os kanji originais, porque usa FONT8. Ver
 [`TIPOGRAFIA.md`](TIPOGRAFIA.md).
 
+- ❌ **Par de letras no nome que aparece na aba da fala do IE1.** O `unitbase.dat` do IE1 guarda o apelido duas vezes:
+  em `+16` (placas da partida, aceita pares) e no fim do campo `+32`, que é o que a aba lê, com letras simples. Com
+  pares ali, "Kabeyama" e "Kurimatsu" saíam amassados, já na primeira cena.
+- Nos IE2 e IE3 a aba lê o mesmo nome curto das placas, com uma tabela de larguras por letra. Cada par também precisa
+  da sua largura ali; sem ela, o espaço entre as letras sai irregular.
+- ❌ **Decidir "ainda está em japonês" pelo código da letra.** Os pares ocupam códigos de kanji, então um nome já
+  traduzido parece japonês. Foi assim que quase 900 nomes das listas de Extras do IE3 ficaram para trás. Comparar com
+  o nome original do jogador, pelo número dele.
+
+- O menu da coletânea (`ina_menu.cro`) usa a FONT12 sem compensar o recuo de cada letra: "i", "l" e "!" saem por cima
+  da letra anterior. Lá os textos são UTF-8 num trecho de tamanho fixo.
+
 ## Imagens
+
+- Procurar texto também nas ilustrações da história (`demo_bg`, `demobg`), nas fotos do museu, nos minimapas e nos
+  `.lzs`. Comparar com a v3.2: arquivo que ela mudou e que continua igual ao dela é suspeito de estar em espanhol.
 
 - Respeitar o retângulo QNA de cada peça (`tools/qna_regions.py`), e não a célula do atlas.
 - Não mudar coordenadas, tamanho nem metadados do CTPK.

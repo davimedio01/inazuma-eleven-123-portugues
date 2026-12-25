@@ -742,6 +742,8 @@ def gera(fa,jp):
     for p,ns in por.items():
         for t in iter_ctpk(fa.read(p)):
             if t.nombre in ns: z[p,t.nombre]=(t.blob,o[p,t.nombre])
+    import img_extras
+    z.update(img_extras.logos_extras(fa))
     return z
 if __name__=='__main__':
     X,M,I,tot,ap,J=tudo(sys.argv[2] if len(sys.argv)>2 else None); print(len(I),'texturas',dict(tot),'manuais',sum(map(len,M.values()))); open(L0+'ui_apert.txt','w',encoding='utf8').write('\n'.join(map(str,ap)))

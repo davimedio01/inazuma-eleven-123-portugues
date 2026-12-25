@@ -8,7 +8,8 @@ Os issues do GitHub estão desativados neste fork, então a lista fica aqui (Nor
 2. **Testar a história depois da primeira partida de cada jogo**, seguindo o
    [`PROTOCOLO_DE_TESTE.md`](PROTOCOLO_DE_TESTE.md).
 3. **Sobras em espanhol ou japonês:** textos do jogo de treino (`PracticeGame`), uma imagem isolada (1042) e o
-   rótulo "Videos". Os créditos finais do IE2 e do IE3 são os oficiais europeus, em inglês, e ficaram assim.
+   rótulo "Videos", o guia de operação e as telas de
+   ligação com o celular e o filme (a v3.2 também deixou em japonês). Os créditos finais do IE2 e do IE3 são os oficiais europeus, em inglês, e ficaram assim.
 4. **Acentos no teclado de nomes.** O teclado do jogo não oferece as letras novas do português.
 5. **Nome do lugar embaralhado ao carregar um jogo salvo de outra versão.** Some ao mudar de área. O texto
    fica gravado no salvamento com os códigos da versão antiga.
@@ -17,8 +18,18 @@ Os issues do GitHub estão desativados neste fork, então a lista fica aqui (Nor
 7. **Instalador direto do jogo japonês**, sem passar pela v3.2. O pacote ficaria maior, porque teria de levar o
    que hoje vem dela.
 
+8. **"i" colado na tela Extras > Recordes** ("Raimon", "Time bagunçado"). Esse menu não compensa o recuo das letras
+   da FONT12, e os textos vêm do salvamento de cada jogo. Nos títulos do Museu isso foi resolvido com letras próprias
+   (`museu.py`).
+
 ## Concluídas
 
+- Nomes compridos legíveis na aba da fala dos três jogos (2026-12-25).
+- Nomes em japonês ou espanhol nas listas e nas buscas de jogadores (2026-12-25).
+- Ilustrações da história, placas do minimapa, barras de treino e logotipo do álbum que ainda estavam em espanhol
+  (2026-12-25).
+- Títulos das músicas do Museu com as letras no lugar e nomes de times iguais no botão e na lista (2026-12-25).
+- Vídeos regravados com mais qualidade (2026-12-25).
 - Crédito de davimedio01 na tela inicial e nos créditos da coletânea, versão 0.2.1 (2026-12-25).
 - Letras do português na fonte, vistas no emulador (2026-12-24).
 - Base da v3.2 conferida: 1234 arquivos de `pack-1.0` e 7 de `pack-1.4` (2026-12-24).

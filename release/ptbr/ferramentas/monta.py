@@ -44,6 +44,7 @@ def main():
     for f in sorted(glob.glob(L+'img/*.pkl')):   # imagens refeitas (img_junta.py)
         I=pickle.load(open(f,'rb')); assert not set(I)&set(novo),f; novo.update(I); print('imagens',os.path.basename(f),len(I))
     import gamestring; g='message/jp/GameString.'; novo[g+'bin'],novo[g+'tbl']=gamestring.gera(e.read(g+'bin'),e.read(g+'tbl'))
+    import museu; cro['ina_menu']=museu.monta(open(R+'es/cro/ina_menu.cro','rb').read(),lg)
     import folga; print('folga',len(folga.folga(lg.F['FONT12'],folga.letras()+[ord(c) for c in lg.cod.values()])))
     for n in ft: novo[f'font/{n}.bcfnt']=bytes(lg.F[n].data)
     V=videos(e); print('videos',len(V))

@@ -42,6 +42,16 @@ Formato de um remendo: `u8` fonte de base (0 japonês, 1 espanhol), `u16` númer
 `{u16 bloco inicial, u8 quantidade, u8 tipo}` e os pontos em YUV 4:2:0. O tipo 0 copia da outra fonte; o tipo 1 traz
 pontos novos.
 
+### Qualidade
+
+O `qp` do mobipeg manda na qualidade: quanto menor, melhor e maior. Até a v0.2.1 os vídeos usavam de 18 a 26, para
+ficar do tamanho dos originais, e as cores e os contornos perdiam. Desde a v0.3.0, `gera_videos.py regrava` começa
+em 13 e só sobe se o vídeo passar dos valores mais altos que já existem no próprio jogo: média de 1880 kbps, pico de
+5900 kbps em um segundo e quadro de 58000 bytes. Assim o 3DS nunca recebe mais dados do que os vídeos originais já
+pedem. O comando pode ser interrompido e continua de onde parou. O `qp` de cada vídeo vai no pacote.
+
+A resolução não muda: o formato do jogo é fixo em 320x240 (400x240 na tela de cima).
+
 ### mobipeg
 
 - Usar a v2.1 para Windows **x86**. A x64 falhou com vídeos complexos.
