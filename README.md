@@ -1,3 +1,7 @@
+> **Português do Brasil:** este fork traduz a coletânea para português. O instalador está nas
+> [versões publicadas](https://github.com/davimedio01/inazuma-eleven-123-portugues/releases), e os
+> detalhes, em [`docs/PTBR.md`](docs/PTBR.md). O texto abaixo é do projeto original, em espanhol.
+
 # Inazuma Eleven 1·2·3!! Endō Mamoru Densetsu — traducción al español
 
 Traducción de aficionados, sin ánimo de lucro, de la recopilación de Nintendo 3DS que

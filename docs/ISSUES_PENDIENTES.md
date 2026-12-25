@@ -18,3 +18,8 @@
 6. **Hash do mobipeg.** O `mobipeg-windows-x86.zip` da v2.1 foi trocado no GitHub depois que o projeto o
    fixou: hoje o SHA256 é `168e0cb0…ca17a`, e `tools/setup_mobipeg.ps1` espera `0558027C…2D770`, então o
    script recusa o arquivo atual. O zip novo confere com o hash publicado no GitHub.
+7. **Primeira versão pública em português (v0.1.0).** Pacote de diferenças em `release/ptbr/`. Estado das
+   anteriores em 2026-12-25: 1, 3, 4 e 5 concluídas na montagem de teste 3.
+8. **Vídeos na versão pública.** Regravados em português, mas não distribuíveis. Estudar um passo no
+   instalador que ponha as legendas nos vídeos da cópia do próprio usuário.
+9. **Testar no 3DS real e depois da primeira partida de cada jogo.**

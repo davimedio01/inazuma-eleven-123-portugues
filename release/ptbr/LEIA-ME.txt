@@ -1,0 +1,44 @@
+﻿Inazuma Eleven 1-2-3!! Endou Mamoru Densetsu (3DS) em português do Brasil
+Versão inicial v0.1.0 - tradução de fãs, gratuita e não oficial
+
+ESTE PACOTE NÃO TRAZ O JOGO
+Ele traz só as diferenças da tradução. Você precisa ter:
+- a sua própria cópia japonesa do jogo, com a atualização 1.1 (o arquivo dela se chama 1.4.0);
+- a tradução em espanhol v3.2 de luishidalgoa (a de 13 de dezembro de 2026), com os nomes
+  "Occidentales": https://github.com/luishidalgoa/inazuma-eleven-123-spanish/releases
+- Windows, Linux ou macOS com Python 3.10 ou mais novo: https://www.python.org/downloads/
+- 1,7 GB livres no computador e no cartão SD.
+
+COMO INSTALAR
+1. Prepare a tradução em espanhol com o instalador dela. A opção "Solo preparar" basta: ela cria
+   no computador a pasta "Inazuma123-es-3.2". Escolha também o arquivo da atualização e os nomes
+   "Occidentales" (os nomes japoneses entram depois, com o português).
+2. Descompacte este pacote inteiro e abra "Instalar.bat". No Linux e no macOS:
+   python3 instalar.py
+3. Informe a pasta da tradução em espanhol e uma pasta nova para a versão em português.
+   O programa confere tudo antes e depois, e não altera a pasta em espanhol.
+4. No 3DS com Luma3DS: se já existir no cartão a pasta luma/titles/00040000000BB800, renomeie-a
+   para guardar uma cópia. Copie a pasta "luma" criada para a raiz do cartão SD. Ligue o console
+   segurando SELECT, marque "Enable game patching" e salve com START. Use Luma3DS 13.1 ou mais novo.
+5. No Azahar: clique com o botão direito no jogo, abra a pasta de mods e copie para lá a pasta
+   "romfs" que está em luma/titles/00040000000BB800.
+
+Para desinstalar, apague a pasta 00040000000BB800 do cartão. O jogo instalado não é alterado.
+
+O QUE ESTÁ EM PORTUGUÊS
+Diálogos, menus, itens, telas de ajuda e imagens com texto dos três jogos e do Ogre. As vozes são as
+japonesas, os nomes são os japoneses (Endou Mamoru) e os golpes ficam em japonês com letras latinas.
+
+LIMITES DESTA VERSÃO
+- As legendas dos vídeos continuam em espanhol. Os vídeos em português não podem ser distribuídos,
+  porque um vídeo regravado é o próprio vídeo do jogo.
+- Foi testada em emulador só até o fim da primeira partida de cada jogo. O resto da história e o
+  console de verdade ainda não foram testados.
+- Ao carregar um jogo salvo com outra versão, o nome do lugar pode aparecer embaralhado até você
+  mudar de área.
+- Alguns créditos e telas secundárias ainda podem estar em espanhol.
+
+CRÉDITOS
+Base técnica e tradução de origem: luishidalgoa, TitoGalan e colaboradores do projeto em espanhol.
+Versão em português: davimedio01.
+Não associado à LEVEL-5 nem à Nintendo. As marcas e o conteúdo do jogo são dos seus donos.
