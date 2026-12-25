@@ -50,7 +50,20 @@ em 13 e só sobe se o vídeo passar dos valores mais altos que já existem no pr
 5900 kbps em um segundo e quadro de 58000 bytes. Assim o 3DS nunca recebe mais dados do que os vídeos originais já
 pedem. O comando pode ser interrompido e continua de onde parou. O `qp` de cada vídeo vai no pacote.
 
-A resolução não muda: o formato do jogo é fixo em 320x240 (400x240 na tela de cima).
+A resolução não muda: o formato do jogo é fixo em 320x240 (400x240 na tela de cima). ❌ Testado em 25/12/2026 com a
+abertura do primeiro jogo em 640x480 e em 512x384: o jogo trava em tela preta nos dois casos.
+
+✅ O que funciona é limpar o vídeo com IA **no tamanho original**: ampliar 2x com o Real-ESRGAN
+(`realesr-animevideov3`), reduzir de volta a 320x240 e só então gravar as legendas e codificar (`ia.py`,
+teste com quadros parados). Some o borrado da compressão e os contornos ficam nítidos, no emulador e no 3DS.
+
+### Imagens em alta no Azahar
+
+O Azahar troca texturas por versões maiores (`custom_textures=true`, pasta `load/textures/00040000000BB800/`). O nome
+do arquivo é `tex1_<largura>x<altura>_<hash>_<formato>.png`, em que o hash é o **CityHash64 dos dados crus da textura no
+CTPK** e o formato é o mesmo número do CTPK. Por isso o pacote sai direto do jogo montado, sem visitar as telas:
+`hd_lista.py` lista e `hd_gera.py` amplia 4x. O pacote contém arte do jogo, então não vai para o repositório. O filtro
+de textura do próprio Azahar (Anime4K) quase não muda o resultado.
 
 ### mobipeg
 

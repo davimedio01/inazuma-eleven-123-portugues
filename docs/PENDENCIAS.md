@@ -22,8 +22,15 @@ Os issues do GitHub estão desativados neste fork, então a lista fica aqui (Nor
    da FONT12, e os textos vêm do salvamento de cada jogo. Nos títulos do Museu isso foi resolvido com letras próprias
    (`museu.py`).
 
+9. **Vídeos limpos com IA** no tamanho original (em avaliação pelo autor da tradução, 2026-12-25). Se entrar, decidir como fica o
+   instalador, que monta os vídeos no computador de quem instala: a limpeza pede placa de vídeo com Vulkan.
+10. **Pacote de imagens em alta para o Azahar** (em andamento, 2026-12-25): `hd_lista.py` e `hd_gera.py`.
+
 ## Concluídas
 
+- 24 imagens que ainda estavam em espanhol, achadas comparando todas as texturas com as da v3.2: teclado de nomes do
+  IE1, "Datos", "Nuevo", "Intercambio", "Reproducir", avisos e telas de conexão do Ogre (`audita_img.py`,
+  `img_resto.py`, 2026-12-25).
 - Nomes compridos legíveis na aba da fala dos três jogos (2026-12-25).
 - Nomes em japonês ou espanhol nas listas e nas buscas de jogadores (2026-12-25).
 - Ilustrações da história, placas do minimapa, barras de treino e logotipo do álbum que ainda estavam em espanhol

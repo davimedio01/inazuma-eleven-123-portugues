@@ -215,6 +215,10 @@ funciona numa tela pode não valer em outra. A lista completa, com endereços, e
 Resumo aqui, detalhes em [`MIDIA.md`](MIDIA.md): o 3DS não mostra os `.dat` de legenda; a orientação tem de ser
 `0x16`; a versão x64 do mobipeg falha com vídeo complexo no Windows.
 
+- ❌ **Vídeo com resolução maior que a original** (640x480 ou 512x384): tela preta e jogo travado.
+- ❌ **Letra com til ou cedilha que passa da faixa do seu estado no botão.** Nas texturas com um estado por faixa
+  (20 linhas por estado no título do IE1), o que passa é cortado e aparece como risco no estado vizinho.
+
 ## Como investigar um travamento novo
 
 1. Ligar o registro imediato do Azahar: `instant_debug_log=true` em
