@@ -22,12 +22,14 @@ Os issues do GitHub estão desativados neste fork, então a lista fica aqui (Nor
    da FONT12, e os textos vêm do salvamento de cada jogo. Nos títulos do Museu isso foi resolvido com letras próprias
    (`museu.py`).
 
-9. **Vídeos limpos com IA** no tamanho original (em avaliação pelo autor da tradução, 2026-12-25). Se entrar, decidir como fica o
-   instalador, que monta os vídeos no computador de quem instala: a limpeza pede placa de vídeo com Vulkan.
-10. **Pacote de imagens em alta para o Azahar** (em andamento, 2026-12-25): `hd_lista.py` e `hd_gera.py`.
+9. **Limpeza de vídeo com IA no pacote público.** Hoje ela só existe na montagem local (`limpa_videos.py`). Para o
+   instalador, teria de ser opcional e aceitar um resultado diferente em cada placa de vídeo.
 
 ## Concluídas
 
+- 140 vídeos limpos com IA para a montagem local, dentro dos limites do 3DS, e logotipo do IE2 Fire em letras latinas
+  nas prévias de capítulo (2026-12-25).
+- Pacote de imagens em alta para o Azahar (`hd_lista.py` e `hd_gera.py`, 2026-12-25).
 - 24 imagens que ainda estavam em espanhol, achadas comparando todas as texturas com as da v3.2: teclado de nomes do
   IE1, "Datos", "Nuevo", "Intercambio", "Reproducir", avisos e telas de conexão do Ogre (`audita_img.py`,
   `img_resto.py`, 2026-12-25).

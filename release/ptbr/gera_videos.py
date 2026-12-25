@@ -154,9 +154,9 @@ def lista():
     logs = {json.loads(x)['p']: json.loads(x)['qp'] for x in open(V / 'pt_log.jsonl', encoding='utf8')}
     npy = {f.stem[3:].replace('inazuma', 'ie').replace('_blizzard', '_b') + '.moflex': f
            for f in (V / 'pl').glob('pt_*.npy')}
-    let = [(nomes[n], str(f), 0 if 'a3m31a' in n else 1) for n, f in npy.items()]
+    let = [(nomes[n], str(f), 0 if 'a3m31a' in n or 'ie2-a2y' in n else 1) for n, f in npy.items()]
     iguais = [nomes[f] for f in os.listdir(V / 'pt') if nomes[f] not in logs and f not in npy]
-    assert len(logs) + len(let) + len(iguais) == 134
+    assert len(logs) + len(let) + len(iguais) == 137
     return nomes, logs, let, iguais
 
 

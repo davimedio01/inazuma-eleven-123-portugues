@@ -165,7 +165,18 @@ def comunica(e,j,P):
         cor(z,borda(m.astype(np.float32),1),esc); cor(z,m,(255,255,255)); a[y:y+20]=z
     return a
 O3='inazuma3_ogre/data_iz/'; I3='inazuma3/data_iz/'
-T={(O3+'a_menu/wireless_b.arc','ie03_wireless_b_trade02.tga'):erro,(O3+'a_menu/wireless_b.arc','ie03_wireless_b_trade10.tga'):troca(3),('inazuma1/data_iz/a_menu/wireless_b.arc','ie01_wireless_b_trade10.tga'):troca(1),('inazuma2/data_iz/a_menu/wireless_b.arc','ie02_wireless_b_trade10.tga'):troca(2),
+LET={'T':('#####',)+('  #  ',)*7,'r':('   ','   ','   ','#.#','##.','#..','#..','#..'),'o':('    ','    ','    ',' ## ','#  #','#  #','#  #',' ## '),'c':('   ','   ','   ',' ##','#  ','#  ','#  ',' ##'),
+ 'a':('    ','    ','    ','### ','   #',' ###','#  #',' ###'),'m':('     ','     ','     ','## # ','# # #','# # #','# # #','# # #'),'e':('    ','    ','    ',' ## ','#  #','####','#   ',' ###'),'b':('#   ','#   ','#   ','### ','#  #','#  #','#  #','### '),
+ 's':('   ','   ','   ',' ##','#  ',' # ','  #','## '),' ':('  ',)*8}
+def membros(e,j,P):
+    a=A(P); a[:16,:,3]=0; m=np.zeros(a.shape[:2],np.uint8); t='Trocar membros'; x=(a.shape[1]-sum(len(LET[q][0])+1 for q in t))//2
+    for q in t:
+        for i,l in enumerate(LET[q]):
+            for k,v in enumerate(l): m[5+i,x+k]=v=='#'
+        x+=len(LET[q][0])+1
+    b=borda(m,1,True)>0; a[b]=(0,0,0,255); a[m>0]=(255,180,74,255); return a
+COMP=(comunica,membros)
+T={('inazuma1/data_iz/a_menu/select_player_b.arc','ie01_menu_sel_p_mes_b03.tga'):membros,(O3+'a_menu/wireless_b.arc','ie03_wireless_b_trade02.tga'):erro,(O3+'a_menu/wireless_b.arc','ie03_wireless_b_trade10.tga'):troca(3),('inazuma1/data_iz/a_menu/wireless_b.arc','ie01_wireless_b_trade10.tga'):troca(1),('inazuma2/data_iz/a_menu/wireless_b.arc','ie02_wireless_b_trade10.tga'):troca(2),
  ('inazuma2/data_iz/a_game/game_obj_b.arc','ie02_game_foul_f_b01.tga'):falta,(O3+'a_event/stage_title_b.arc','ie03_stage_title_p02.tga'):episo,('inazuma2/data_iz/a_game/game_formation_b.arc','ie02_formation_btn_b01.tga'):dados,
  (O3+'a_menu/extra_team_b.arc','ie03o_menu_ext_team_caution_b02.tga'):avisos(((('b','Só com Inazuma Eleven 3: '),('v','Spark'),('b',' e '),('l','Bomber'),('b','.')),(('b','Não disponível no '),('z','The Ogre'),('b','.')))),
  (O3+'a_menu/extra_team_b.arc','ie03o_menu_ext_team_caution_b01.tga'):avisos(((('b','Só com Inazuma Eleven 3: '),('z','The Ogre'),('b','.')),(('b','Não disponível no '),('v','Spark'),('b',' nem no '),('l','Bomber'),('b','.')))),
@@ -190,8 +201,8 @@ def gera(ii=None):
     c=base_(); o={}
     for i,((p,n),f) in enumerate(T.items()):
         if ii is not None and i not in ii: continue
-        _,_,e,j,q=c[p]; E_,J,P=decode(e[n]),decode(j[n]) if n in j else None,decode(q[n]); r=Image.fromarray((f(E_,J,P) if f is comunica else f(E_,J)).clip(0,255).round().astype(np.uint8),'RGBA')
-        if q[n]!=e[n] and f is not comunica: assert n.endswith('trade10.tga'),n; r.paste(P.crop((150,0,*P.size)),(150,0))
+        _,_,e,j,q=c[p]; E_,J,P=decode(e[n]),decode(j[n]) if n in j else None,decode(q[n]); r=Image.fromarray((f(E_,J,P) if f in COMP else f(E_,J)).clip(0,255).round().astype(np.uint8),'RGBA')
+        if q[n]!=e[n] and f not in COMP: assert n.endswith('trade10.tga'),n; r.paste(P.crop((150,0,*P.size)),(150,0))
         o[p,n]=(E_,r)
     return o
 if __name__=='__main__':

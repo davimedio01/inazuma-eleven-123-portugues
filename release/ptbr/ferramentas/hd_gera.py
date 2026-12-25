@@ -19,7 +19,9 @@ def tira(a):
         if not v.all() or im.getextrema()[3][0]<255: Image.fromarray(q[...,3]).save(d+'a_'+nome(k),compress_level=1)
     return r
 def junta(a):
-    n,e,s,D=a; m=cv2.imread(s+n); h,w=m.shape[:2]; m=m[32:h-32,32:w-32]; al=e+'a_'+n
+    n,e,s,D=a; m=cv2.imread(s+n); h,w=m.shape[:2]
+    # a IA desloca um pouco as cores: a parte suave da imagem volta a ser a do original
+    g=cv2.imread(T+'rgb/'+n).astype(np.float32); d=cv2.GaussianBlur(g-cv2.resize(m,(w//4,h//4),interpolation=cv2.INTER_AREA).astype(np.float32),(0,0),2.5); m=np.clip(m+cv2.resize(d,(w,h),interpolation=cv2.INTER_LINEAR),0,255).round().astype(np.uint8); m=m[32:h-32,32:w-32];  al=e+'a_'+n
     if os.path.exists(al): q=cv2.imread(al,0); q=cv2.resize(q,None,fx=4,fy=4,interpolation=cv2.INTER_CUBIC)[32:h-32,32:w-32]; q=np.clip((q.astype(np.float32)-128)*1.6+128,0,255) if set(np.unique(cv2.imread(al,0)))<={0,255} else q; m=np.dstack([m,q.astype(np.uint8)])
     cv2.imwrite(D+n+'.p.png',m,[cv2.IMWRITE_PNG_COMPRESSION,4]); os.replace(D+n+'.p.png',D+n)
 def main():
