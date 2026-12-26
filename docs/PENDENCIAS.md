@@ -4,7 +4,8 @@ Os issues do GitHub estão desativados neste fork, então a lista fica aqui (Nor
 
 ## Abertas
 
-1. **Testar no 3DS real.** Abertura de cada jogo, menus, uma partida e alguns vídeos.
+1. **Testar no 3DS real.** Os menus dos três jogos foram abertos em 2026-12-25. Faltam uma partida de cada jogo e
+   alguns vídeos.
 2. **Testar a história depois da primeira partida de cada jogo**, seguindo o
    [`PROTOCOLO_DE_TESTE.md`](PROTOCOLO_DE_TESTE.md).
 3. **Sobras em espanhol ou japonês:** textos do jogo de treino (`PracticeGame`), uma imagem isolada (1042) e o
@@ -25,8 +26,17 @@ Os issues do GitHub estão desativados neste fork, então a lista fica aqui (Nor
 9. **Limpeza de vídeo com IA no pacote público.** Hoje ela só existe na montagem local (`limpa_videos.py`). Para o
    instalador, teria de ser opcional e aceitar um resultado diferente em cada placa de vídeo.
 
+10. **Letras que somem nos nomes da tela de cima em Inventário > Itens do IE2** ("Someoka R go", "Kidou Yuu"). A linha
+    pequena mostra o nome inteiro. Falta comparar com a v3.2 e achar o limite da tela.
+
 ## Concluídas
 
+- Travamentos no 3DS real: menus com o nome completo no IE1 e "Recordes" no IE3, confirmados no console
+  (2026-12-25). Causas em [`LICOES.md`](LICOES.md).
+- Categoria de 552 itens do IE2 apagada pela gravação dos nomes, que deixava a lista de uniformes vazia, e marcas de
+  `schinfo.dat` no IE1 (2026-12-25).
+- Opção de imagens em 4x para o Azahar no instalador, geradas no computador de quem instala (`imagens.py`,
+  2026-12-25). Sai na próxima versão publicada.
 - 140 vídeos limpos com IA para a montagem local, dentro dos limites do 3DS, e logotipo do IE2 Fire em letras latinas
   nas prévias de capítulo (2026-12-25).
 - Pacote de imagens em alta para o Azahar (`hd_lista.py` e `hd_gera.py`, 2026-12-25).

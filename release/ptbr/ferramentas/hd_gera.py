@@ -41,5 +41,5 @@ def main():
             for n in ns: os.replace(e+n,T+'rgb/'+n)
             if ns: subprocess.run([E+'realesrgan-ncnn-vulkan.exe','-i',T+'rgb',"-o",s,'-m',E+'models','-n','realesrgan-x4plus-anime','-s','4','-f','png','-j','2:2:4'],capture_output=True,check=True); assert len(os.listdir(s))==len(ns); pool.map(junta,[(n,e,s,D) for n in ns])
             print(j+1,'/',len(lotes),len(ns),er[:2],flush=True)
-    shutil.rmtree(T,ignore_errors=True); open(D+'pack.json','w').write('{"author":"davimedio01","version":"0.3.0","description":"Inazuma Eleven 1-2-3 PT-BR: imagens ampliadas 4x","options":{"skip_mipmap":true,"flip_png_files":true,"use_new_hash":true},"textures":{}}')
+    shutil.rmtree(T,ignore_errors=True); open(D+'pack.json','w').write('{"author":"davimedio01","version":"0.3.1","description":"Inazuma Eleven 1-2-3 PT-BR: imagens ampliadas 4x","options":{"skip_mipmap":true,"flip_png_files":true,"use_new_hash":true},"textures":{}}')
 if __name__=='__main__': main()

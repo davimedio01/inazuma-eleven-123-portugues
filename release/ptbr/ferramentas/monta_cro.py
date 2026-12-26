@@ -99,6 +99,15 @@ def monta(f,lig,log):
             if v: assert struct.unpack_from('<I',B,o)[0]==v,hex(struct.unpack_from('<I',B,o)[0])
             else: assert B[o:o+4]==espaco_cro.asm('ldrblo r0, [ip, r1]',o)
             B[o:o+4]=espaco_cro.asm(h,o)
+    # nome completo centralizado no IE1: a rotina da v3.2 regravava em cada letra a altura da primeira junto com o número da fonte (4 bits de
+    # cima do mesmo campo). A altura já está certa, então não se regrava (suspeito do travamento dos menus no 3DS, em docs/LICOES.md)
+    if f=='ina_main1':
+        assert B[0x198e70:0x198e78]==bytes.fromhex('08109de5ba10cae1'); B[0x198e74:0x198e78]=espaco_cro.asm('nop',0)
+    # Recordes no IE3: a v3.2 alargou os textos da tela (de 128 para 152 pontos, que ocupam 256) e eles deixaram de caber na memória reservada.
+    # Sem espaço o jogo lê o endereço 0 e trava no 3DS. Faltavam 24 KB: a reserva passa de 48 para 96 KB, no pedido e no limite
+    if f=='ina_main3ogre':
+        for a,v,n in ((0x197004,'0319a0e3','0619a0e3'),(0x1848a8,'03c963e2','06c963e2')):
+            assert B[a:a+4]==bytes.fromhex(v); B[a:a+4]=bytes.fromhex(n)
     if t1: espaco_cro.aplica(f,B,t1,t0,sai)
     return bytes(B)
 if __name__=='__main__':
