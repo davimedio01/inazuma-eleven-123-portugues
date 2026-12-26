@@ -1,5 +1,5 @@
 ﻿Inazuma Eleven 1-2-3!! Endou Mamoru Densetsu (3DS) em português do Brasil
-Versão v0.3.0 - tradução de fãs, gratuita e não oficial
+Versão v0.3.1 - tradução de fãs, gratuita e não oficial
 
 ESTE PACOTE NÃO TRAZ O JOGO
 Ele traz só as diferenças da tradução e as legendas dos vídeos. Você precisa ter:
@@ -25,7 +25,24 @@ COMO INSTALAR
    para guardar uma cópia. Copie a pasta "luma" criada para a raiz do cartão SD. Ligue o console
    segurando SELECT, marque "Enable game patching" e salve com START. Use Luma3DS 13.1 ou mais novo.
 6. No Azahar: clique com o botão direito no jogo, abra a pasta de mods e copie para lá a pasta
-   "romfs" que está em luma/titles/00040000000BB800.
+   "romfs" e o arquivo "code.ips" que estão em luma/titles/00040000000BB800.
+
+QUEM JÁ TINHA UMA VERSÃO ANTERIOR
+Copie tudo de novo, inclusive o arquivo "code.ips", que é novo. Ele evita um travamento no 3DS ao
+abrir os menus do primeiro jogo e precisa da atualização 1.1 (1.4.0). Os jogos salvos continuam
+valendo.
+
+IMAGENS EM 4X NO AZAHAR (OPCIONAL)
+O instalador pergunta se você quer gerar também as imagens em 4x. Elas deixam menus, retratos e
+cenários mais nítidos quando a resolução interna do emulador está aumentada. O 3DS não usa.
+- As imagens são ampliadas no seu computador, a partir da tradução que acabou de ser instalada.
+  É preciso uma placa de vídeo com Vulkan, internet (uns 110 MB) e 5 GB livres. Leva uns 25
+  minutos numa placa intermediária.
+- Copie a pasta "load", de dentro de "imagens-4x-azahar", para a pasta de usuário do Azahar (no
+  menu dele, abra a pasta do Azahar). Depois ligue as texturas personalizadas (Use Custom
+  Textures) nas configurações de gráficos.
+- Quem já instalou e quer só as imagens pode abrir "Imagens 4x para o Azahar.bat". Ele também
+  continua uma geração interrompida.
 
 Para desinstalar, apague a pasta 00040000000BB800 do cartão. O jogo instalado não é alterado.
 
@@ -35,6 +52,9 @@ OPÇÕES PELO TERMINAL
                       ficam em espanhol
   --conversor PASTA   usa um mobipeg v2.1 já baixado, para quem está sem internet
   --paralelos N       quantos vídeos gravar ao mesmo tempo
+  --imagens-4x        gera também as imagens em 4x para o Azahar
+  --ampliador PASTA   usa um Real-ESRGAN (ncnn-vulkan) já baixado
+  python imagens.py PASTA_JA_INSTALADA    gera só as imagens em 4x
 No Linux e no macOS a gravação dos vídeos não foi testada. Use --conversor ou --sem-videos.
 
 O QUE ESTÁ EM PORTUGUÊS
@@ -43,8 +63,8 @@ Ogre. As vozes são as japonesas, os nomes são os japoneses (Endou Mamoru) e os
 japonês com letras latinas.
 
 LIMITES DESTA VERSÃO
-- Foi testada em emulador só até o fim da primeira partida de cada jogo. O resto da história e o
-  console de verdade ainda não foram testados.
+- Foi testada em emulador só até o fim da primeira partida de cada jogo. No console de verdade, só
+  os menus foram conferidos até agora. O resto da história ainda não foi testado.
 - Ao carregar um jogo salvo com outra versão, o nome do lugar pode aparecer embaralhado até você
   mudar de área.
 - Os créditos finais do Inazuma Eleven 2 e 3 são os oficiais europeus, em inglês. Alguma tela
@@ -55,6 +75,6 @@ https://github.com/davimedio01/inazuma-eleven-123-portugues/blob/main/docs/GUIA_
 
 CRÉDITOS
 Base técnica e tradução de origem: luishidalgoa, TitoGalan e colaboradores do projeto em espanhol.
-Conversor de vídeo mobipeg: quatric.
+Conversor de vídeo mobipeg: quatric. Ampliador de imagens Real-ESRGAN: Xintao Wang.
 Versão em português: davimedio01.
 Não associado à LEVEL-5 nem à Nintendo. As marcas e o conteúdo do jogo são dos seus donos.

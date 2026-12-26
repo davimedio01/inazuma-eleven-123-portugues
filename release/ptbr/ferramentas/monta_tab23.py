@@ -190,7 +190,7 @@ def miudos(e,j,out):
 X23={**EXT,**COD,'[北海道/ほっかいどう]にいるみたいだぞ！':'Parece que estão\nem Hokkaidou!','[帝国/ていこく][学園/がくえん]にいるみたいだぞ！':'Parece que estão\nna Teikoku Gakuen!'}
 ITX={'Ｆ－ＧＲＩＤ４４２':'F-Grid 442','Ｆ－ＮＥＯ':'F-Neo','Ｆ－ＫＡＧＥ':'F-Kage'}
 CURTO={'Shin Teikoku Gakuen':'Shin Teikoku G.','Reis da frente e verso B':'Frente e verso B','Reis da frente e verso A':'Frente e verso A','Reis da frente e verso':'Frente e verso','Astros da América do Sul':'Astros sul-am.','Chave do laboratório':'Chave do lab.','Espírito indomável':'Alma indomável','Fortaleza inabalável':'Fortaleza','Loucos por velocidade':'Tudo por rapidez','Músculos milagrosos':'Supermúsculos','Rei da resistência':'Rei do fôlego','Velocidade de guepardo':'Guepardos velozes','Candidatos do Japão A':'Cand. Japão A','Candidatos do Japão B':'Cand. Japão B','Rep. da América do Sul':'Sel. América do Sul','Shin Seleção do mundo':'Shin Sel. do Mundo','Chuteiras planetárias':'Chuteira planetária','Pingente força bronze':'Ping. força bronze','Pingente defesa bronze':'Ping. defesa bronze'}
-CURTO.update({k:v for k,v in (('Mãe do Ken','Mãe (Ken)'),('Secretária','Secret.')) })
+CURTO.update({k:v for k,v in (('Uniforme do príncipe', 'Unif. do príncipe'),('Chuteiras da vitória', 'Chut. da vitória'),('Chuteiras do esforço', 'Chut. do esforço'),('Uniforme Shin Teikoku', 'Unif. Shin Teikoku'),('Chuteiras crepúsculo', 'Chut. crepúsculo'),('Luvas da destruição', 'Luvas destruição'),('Pingente força prata', 'Ping. força prata'),('Pingente defesa prata', 'Ping. defesa prata'),('Mãe do Ken','Mãe (Ken)'),('Secretária','Secret.')) })
 ROTA={'ダイスケの超次元トーナメント':'Supertorneio do Daisuke','鬼瓦刑事の超次元トーナメント':'Supertorneio do Onigawara','夕香の超次元トーナメント':'Supertorneio da Yuuka','ドリーム超次元トーナメント':'Supertorneio dos Sonhos','総一郎の超次元トーナメント':'Supertorneio do Souichirou','瞳子の超次元トーナメント':'Supertorneio da Hitomiko','ルシェの超次元トーナメント':'Supertorneio da Lucé'}
 TIM={'Ｍ・Ｏ・Ｅ':'M.O.E.','◇ＮＩＮＪＡ◇':'Ninja','アインス':'Eins','アツヤ専用':'Time do Atsuya','綱海専用':'Time do Tsunami','中田専用':'Time do Nakata','アニマルス':'Animals','アルティメッツ':'Ultimates','アーバンズ':'Urbans','イナズマＯＢ':'Veteranos Inazuma','エネミーズ':'Enemies','エージェント':'Agentes','キャンと仲間たち':'Can e amigos','ザ・セン流':'The Senryuu','ジ　エンズ':'The Ends','ゼネシスＢ':'Genesis B','ダイアモンドダスト':'Diamond Dust','ダークス':'Darks','ツッパリーズ':'Delinquentes','トウ風団':'Toufuudan','パイレーツ':'Pirates','フューチャー':'Future','ブルズ':'Bulls','レイズ':'Rays','世宇子？？':'Zeus??','十二宮':'Doze Signos','千羽初鳥':'Senba Hatsudori','千羽小太郎':'Senba Kotarou','千羽猿飛':'Senba Sarutobi','四天王':'Quatro Reis','四路死苦':'Yoroshiku','地下修練場':'Treino subterrâneo','帝国学園？？':'Teikoku Gakuen??','御一行':'Comitiva','情報科学部':'Clube de Ciências','武人':'Guerreiros','演義団':'Engidan','白恋':'Hakuren','穏健派':'Moderados','蹴球団':'Shuukyuudan','風林火山':'Fuurinkazan','ＡＳＵＫＡ':'Asuka','ＥＸカオス':'EX Chaos','ＧＭＡ－０１':'GMA-01','ＧＭＸ－０２':'GMX-02','ＧＯＷＥＳＴ':'Go West','ＨＩＭＩＫＯ':'Himiko','ＫＡＢＵＫＩ':'Kabuki','ＬＥＶＥＬ－ＧＯ':'Level-Go','Ｏ・Ｔ・Ａ・Ｋ・Ｕ':'O.T.A.K.U.','ＰＥＮＧＵＩＮ':'Penguin','ＳＡＭＵＲＡＩ':'Samurai','ＳＨＩＮＯＢＩ':'Shinobi','ＳＰ改':'SP Kai','ＴＡＴＯＯ':'Tatoo'}
 def tim(s):
@@ -257,11 +257,12 @@ def tudo(e,j,T=None):
         # itens
         sz=36 if d2 else 44; f=(lambda b:b) if d2 else (lambda b:b''.join(desofuscar_record(b[o:o+44]) for o in range(0,len(b),44))); vf=(lambda b:b) if d2 else (lambda b:b''.join(ofuscar_record(b[o:o+44]) for o in range(0,len(b),44)))
         assert vf(f(e.read(G+'item.dat')))==e.read(G+'item.dat')
-        a,b=f(j.read(G+'item.dat')),bytearray(f(e.read(G+'item.dat'))); n=0; cap=21 if d2 else 27
+        a,b=f(j.read(G+'item.dat')),bytearray(f(e.read(G+'item.dat'))); n=0; cap=20 if d2 else 27   # no IE2 o byte 21 é a categoria do item
         for i in range(len(a)//sz):
             s=raw(z(a[i*sz:i*sz+cap+1]))
             if not is_jp(s) and s not in ITX or re.search('システム予約|ダミー|\\(仮\\)',s): continue
             t=ITX.get(s) or ach(s,'itens','golpes')
+            assert not any(a[i*sz+k] for k in range(len(z(a[i*sz:i*sz+cap+1])),cap+1)),'campo do item invade a categoria'
             if d2: t=CURTO.get(t,t)
             if t is None: LOG['item sem tradução'].append((i,s,es(z(b[i*sz:i*sz+cap+1])))); continue
             q=e1(t)

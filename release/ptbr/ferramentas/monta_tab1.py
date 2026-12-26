@@ -100,12 +100,18 @@ def nomes(e,j,out):
         c+=1; res.append((nome,ap,full))
     out[G+'unitbase.dat']=bytes(b); LOG['ok nomes'].append(c); return res
 CURTO=json.load(open(L+'leg/curtos1.json',encoding='utf8')) if __import__('os').path.exists(L+'leg/curtos1.json') else {}
+def marca_clubes(j,p,out):
+    """a v3.2 apagou a marca do byte 19 com nomes longos; volta a do original"""
+    a,b=j.read(p),bytearray(out[p])
+    for o in range(0,len(a),32): b[o+18]=0; b[o+19:o+32]=a[o+19:o+32]
+    out[p]=bytes(b)
 def fixo(e,j,arq,regs,trad,larga,maxb,out,campo):
     """regs: iterável de deslocamentos; grava dentro do campo"""
     a,b=j.read(arq),bytearray(out.get(arq) or e.read(arq)); n=0
     for i,o in enumerate(regs(a)):
         s=raw(z(a[o:o+campo]))
         if not s or not is_jp(s) or re.search('システム予約|ダミー',s): continue
+        r=a[o:o+campo]; assert not any(r[len(z(r)):]) or 'livetalk' in arq,('campo invade outros dados',arq,o)
         t=trad(s,i)
         if t is None: LOG['sem tradução '+arq.split('/')[-1]].append((o,s,es(z(b[o:o+campo])))); continue
         t=CURTO.get(t,t); q=cab(t,maxb,larga,arq.split('/')[-1])
@@ -113,7 +119,7 @@ def fixo(e,j,arq,regs,trad,larga,maxb,out,campo):
         b[o:o+campo]=q+bytes(campo-len(q)); n+=1
     out[arq]=bytes(b); LOG['ok '+arq.split('/')[-1]].append(n)
 EXT={'ＯＢズ':'Veteranos','占い':'Adivinhos','運動部':'Ginastas','不良':'Delinquentes','帝国 (練習試合用)':'Teikoku Gakuen','ナゾの黒服':'Homens de preto','戦国の忍び':'Ninjas letais','黒おび柔道部':'Judô faixa-preta','バタあし水泳部':'Natação borboleta','漫研':'Clube de mangá','雷門':'Raimon','帝国':'Teikoku','野生':'Nosei','駅前':'Estação'}
-LIVE=dict(zip('よっしゃ パスだ！ こっちだ あちゃー くそ！ よし！ うて！ あがれ！ さがれ！ あれ？ ちっ！ シュート わりぃ ここ！ きめろ！ ふう！ むむむ いけー！ だーっ そんな… ばかな！ はあ？ ええっ？ まさか！'.split(),'Isso! Passa! Aqui! Ai! Droga! Boa! Chuta! Sobe! Recua! Hã? Tsc! Chute! Foi mal Aqui! Marca! Ufa! Hum... Vai! Aaah! Não... Quê?! Hein? O quê? Será?!'.replace('Foi mal','Foi_mal').split()))
+LIVE=dict(zip('よっしゃ パスだ！ こっちだ あちゃー くそ！ よし！ うて！ あがれ！ さがれ！ あれ？ ちっ！ シュート わりぃ ここ！ きめろ！ ふう！ むむむ いけー！ だーっ そんな… ばかな！ はあ？ ええっ？ まさか！'.split(),'Isso! Passa! Aqui! Ai! Droga! Boa! Chuta! Sobe! Recua! Hã? Tsc! Chute! Foi mal Aqui! Marca! Ufa! Hum... Vai! Aaah! Não... Quê?! Hein? O quê? Será?!'.replace('Foi mal','Foi_mal').replace('O quê?','O_quê?').split()))
 def times(e,j,D_,out,passo,trad):
     """team.pkb: blocos de tamanho fixo, nome nos 32 primeiros bytes; o índice (tipo 3) não muda"""
     p=D_+'team.pkb'; a,b=j.read(p),bytearray(e.read(p)); n=0; assert len(a)==len(b) and len(a)%passo==0
@@ -147,9 +153,9 @@ def tudo(e,j):
     ptrs(e,j,'command.dat','command.STR',24,(('n',16),('d',18)),golpe,out)
     ptrs(e,j,'games.dat','games.STR',48,(('',46),),lambda n,s,i:(lambda t:t and cab('\n'.join(' '+l for l in (reflui(t,30,2) or t).split('\n')),250,99,'games.STR'))(ach(s.strip('　'),'times','sp','blog') or ach(s,'times','sp','blog','objetivos') if 0 else ach(s,*[k for k in D if k not in('nomes_pt',)])),out)
     tr=lambda s,i:EXT.get(s) or ach(s,'times','lugares','sp','npc','blog')
-    fixo(e,j,G+'clubinfo.dat',lambda a:range(0,len(a),32),tr,0,22,out,24)
+    fixo(e,j,G+'clubinfo.dat',lambda a:range(0,len(a),32),tr,0,18,out,19); marca_clubes(j,G+'clubinfo.dat',out)
     fixo(e,j,G+'teamtitle.dat',lambda a:range(0,len(a),32),tr,0,18,out,20)
-    fixo(e,j,G+'schinfo.dat',lambda a:range(0,len(a),32),tr,9,20,out,22)
+    fixo(e,j,G+'schinfo.dat',lambda a:range(0,len(a),32),tr,9,18,out,19)   # os bytes 19 e 20 são marcas do jogo
     fixo(e,j,G+'gmapbase.dat',lambda a:range(0,len(a),18),tr,7,16,out,18)
     fixo(e,j,G+'livetalk.dat',lambda a:range(0,len(a),16),lambda s,i:LIVE.get(s,'').replace('_',' ') or None,7,14,out,16)
     fixo(e,j,G+'rpgtitle.STR',lambda a:range(0,len(a),32),tr,0,17,out,32)

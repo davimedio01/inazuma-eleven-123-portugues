@@ -219,6 +219,22 @@ Resumo aqui, detalhes em [`MIDIA.md`](MIDIA.md): o 3DS não mostra os `.dat` de 
 - ❌ **Letra com til ou cedilha que passa da faixa do seu estado no botão.** Nas texturas com um estado por faixa
   (20 linhas por estado no título do IE1), o que passa é cortado e aparece como risco no estado vizinho.
 
+## Travamentos que só aparecem no 3DS
+
+O Azahar tolera a leitura do endereço 0 e segue em frente; o console para com "data abort". Depois de abrir uma
+tela, procurar `unmapped` no registro do emulador: qualquer linha dessas é um travamento no 3DS.
+
+- ❌ **Regravar a altura das letras junto com o número da fonte.** A rotina da v3.2 que centraliza o nome completo no
+  IE1 (`ina_main1.cro`, 0x198d40) reescrevia o campo que guarda as duas coisas. No console a fonte chegava como -1 e
+  o jogo travava em Elenco e Itens. O valor errado foi visto no relatório do Luma, mas a origem exata não foi
+  reproduzida no emulador. Hoje a rotina não toca no campo (0x198e74), e o `code.ips` troca qualquer fonte fora de
+  0 a 3 pela 0. As duas proteções juntas foram confirmadas no console.
+- ❌ **Alargar a textura dos textos sem aumentar a memória reservada.** A largura sobe para a potência de 2 seguinte:
+  de 128 para 152 pontos, cada texto passa a gastar 256, o dobro. Em "Recordes" do IE3 faltavam 24 KB dos 48
+  reservados. `monta_cro.py` reserva 96.
+- ❌ **Preencher com zeros até um campo maior que o do nome.** No `item.dat` do IE2 o nome vai até o byte 20 e o 21 é a
+  categoria. Apagada, o jogo não reconhece mais os uniformes. Os montadores agora param se o campo invadir dados.
+
 ## Como investigar um travamento novo
 
 1. Ligar o registro imediato do Azahar: `instant_debug_log=true` em

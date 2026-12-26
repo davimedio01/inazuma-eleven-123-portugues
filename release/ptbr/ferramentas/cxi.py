@@ -51,8 +51,16 @@ def romfs(out,f):
         with open(f[a],'rb') as i:
             while (c:=i.read(1<<24)): out.write(c)
     return out.tell()-b
+IPS='release/ptbr/code.ips'   # proteção contra número de fonte inválido (docs/LICOES.md)
+def ips(b,p):
+    """aplica um remendo IPS simples, sem trechos repetidos"""
+    b=bytearray(b); assert p[:5]==b'PATCH' and p[-3:]==b'EOF'; o=5
+    while o<len(p)-3:
+        a,n=int.from_bytes(p[o:o+3],'big'),int.from_bytes(p[o+3:o+5],'big'); assert n; b[a:a+n]=p[o+5:o+5+n]; o+=5+n
+    return bytes(b)
 def exefs(d):
     B={'.code':'code.bin','banner':'banner.bin','icon':'icon.bin'}; c=[(n,open(d+'/'+x,'rb').read()) for n,x in B.items()]
+    if os.path.exists(IPS): c[0]=(c[0][0],ips(c[0][1],open(IPS,'rb').read()))
     H=b'';D=b'';hs=[]
     for n,x in c: H+=n.encode().ljust(8,b'\0')+struct.pack('<II',len(D),len(x)); D+=x+bytes(-len(x)%512); hs.append(hashlib.sha256(x).digest())
     return H.ljust(0x100,b'\0')+b''.join(reversed(hs)).rjust(0x100,b'\0')+D

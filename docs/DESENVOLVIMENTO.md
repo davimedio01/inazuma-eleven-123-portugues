@@ -20,7 +20,7 @@ work/shared/herramientas/venv_testes/Scripts/python -m pip install -e "tools[dev
 ```
 
 O pacote `ie123kit` pede Python 3.12. O instalador público (`release/ptbr/instalar.py` e `videos.py`) só usa a
-biblioteca padrão e funciona a partir do 3.10.
+biblioteca padrão e funciona a partir do 3.10. As imagens em 4x (`imagens.py`) são opcionais e baixam numpy e opencv.
 
 ## O que está no repositório e o que você precisa ter
 
@@ -34,7 +34,8 @@ biblioteca padrão e funciona a partir do 3.10.
 ## Partes do código
 
 1. **`release/ptbr/`**: o que os usuários recebem. `instalar.py` aplica as diferenças; `videos.py` monta os vídeos;
-   `gera_pacote.py` e `gera_videos.py` criam os dados do pacote.
+   `imagens.py` amplia as imagens para o Azahar, se o usuário quiser; `gera_pacote.py`, `gera_videos.py` e
+   `gera_imagens.py` criam os dados do pacote.
 2. **`release/ptbr/ferramentas/`**: programas que montam a tradução. Eles rodam a partir de
    `work/shared/levantamento/`, onde estão os textos; no repositório fica a cópia versionada, sem os dados. Ao mudar
    um deles em `work/`, atualize a cópia.

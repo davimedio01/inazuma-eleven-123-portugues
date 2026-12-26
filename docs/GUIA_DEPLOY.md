@@ -49,7 +49,7 @@ causa dos direitos autorais (Norma 2). Veja [o que guardar em backup](#o-que-gua
 ### No Azahar
 
 1. Instale o jogo e a atualização 1.1.
-2. Clique com o botão direito no jogo, abra a pasta de mods e copie para lá a pasta `romfs` que está em
+2. Clique com o botão direito no jogo, abra a pasta de mods e copie para lá a pasta `romfs` e o arquivo `code.ips` que estão em
    `luma/titles/00040000000BB800`. O caminho final fica
    `%APPDATA%\Azahar\load\mods\00040000000BB800\romfs`.
 
@@ -63,6 +63,19 @@ Para desinstalar, apague a pasta `00040000000BB800`. O jogo instalado não muda.
 | `--sem-videos` | Não monta os vídeos. É rápido e dispensa o arquivo do jogo, mas as legendas ficam em espanhol |
 | `--conversor PASTA` | Usa um mobipeg v2.1 já baixado, para quem está sem internet ou fora do Windows |
 | `--paralelos N` | Quantos vídeos gravar ao mesmo tempo. Diminua se o computador ficar lento |
+| `--imagens-4x` | Gera também as imagens em 4x, só para o Azahar |
+| `--ampliador PASTA` | Usa um Real-ESRGAN (ncnn-vulkan) já baixado |
+
+### Imagens em 4x no Azahar (opcional)
+
+O instalador pergunta se você quer gerar as imagens em 4x. Elas são ampliadas no seu computador com o
+[Real-ESRGAN](https://github.com/xinntao/Real-ESRGAN), a partir da tradução instalada: o pacote leva só a lista de
+onde elas estão. É preciso uma placa de vídeo com Vulkan e 5 GB livres. O 3DS não usa essas imagens.
+
+1. Responda "s" à pergunta, ou abra depois `Imagens 4x para o Azahar.bat` e informe a pasta já instalada. Se parar
+   no meio, abra de novo esse arquivo: as imagens prontas são aproveitadas.
+2. Copie a pasta `load`, de dentro de `imagens-4x-azahar`, para a pasta de usuário do Azahar.
+3. Nas configurações de gráficos, ligue as texturas personalizadas (Use Custom Textures).
 
 ### Problemas comuns
 
@@ -74,6 +87,8 @@ Para desinstalar, apague a pasta `00040000000BB800`. O jogo instalado não muda.
 | "Não consegui baixar o conversor" | Baixe `mobipeg-windows-x86.zip` da [v2.1](https://github.com/quatric/mobipeg/releases/tag/v2.1) e use `--conversor` |
 | "não ficou como deveria. O conversor precisa ser o mobipeg v2.1" | Outra versão do mobipeg grava bytes diferentes. Use exatamente a v2.1 (x86 no Windows) |
 | O jogo abre em japonês | "Enable game patching" está desligado ou a pasta foi para o lugar errado |
+| O 3DS trava ao abrir Elenco ou Itens no jogo 1, ou Recordes no jogo 3 | Versão 0.3.0 ou anterior. Copie de novo a pasta `luma` inteira da 0.3.1, inclusive o `code.ips` |
+| No jogo 2, a lista de uniformes aparece vazia | Versão 0.3.0 ou anterior. Copie de novo a pasta `luma` da 0.3.1 |
 | O nome do lugar aparece embaralhado | O jogo salvo veio de outra versão. Mude de área |
 | O jogo trava num save state do emulador | Save states guardam a memória da versão antiga. Use o salvamento do próprio jogo |
 
@@ -176,13 +191,21 @@ falta: não desative a verificação, ajuste o texto.
    ```powershell
    python release/ptbr/gera_pacote.py work/shared/release_v32/es work/shared/teste_pt/romfs work/shared/base_3ds/romfs work/shared/levantamento/video work/shared/teste_pt/pub/inazuma123-ptbr-vX.Y.Z
    ```
+6. Instale o pacote numa pasta nova (item abaixo) e acrescente a lista das imagens em 4x. Ela usa a posição das
+   imagens no `archive.fa` instalado, que é diferente da montagem local. O `PYTHONPATH` precisa ter `tools/src`,
+   `tools`, `work/shared/levantamento` e `work/shared/py_libs`. Se alguma imagem mudou, rode antes `hd_lista.py`,
+   `hd_gera.py` e `hd_refina.py`:
+
+   ```powershell
+   python release/ptbr/gera_imagens.py work/shared/levantamento/hd_lista.pkl work/shared/levantamento/hd/pacote PASTA_INSTALADA/luma/titles/00040000000BB800/romfs/archive.fa work/shared/teste_pt/pub/inazuma123-ptbr-vX.Y.Z
+   ```
 
 ### Conferir antes de publicar
 
 - [ ] Instalar o pacote de verdade, numa pasta nova, com `instalar.py` e `--jogo`. Ele confere o SHA-256 do
       resultado e só termina com "Pronto!" se tudo bater.
 - [ ] Abrir o resultado no emulador: menu, um diálogo e um vídeo.
-- [ ] Olhar o conteúdo do zip: só `LEIA-ME.txt`, `Instalar.bat`, `instalar.py`, `videos.py` e `dados/`. Nenhum
+- [ ] Olhar o conteúdo do zip: só `LEIA-ME.txt`, os dois `.bat`, `instalar.py`, `videos.py`, `imagens.py` e `dados/`. Nenhum
       `.fa`, `.moflex`, `.cro`, `.3ds` ou `.cia`.
 - [ ] Rodar as guardas e os testes:
 

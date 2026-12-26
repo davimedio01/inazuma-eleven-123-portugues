@@ -16,6 +16,7 @@ import sys
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
+import imagens
 import videos
 
 TITULO = '00040000000BB800'
@@ -234,8 +235,9 @@ def instala(romfs, saida, jogo=None, conversor=None, paralelos=None, dados=AQUI 
     """jogo: cópia japonesa (.3ds, .cia ou pasta). Sem ela os vídeos ficam como na v3.2."""
     man = json.loads((dados / 'manifesto.json').read_text('utf8'))
     pac = dados / 'diferencas.xz'
+    remendo = dados / 'code.ips'
     vid = dados / 'videos.xz'
-    if sha(pac) != man['pacote'] or sha(vid) != man['pacote_videos']:
+    if sha(pac) != man['pacote'] or sha(vid) != man['pacote_videos'] or sha(remendo) != man['remendo']:
         raise Erro('O pacote está incompleto ou danificado. Baixe e descompacte de novo.')
     romfs, saida = acha_romfs(romfs), Path(saida)
     final = saida / 'luma/titles' / TITULO / 'romfs'
@@ -300,6 +302,7 @@ def instala(romfs, saida, jogo=None, conversor=None, paralelos=None, dados=AQUI 
             if (obra / nome).stat().st_size != t or sha(obra / nome) != h:
                 raise Erro(f'O arquivo {nome} não ficou como deveria. Nada foi instalado.')
         final.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(remendo, final.parent / 'code.ips')   # proteção contra travamento; vale no Luma e no Azahar
         obra.rename(final)
     except BaseException:
         shutil.rmtree(obra, ignore_errors=True)
@@ -320,6 +323,8 @@ def main():
     a.add_argument('--sem-videos', action='store_true', help='não monta os vídeos; as legendas ficam em espanhol')
     a.add_argument('--conversor', help='pasta do mobipeg v2.1 já baixado')
     a.add_argument('--paralelos', type=int, help='quantos vídeos montar ao mesmo tempo')
+    a.add_argument('--imagens-4x', action='store_true', help='gera também as imagens em 4x, só para o Azahar')
+    a.add_argument('--ampliador', help='pasta do Real-ESRGAN (ncnn-vulkan) já baixado')
     o = a.parse_args()
     try:
         e = o.espanhol or input('Pasta da tradução em espanhol v3.2 (pode arrastar para cá): ').strip().strip('"')
@@ -329,11 +334,21 @@ def main():
             raise Erro('Sem o arquivo do jogo não dá para montar os vídeos. Para instalar com os vídeos em '
                        'espanhol, use a opção --sem-videos.')
         s = o.saida or input('Pasta onde gravar a versão em português [português]: ').strip().strip('"') or 'português'
+        hd = o.imagens_4x or not (o.espanhol and o.saida) and input(
+            'Gerar também as imagens em 4x? Só servem para o emulador Azahar, pedem uma placa de vídeo com '
+            'Vulkan e 5 GB livres. [s/N]: ').strip().lower().startswith('s')
         f = instala(e, s, j, o.conversor, o.paralelos)
     except (Erro, videos.ErroVideo, OSError, ValueError, EOFError) as x:
         print('\nNão deu certo:', x)
         return 1
     print(f'\nPronto! A tradução está em:\n  {f}\nVeja no LEIA-ME.txt para onde copiar.')
+    if hd:
+        try:
+            print(f'\nAs imagens em 4x estão em:\n  {imagens.faz(f, s, o.ampliador)}')
+        except (imagens.ErroImagem, OSError, ValueError) as x:
+            print('\nA tradução está pronta, mas as imagens em 4x não deram certo:', x,
+                  '\nPara tentar só elas de novo, abra "Imagens 4x para o Azahar.bat".')
+            return 1
     return 0
 
 
