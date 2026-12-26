@@ -55,7 +55,7 @@ O pacote é uma diferença sobre a v3.2 instalada com os nomes "Occidentales" e 
 | `ptbr-v0.2.0` | 2026-12-25 | Vídeos também em português, montados pelo instalador |
 | `ptbr-v0.2.1` | 2026-12-25 | Crédito da versão em português na tela inicial e nos créditos |
 | `ptbr-v0.3.0` | 2026-12-25 | Nomes legíveis nas falas e nas listas, ilustrações em português, vídeos com mais qualidade |
-| `ptbr-v0.3.1` | a publicar | Travamentos no 3DS corrigidos, categorias dos itens do IE2, imagens em 4x opcionais no instalador |
+| `ptbr-v0.3.1` | publicada em 2026-12-25 | Travamentos no 3DS corrigidos, categorias dos itens do IE2, imagens em 4x opcionais no instalador |
 
 As versões do projeto original (`v1` a `v3.2`) são em espanhol. O resumo delas está em
 [`HISTORICO.md`](HISTORICO.md).
